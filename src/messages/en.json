@@ -38,6 +38,7 @@
     "compress": "Compress",
     "pdf": "PDF",
     "image": "Image",
+    "data": "Data & files",
     "metadata": "Metadata",
     "extras": "Extras"
   },
@@ -118,13 +119,61 @@
     },
     "data-convert": {
       "name": "Convert data",
-      "short": "CSV, JSON, XML, YAML and Excel, with a preview.",
-      "keywords": "convert csv json xml yaml excel xlsx table data"
+      "short": "Convert between CSV, Excel, JSON, XML and YAML with a preview.",
+      "keywords": "convert csv json xml yaml excel xlsx tsv data table spreadsheet",
+      "metaTitle": "Convert CSV, Excel, JSON, XML and YAML online for free",
+      "metaDescription": "Convert data between CSV, TSV, Excel, JSON, XML and YAML with a table preview, without uploading files.",
+      "intro": "Convert tables and data between the most common formats, and see the result first.",
+      "steps": [
+        "Add a CSV, TSV, Excel, JSON, XML or YAML file.",
+        "Check the preview and choose the output format.",
+        "Tap “Convert” and download the file."
+      ],
+      "faq": [
+        {
+          "q": "What happens to nested data?",
+          "a": "When JSON, XML or YAML becomes a table, nested objects turn into dotted columns (“address.city”). Converting back to JSON rebuilds them."
+        },
+        {
+          "q": "Are all sheets of an Excel file read?",
+          "a": "The first sheet is read."
+        },
+        {
+          "q": "Do numbers change?",
+          "a": "No. Values like “007” or “12.50” stay as text so no zeros are lost."
+        },
+        {
+          "q": "Are my files uploaded to a server?",
+          "a": "No. Everything happens in your browser: your files never leave your device."
+        }
+      ]
     },
     "pdf-compress": {
       "name": "Compress PDF",
-      "short": "Three compression levels for your PDFs.",
-      "keywords": "compress reduce shrink size pdf document"
+      "short": "Shrink your PDFs with 3 compression levels.",
+      "keywords": "compress reduce shrink size pdf compression",
+      "metaTitle": "Compress PDF online for free, without uploading",
+      "metaDescription": "Reduce the size of your PDFs with three compression levels. They are processed in your browser with Ghostscript.",
+      "intro": "Shrink your PDFs to email them or upload them to a form.",
+      "steps": [
+        "Choose the level: light, recommended or strong.",
+        "Add your PDFs. They are compressed one at a time on your device.",
+        "Download each PDF or all of them in a ZIP."
+      ],
+      "faq": [
+        {
+          "q": "How much smaller will it get?",
+          "a": "It depends on the content. PDFs with many photos or scans shrink a lot; text-only ones, a little. If it can't be made smaller, you get the original back."
+        },
+        {
+          "q": "What does Pliego use to compress?",
+          "a": "Ghostscript, free software (AGPL license) compiled to WebAssembly so it runs in your browser. About 15 MB are downloaded the first time."
+        },
+        {
+          "q": "Are my files uploaded to a server?",
+          "a": "No. Everything happens in your browser: your files never leave your device."
+        }
+      ]
     },
     "video-compress": {
       "name": "Compress video",
@@ -134,12 +183,56 @@
     "pdf-merge": {
       "name": "Merge PDF",
       "short": "Combine several PDFs into one, in any order.",
-      "keywords": "merge join combine pdf"
+      "keywords": "merge combine join pdf",
+      "metaTitle": "Merge PDF online for free, without uploading",
+      "metaDescription": "Combine several PDFs into one file and drag to choose the order. Everything runs in your browser.",
+      "intro": "Combine several PDFs into one file, in the order you choose.",
+      "steps": [
+        "Add two or more PDFs.",
+        "Reorder them by dragging or with the arrows.",
+        "Tap “Merge” and download the PDF."
+      ],
+      "faq": [
+        {
+          "q": "Is there a file limit?",
+          "a": "There's no fixed number. The limit is your device's memory: on a phone, merge a few large files at a time."
+        },
+        {
+          "q": "Does it work with protected PDFs?",
+          "a": "If they need a password to open, remove it first with “Unlock PDF”."
+        },
+        {
+          "q": "Are my files uploaded to a server?",
+          "a": "No. Everything happens in your browser: your files never leave your device."
+        }
+      ]
     },
     "pdf-split": {
       "name": "Split PDF",
-      "short": "Split by ranges, every N pages, or extract pages.",
-      "keywords": "split separate cut extract pages pdf"
+      "short": "Split a PDF by ranges, by page, or pick the pages to extract.",
+      "keywords": "split separate cut extract pages pdf",
+      "metaTitle": "Split PDF online for free: by ranges or pages",
+      "metaDescription": "Split a PDF into several files or extract the pages you need, in your browser and without uploading.",
+      "intro": "Split a PDF into parts or extract only the pages you need.",
+      "steps": [
+        "Add a PDF.",
+        "Choose how to split it: by ranges, every page, or by tapping the pages you want.",
+        "Download the resulting PDFs, one by one or in a ZIP."
+      ],
+      "faq": [
+        {
+          "q": "How do I write ranges?",
+          "a": "Separated by commas, for example “1-3, 5, 8-”. Each range is saved as a separate PDF."
+        },
+        {
+          "q": "Does the original PDF change?",
+          "a": "No. New files are created; the original stays the same."
+        },
+        {
+          "q": "Are my files uploaded to a server?",
+          "a": "No. Everything happens in your browser: your files never leave your device."
+        }
+      ]
     },
     "image-resize": {
       "name": "Resize image",
@@ -425,6 +518,355 @@
           "a": "No. Everything happens in your browser."
         }
       ]
+    },
+    "images-to-pdf": {
+      "name": "Images to PDF",
+      "short": "Combine JPG, PNG or WebP photos into a PDF, in any order.",
+      "keywords": "images photos jpg png webp to pdf convert combine create pdf",
+      "metaTitle": "Convert images to PDF online for free (JPG, PNG)",
+      "metaDescription": "Combine several photos into one PDF, drag to reorder them and choose page size and margins. No uploads.",
+      "intro": "Create a PDF from your photos or screenshots, one per page, in the order you choose.",
+      "steps": [
+        "Choose the page size, orientation and margin.",
+        "Add your images and reorder them by dragging or with the arrows.",
+        "Tap “Create PDF” and download it."
+      ],
+      "faq": [
+        {
+          "q": "Is quality lost?",
+          "a": "JPG and PNG photos are inserted as they are, without recompression. Other formats are converted to high-quality JPG."
+        },
+        {
+          "q": "Do phone photos come out sideways?",
+          "a": "No. Pliego follows the orientation saved by the camera."
+        },
+        {
+          "q": "Are my files uploaded to a server?",
+          "a": "No. Everything happens in your browser: your files never leave your device."
+        }
+      ]
+    },
+    "pdf-to-images": {
+      "name": "PDF to images",
+      "short": "Turn each page of a PDF into a JPG or PNG.",
+      "keywords": "pdf to image jpg png convert pages export",
+      "metaTitle": "Convert PDF to JPG or PNG online for free",
+      "metaDescription": "Turn every page of a PDF into a JPG or PNG image at 72, 150 or 300 dpi, without uploading the file.",
+      "intro": "Turn every page of your PDFs into an image, ready to share or insert into another document.",
+      "steps": [
+        "Choose the format (JPG or PNG) and the resolution.",
+        "Add one or more PDFs. Each page is drawn on your device.",
+        "Download the images: several pages come in a ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Which resolution should I pick?",
+          "a": "150 dpi is enough for screens and most uses. 300 dpi is print quality, but files are bigger."
+        },
+        {
+          "q": "JPG or PNG?",
+          "a": "JPG is smaller and works well for pages with photos. PNG is better for crisp text and graphics."
+        },
+        {
+          "q": "Are my files uploaded to a server?",
+          "a": "No. Everything happens in your browser: your files never leave your device."
+        }
+      ]
+    },
+    "pdf-to-jpg": {
+      "name": "PDF to JPG",
+      "short": "Convert PDF pages to JPG images.",
+      "keywords": "pdf to jpg jpeg convert image",
+      "metaTitle": "Convert PDF to JPG online for free",
+      "metaDescription": "Turn every page of your PDF into a JPG in your browser, without uploading files.",
+      "intro": "Turn every page of your PDF into a JPG image."
+    },
+    "pdf-to-png": {
+      "name": "PDF to PNG",
+      "short": "Convert PDF pages to PNG images.",
+      "keywords": "pdf to png convert image",
+      "metaTitle": "Convert PDF to PNG online for free",
+      "metaDescription": "Turn every page of your PDF into a PNG, great for crisp text and graphics, without uploading files.",
+      "intro": "Turn every page of your PDF into a crisp PNG image."
+    },
+    "pdf-to-text": {
+      "name": "PDF to text",
+      "short": "Extract the text of a PDF into a TXT file.",
+      "keywords": "pdf to text txt extract copy text",
+      "metaTitle": "Extract text from a PDF online for free (PDF to TXT)",
+      "metaDescription": "Copy all the text of a PDF into a .txt file in seconds, without uploading it anywhere.",
+      "intro": "Extract the text of your PDFs to copy, search or edit it.",
+      "steps": [
+        "Add one or more PDFs.",
+        "Pliego reads the text of each page on your device.",
+        "Copy the text or download it as .txt."
+      ],
+      "faq": [
+        {
+          "q": "Does it work with scanned PDFs?",
+          "a": "A scan is an image and has no text to extract. For those, use the OCR tool, which recognizes the text in the image."
+        },
+        {
+          "q": "Is the formatting kept?",
+          "a": "Line breaks are kept, but not fonts, colors or tables."
+        },
+        {
+          "q": "Are my files uploaded to a server?",
+          "a": "No. Everything happens in your browser: your files never leave your device."
+        }
+      ]
+    },
+    "pdf-organize": {
+      "name": "Organize PDF pages",
+      "short": "Reorder, rotate and delete pages with thumbnails.",
+      "keywords": "organize reorder sort move delete remove pages pdf",
+      "metaTitle": "Organize PDF pages online for free",
+      "metaDescription": "Drag thumbnails to reorder the pages of your PDF, rotate or delete them. No uploads.",
+      "intro": "Reorder the pages of a PDF by dragging their thumbnails. You can also rotate or delete them.",
+      "steps": [
+        "Add a PDF and wait for the thumbnails.",
+        "Drag, rotate or delete pages.",
+        "Tap “Save PDF” and download it."
+      ],
+      "faq": [
+        {
+          "q": "Can I use the keyboard?",
+          "a": "Yes. Focus a page, press Space to pick it up, move it with the arrow keys and press Space again to drop it."
+        },
+        {
+          "q": "Are links or the outline lost?",
+          "a": "Page content is kept, but the original PDF's outline (bookmarks) is not copied."
+        },
+        {
+          "q": "Are my files uploaded to a server?",
+          "a": "No. Everything happens in your browser: your files never leave your device."
+        }
+      ]
+    },
+    "pdf-rotate": {
+      "name": "Rotate PDF",
+      "short": "Rotate all pages or just a few.",
+      "keywords": "rotate turn flip pages pdf orientation",
+      "metaTitle": "Rotate PDF online for free: one page or all",
+      "metaDescription": "Rotate the pages of your PDF by 90° or 180°, one by one or all at once, in your browser.",
+      "intro": "Straighten pages that came out sideways or upside down.",
+      "steps": [
+        "Add a PDF.",
+        "Rotate each page with its buttons, or all of them at once.",
+        "Save and download the fixed PDF."
+      ],
+      "faq": [
+        {
+          "q": "Is quality lost?",
+          "a": "No. Rotating only changes how the page is shown; the content is not recompressed."
+        },
+        {
+          "q": "Can I rotate several pages at once?",
+          "a": "Yes, with “All left” or “All right”."
+        },
+        {
+          "q": "Are my files uploaded to a server?",
+          "a": "No. Everything happens in your browser: your files never leave your device."
+        }
+      ]
+    },
+    "pdf-protect": {
+      "name": "Password-protect PDF",
+      "short": "Add a password to open your PDFs (AES-256).",
+      "keywords": "protect password encrypt lock pdf security",
+      "metaTitle": "Add a password to a PDF online for free (AES-256)",
+      "metaDescription": "Protect your PDFs with a password and AES-256 encryption, in your browser. The file and the password never leave your device.",
+      "intro": "Protect your PDFs with a password: they can't be opened without it.",
+      "steps": [
+        "Type the password twice.",
+        "Add one or more PDFs and tap “Protect”.",
+        "Download the protected PDFs."
+      ],
+      "faq": [
+        {
+          "q": "How secure is it?",
+          "a": "It uses AES-256 encryption, the current PDF standard. Security depends on the password being long and hard to guess."
+        },
+        {
+          "q": "What if I forget the password?",
+          "a": "There's no way to recover it: Pliego never stores or sees it. Write it down somewhere safe."
+        },
+        {
+          "q": "Does the password travel over the internet?",
+          "a": "No. Encryption happens in your browser."
+        }
+      ]
+    },
+    "pdf-unlock": {
+      "name": "Unlock PDF",
+      "short": "Remove the password from a PDF you can open.",
+      "keywords": "unlock remove password protection pdf",
+      "metaTitle": "Remove a PDF password online for free",
+      "metaDescription": "Remove the password from a PDF you already know how to open, so you don't have to type it every time. In your browser.",
+      "intro": "Remove the password from a PDF whose password you know.",
+      "steps": [
+        "Type the PDF's current password.",
+        "Add the PDF and tap “Unlock”.",
+        "Download the PDF without a password."
+      ],
+      "faq": [
+        {
+          "q": "Does it work if I don't know the password?",
+          "a": "No. Pliego doesn't crack passwords: you need to know it."
+        },
+        {
+          "q": "What if it only restricts editing or printing?",
+          "a": "Leave the field empty: if the PDF opens without a password, it's saved without restrictions."
+        },
+        {
+          "q": "Are my files uploaded to a server?",
+          "a": "No. Everything happens in your browser: your files never leave your device."
+        }
+      ]
+    },
+    "pdf-watermark": {
+      "name": "Watermark PDF",
+      "short": "Add text like “CONFIDENTIAL” to every page.",
+      "keywords": "watermark stamp text confidential draft pdf",
+      "metaTitle": "Add a watermark to a PDF online for free",
+      "metaDescription": "Put a text watermark on every page of your PDFs, with the color, size, opacity and angle you choose.",
+      "intro": "Mark your PDFs with a text on every page, such as “CONFIDENTIAL” or “DRAFT”.",
+      "steps": [
+        "Type the text and choose color, size, opacity and angle.",
+        "Add your PDFs and tap “Watermark”.",
+        "Download the marked PDFs."
+      ],
+      "faq": [
+        {
+          "q": "Can the watermark be removed later?",
+          "a": "It's drawn on the page. Someone with a PDF editor could remove it, so it doesn't replace a password."
+        },
+        {
+          "q": "Why don't some characters show up?",
+          "a": "A standard font is used: it includes accented letters, but not emoji or other alphabets. Those characters are skipped."
+        },
+        {
+          "q": "Are my files uploaded to a server?",
+          "a": "No. Everything happens in your browser: your files never leave your device."
+        }
+      ]
+    },
+    "ocr": {
+      "name": "OCR: text from images and PDFs",
+      "short": "Recognize the text in photos, screenshots and scanned PDFs.",
+      "keywords": "ocr recognize text image photo scan scanned pdf extract tesseract",
+      "metaTitle": "Free online OCR: extract text from images and PDFs",
+      "metaDescription": "Recognize the text in photos, screenshots and scanned PDFs in Spanish and English. Everything runs in your browser.",
+      "intro": "Turn the text in a photo, screenshot or scanned PDF into editable text.",
+      "steps": [
+        "Choose the languages of the text.",
+        "Add images or PDFs. Recognition runs on your device.",
+        "Copy the text or download it as .txt."
+      ],
+      "faq": [
+        {
+          "q": "How accurate is it?",
+          "a": "It works very well with sharp photos of printed text. Handwriting and blurry or skewed photos give worse results."
+        },
+        {
+          "q": "Why does it take a while?",
+          "a": "Recognition is heavy work and runs on your device, page by page. It can be slower on a phone."
+        },
+        {
+          "q": "What does it use?",
+          "a": "Tesseract, a free OCR engine, compiled to WebAssembly. The engine and languages are downloaded the first time."
+        },
+        {
+          "q": "Are my files uploaded to a server?",
+          "a": "No. Everything happens in your browser: your files never leave your device."
+        }
+      ]
+    },
+    "csv-to-json": {
+      "name": "CSV to JSON",
+      "short": "Turn a CSV table into a JSON list.",
+      "keywords": "csv to json convert",
+      "metaTitle": "Convert CSV to JSON online for free",
+      "metaDescription": "Convert a CSV to JSON with a preview, in your browser and without uploading files.",
+      "intro": "Turn your CSV into a list of JSON objects, with numbers and true/false values detected."
+    },
+    "json-to-csv": {
+      "name": "JSON to CSV",
+      "short": "Turn JSON into a CSV table for Excel.",
+      "keywords": "json to csv convert table excel",
+      "metaTitle": "Convert JSON to CSV online for free",
+      "metaDescription": "Convert JSON to CSV with a table preview. Nested objects become columns. No uploads.",
+      "intro": "Turn your JSON into a CSV that opens correctly in Excel and Google Sheets."
+    },
+    "excel-to-csv": {
+      "name": "Excel to CSV",
+      "short": "Convert an .xlsx spreadsheet to CSV.",
+      "keywords": "excel xlsx to csv convert spreadsheet",
+      "metaTitle": "Convert Excel (XLSX) to CSV online for free",
+      "metaDescription": "Convert the first sheet of an Excel file to CSV with a preview, in your browser.",
+      "intro": "Turn your Excel spreadsheet into a CSV to import it into other systems."
+    },
+    "csv-to-excel": {
+      "name": "CSV to Excel",
+      "short": "Turn a CSV into an .xlsx spreadsheet.",
+      "keywords": "csv to excel xlsx convert spreadsheet",
+      "metaTitle": "Convert CSV to Excel (XLSX) online for free",
+      "metaDescription": "Convert a CSV to Excel with a bold header row, in your browser and without uploading files.",
+      "intro": "Turn your CSV into a ready-to-use Excel spreadsheet."
+    },
+    "zip-create": {
+      "name": "Create ZIP",
+      "short": "Pack files or a folder into a ZIP.",
+      "keywords": "create zip compress pack files folder",
+      "metaTitle": "Create a ZIP online for free, without uploading",
+      "metaDescription": "Compress files or a whole folder into a ZIP right in your browser.",
+      "intro": "Pack several files, or a whole folder, into a single ZIP.",
+      "steps": [
+        "Add files or choose a folder.",
+        "Give it a name and choose the compression.",
+        "Tap “Create ZIP” and download it."
+      ],
+      "faq": [
+        {
+          "q": "Are folders kept?",
+          "a": "Yes. If you choose a folder, its structure is kept inside the ZIP."
+        },
+        {
+          "q": "Can I add a password?",
+          "a": "Not yet."
+        },
+        {
+          "q": "Are my files uploaded to a server?",
+          "a": "No. Everything happens in your browser: your files never leave your device."
+        }
+      ]
+    },
+    "zip-extract": {
+      "name": "Extract ZIP",
+      "short": "See what's inside a ZIP and download only what you need.",
+      "keywords": "extract unzip open decompress zip files",
+      "metaTitle": "Open and extract a ZIP online for free",
+      "metaDescription": "See the contents of a ZIP and download the files you want, without installing anything or uploading it.",
+      "intro": "Open a ZIP in the browser, on your phone too, and download the files you need.",
+      "steps": [
+        "Add a ZIP file.",
+        "Search the file list.",
+        "Download each file with its button."
+      ],
+      "faq": [
+        {
+          "q": "Does it work with RAR or 7z?",
+          "a": "Only ZIP for now."
+        },
+        {
+          "q": "What about password-protected ZIPs?",
+          "a": "They're not supported yet."
+        },
+        {
+          "q": "Are my files uploaded to a server?",
+          "a": "No. Everything happens in your browser: your files never leave your device."
+        }
+      ]
     }
   },
   "dropzone": {
@@ -462,6 +904,9 @@
     "encodeFailed": "We couldn't create the result. Try another output format.",
     "outOfMemory": "Your device ran out of memory. Try a smaller image or close other tabs.",
     "canceled": "Canceled",
+    "pdfEncrypted": "This PDF needs a password to open. Remove it first with “Unlock PDF”.",
+    "wrongPassword": "The password is incorrect.",
+    "parseFailed": "We couldn't read the data. Check that the file isn't damaged and that the format chosen in “Read as” is right.",
     "unknown": "Something went wrong. Please try again."
   },
   "notFound": {
@@ -685,5 +1130,167 @@
     "previewLabel": "Generated QR code",
     "empty": "Fill in the details to see the code.",
     "tooLong": "There's too much text for a QR code. Make it shorter."
+  },
+  "task": {
+    "cancel": "Cancel",
+    "results": "Result",
+    "start": "{count, plural, one {Process # file} other {Process # files}}",
+    "showPreview": "Show the text",
+    "changeFile": "Change file",
+    "orderHint": "Drag to change the order (on a phone, press and hold) or use the arrows.",
+    "dragHandle": "Move {name}",
+    "moveUp": "Move {name} up",
+    "moveDown": "Move {name} down",
+    "removeFile": "Remove {name}",
+    "copyText": "Copy text",
+    "copied": "Copied"
+  },
+  "pdf": {
+    "options": "Options",
+    "mergedName": "merged.pdf",
+    "filesInOrder": "PDFs in the order they will be merged",
+    "addAtLeastTwo": "Add at least two PDFs",
+    "mergeCount": "Merge {count} PDFs",
+    "merging": "Merging PDFs…",
+    "pageCount": "{count, plural, one {# page} other {# pages}}",
+    "pagesSlug": "pages",
+    "splitMode": "How to split",
+    "modeRanges": "By ranges",
+    "modeEach": "Every page",
+    "modeSelect": "Pick pages",
+    "rangesLabel": "Page ranges",
+    "rangesHint": "Separate with commas. Each range becomes a PDF: “1-3, 4-6” makes two files. “8-” goes to the end.",
+    "rangesInvalid": "Check the ranges: they must be between 1 and {count}.",
+    "eachHint": "{count, plural, one {Creates # PDF} other {Creates # PDFs, one per page}}.",
+    "selectHint": "Tap the pages you want to extract. They are joined into one PDF.",
+    "splitInto": "{count, plural, one {Create # PDF} other {Create # PDFs}}",
+    "split": "Split",
+    "splitting": "Splitting…",
+    "pages": "Pages",
+    "pageLabel": "Page {number}",
+    "selectPage": "Pick page {number}",
+    "dragPage": "Move page {number}",
+    "rotateLeft": "Rotate page {number} left",
+    "rotateRight": "Rotate page {number} right",
+    "deletePage": "Delete page {number}",
+    "rotatedSuffix": "-rotated",
+    "organizedSuffix": "-organized",
+    "rotateHint": "Rotate each page with its buttons, or all of them at once.",
+    "organizeHint": "Drag pages to reorder them (on a phone, press and hold). You can also rotate or delete them.",
+    "rotateAllLeft": "All left",
+    "rotateAllRight": "All right",
+    "reset": "Undo changes",
+    "savePdf": "Save PDF",
+    "saving": "Saving the PDF…",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "protectCount": "{count, plural, one {Protect # PDF} other {Protect # PDFs}}",
+    "typePasswordFirst": "Type the password twice",
+    "password": "Password",
+    "confirmPassword": "Repeat the password",
+    "passwordMismatch": "The passwords don't match.",
+    "passwordHint": "Keep it safe: the PDF can't be opened without it.",
+    "protectedSuffix": "-protected",
+    "aes256": "AES-256 encrypted",
+    "unlockCount": "{count, plural, one {Unlock # PDF} other {Unlock # PDFs}}",
+    "currentPassword": "Current password",
+    "unlockHint": "If the PDF opens without a password and only restricts editing, leave this empty.",
+    "unlockedSuffix": "-unlocked",
+    "watermarkCount": "{count, plural, one {Watermark # PDF} other {Watermark # PDFs}}",
+    "watermarkPlaceholder": "CONFIDENTIAL",
+    "tileWatermark": "Repeat as a pattern across the page",
+    "watermarkFontHint": "Uses a standard font: accented letters work, emoji and other alphabets don't.",
+    "watermarkSuffix": "-watermarked",
+    "compressionLevel": "Compression level",
+    "levels": {
+      "light": "Light",
+      "balanced": "Recommended",
+      "strong": "Strong"
+    },
+    "levelHints": {
+      "light": "Images at 300 dpi: nearly lossless, good for printing.",
+      "balanced": "Images at 150 dpi: a good balance for reading on screen and emailing.",
+      "strong": "Images at 96 dpi: the smallest file, for quick sharing. It may look blurry when zoomed in."
+    },
+    "compressedSuffix": "-compressed",
+    "alreadySmall": "already optimized",
+    "noText": "No selectable text (it may be a scan).",
+    "tryOcr": "Try OCR.",
+    "imageFormat": "Image format",
+    "resolution": "Resolution",
+    "dpiHints": {
+      "72": "For screens. Small files.",
+      "150": "Good quality for screens and documents.",
+      "300": "Print quality. Large files."
+    },
+    "imageCount": "{count, plural, one {# image} other {# images in a ZIP}}",
+    "imagesPdfName": "images",
+    "pageSize": "Page size",
+    "letter": "Letter",
+    "fitImage": "Same as image",
+    "orientation": "Orientation",
+    "orientationAuto": "Automatic",
+    "portrait": "Portrait",
+    "landscape": "Landscape",
+    "margin": "Margin",
+    "marginNone": "None",
+    "marginSmall": "Small",
+    "marginLarge": "Large",
+    "imagesInOrder": "Images in page order",
+    "createPdf": "{count, plural, one {Create a PDF with # image} other {Create a PDF with # images}}",
+    "creatingPdf": "Creating the PDF…"
+  },
+  "ocr": {
+    "languages": "Text languages",
+    "languagesHint": "Pick only the ones in your files: recognition is more accurate and faster.",
+    "language": {
+      "spa": "Spanish",
+      "eng": "English"
+    },
+    "downloadNote": "The first time, the OCR engine is downloaded (about 10 MB). Your files never leave your device.",
+    "noText": "No text found."
+  },
+  "data": {
+    "options": "Options",
+    "preview": "Preview",
+    "summary": "{rows, plural, one {# row} other {# rows}} · {columns, plural, one {# column} other {# columns}} · read as {format}",
+    "previewCaption": "First {shown} of {total} rows",
+    "previewMore": "Showing the first {shown} of {total} rows. The converted file includes all of them.",
+    "readAs": "Read as",
+    "readAsHint": "Detected automatically. Change it if the preview looks wrong.",
+    "convertTo": "Convert to",
+    "hints": {
+      "csv": "Comma-separated values, UTF-8 encoded so Excel opens it correctly.",
+      "tsv": "Tab-separated values.",
+      "json": "A list of objects. Columns with a dot (“address.city”) become nested objects.",
+      "xml": "One <row> element per row.",
+      "yaml": "A list of objects, easy to read and edit by hand.",
+      "xlsx": "Excel spreadsheet with the first row as the header."
+    },
+    "reading": "Reading the file…",
+    "convertButton": "Convert to {format}",
+    "converting": "Converting…"
+  },
+  "archive": {
+    "defaultName": "files",
+    "fileCount": "{count, plural, one {# file} other {# files}}",
+    "anyFile": "Any file type",
+    "chooseFolder": "Choose a folder",
+    "contents": "Contents",
+    "options": "Options",
+    "zipName": "ZIP name",
+    "compression": "Compression",
+    "levels": {
+      "store": "None",
+      "normal": "Normal",
+      "max": "Maximum"
+    },
+    "compressionHint": "Photos, videos and PDFs are already compressed: they are stored as they are, so the ZIP is created faster.",
+    "createZip": "Create ZIP",
+    "creating": "Creating the ZIP…",
+    "opening": "Opening the ZIP…",
+    "uncompressed": "uncompressed",
+    "filter": "Search the ZIP",
+    "extractHint": "Download each file with its button. Password-protected ZIPs are not supported."
   }
 }

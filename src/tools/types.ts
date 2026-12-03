@@ -4,7 +4,7 @@ import type { Locale } from "@/i18n/routing";
 import type { FileKind } from "@/lib/limits";
 
 /** Home page sections, in display order. */
-export const CATEGORIES = ["convert", "compress", "pdf", "image", "metadata", "extras"] as const;
+export const CATEGORIES = ["convert", "compress", "pdf", "image", "data", "metadata", "extras"] as const;
 export type ToolCategory = (typeof CATEGORIES)[number];
 
 interface ToolBase {

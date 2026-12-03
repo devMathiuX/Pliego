@@ -38,6 +38,7 @@
     "compress": "Comprimir",
     "pdf": "PDF",
     "image": "Imagen",
+    "data": "Datos y archivos",
     "metadata": "Metadatos",
     "extras": "Extras"
   },
@@ -118,13 +119,61 @@
     },
     "data-convert": {
       "name": "Convertir datos",
-      "short": "CSV, JSON, XML, YAML y Excel, con vista previa.",
-      "keywords": "convertir csv json xml yaml excel xlsx tabla datos"
+      "short": "Pasá entre CSV, Excel, JSON, XML y YAML con vista previa.",
+      "keywords": "convertir csv json xml yaml excel xlsx tsv datos tabla planilla",
+      "metaTitle": "Convertir CSV, Excel, JSON, XML y YAML online gratis",
+      "metaDescription": "Convertí datos entre CSV, TSV, Excel, JSON, XML y YAML con vista previa de la tabla, sin subir archivos.",
+      "intro": "Convertí tablas y datos entre los formatos más usados, viendo antes cómo quedan.",
+      "steps": [
+        "Agregá un archivo CSV, TSV, Excel, JSON, XML o YAML.",
+        "Revisá la vista previa y elegí el formato de salida.",
+        "Tocá «Convertir» y descargá el archivo."
+      ],
+      "faq": [
+        {
+          "q": "¿Qué pasa con los datos anidados?",
+          "a": "Al pasar JSON, XML o YAML a una tabla, los objetos anidados se vuelven columnas con punto («direccion.ciudad»). Al volver a JSON se reconstruyen."
+        },
+        {
+          "q": "¿Se leen todas las hojas de un Excel?",
+          "a": "Se lee la primera hoja."
+        },
+        {
+          "q": "¿Cambian los números?",
+          "a": "No. Los valores como «007» o «12.50» se mantienen como texto para no perder ceros."
+        },
+        {
+          "q": "¿Mis archivos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador: tus archivos no salen de tu dispositivo."
+        }
+      ]
     },
     "pdf-compress": {
       "name": "Comprimir PDF",
-      "short": "Tres niveles de compresión para tus PDF.",
-      "keywords": "comprimir reducir achicar peso pdf documento"
+      "short": "Achicá el peso de tus PDF con 3 niveles de compresión.",
+      "keywords": "comprimir reducir achicar peso tamaño pdf compresión",
+      "metaTitle": "Comprimir PDF online gratis, sin subir archivos",
+      "metaDescription": "Reducí el peso de tus PDF con tres niveles de compresión. Se procesan en tu navegador con Ghostscript.",
+      "intro": "Reducí el peso de tus PDF para mandarlos por mail o subirlos a un formulario.",
+      "steps": [
+        "Elegí el nivel: liviana, recomendada o fuerte.",
+        "Agregá tus PDF. Se comprimen de a uno en tu dispositivo.",
+        "Descargá cada PDF o todos juntos en un ZIP."
+      ],
+      "faq": [
+        {
+          "q": "¿Cuánto se achica?",
+          "a": "Depende del contenido. Los PDF con muchas fotos o escaneos se achican mucho; los que son solo texto, poco. Si no se puede achicar, te devolvemos el original."
+        },
+        {
+          "q": "¿Qué usa Pliego para comprimir?",
+          "a": "Ghostscript, un programa libre (licencia AGPL) compilado a WebAssembly para que corra en tu navegador. La primera vez se descargan unos 15 MB."
+        },
+        {
+          "q": "¿Mis archivos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador: tus archivos no salen de tu dispositivo."
+        }
+      ]
     },
     "video-compress": {
       "name": "Comprimir video",
@@ -134,12 +183,56 @@
     "pdf-merge": {
       "name": "Unir PDF",
       "short": "Juntá varios PDF en uno, en el orden que quieras.",
-      "keywords": "unir juntar combinar fusionar pdf"
+      "keywords": "unir juntar combinar fusionar pdf",
+      "metaTitle": "Unir PDF online gratis, sin subir archivos",
+      "metaDescription": "Combiná varios PDF en un solo archivo y elegí el orden arrastrando. Todo en tu navegador.",
+      "intro": "Juntá varios PDF en un solo archivo, en el orden que elijas.",
+      "steps": [
+        "Agregá dos o más PDF.",
+        "Ordenalos arrastrando o con las flechas.",
+        "Tocá «Unir» y descargá el PDF."
+      ],
+      "faq": [
+        {
+          "q": "¿Hay un límite de archivos?",
+          "a": "No hay un número fijo. El límite es la memoria de tu dispositivo: en el celular conviene unir de a pocos archivos grandes."
+        },
+        {
+          "q": "¿Funciona con PDF protegidos?",
+          "a": "Si tienen contraseña para abrirse, primero quitásela con «Desbloquear PDF»."
+        },
+        {
+          "q": "¿Mis archivos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador: tus archivos no salen de tu dispositivo."
+        }
+      ]
     },
     "pdf-split": {
       "name": "Dividir PDF",
-      "short": "Separá por rangos, cada N páginas o extraé páginas.",
-      "keywords": "dividir separar cortar extraer paginas pdf"
+      "short": "Separá un PDF por rangos, por página o elegí qué páginas sacar.",
+      "keywords": "dividir separar cortar extraer paginas pdf",
+      "metaTitle": "Dividir PDF online gratis: por rangos o páginas",
+      "metaDescription": "Separá un PDF en varios archivos o extraé las páginas que necesitás, en tu navegador y sin subir nada.",
+      "intro": "Separá un PDF en partes o sacá solo las páginas que necesitás.",
+      "steps": [
+        "Agregá un PDF.",
+        "Elegí cómo dividirlo: por rangos, cada página o tocando las páginas que querés.",
+        "Descargá los PDF resultantes, sueltos o en un ZIP."
+      ],
+      "faq": [
+        {
+          "q": "¿Cómo escribo los rangos?",
+          "a": "Separados por coma, por ejemplo «1-3, 5, 8-». Cada rango se guarda como un PDF aparte."
+        },
+        {
+          "q": "¿El PDF original cambia?",
+          "a": "No. Se crean archivos nuevos; el original queda igual."
+        },
+        {
+          "q": "¿Mis archivos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador: tus archivos no salen de tu dispositivo."
+        }
+      ]
     },
     "image-resize": {
       "name": "Redimensionar imagen",
@@ -425,6 +518,355 @@
           "a": "No. Todo ocurre en tu navegador."
         }
       ]
+    },
+    "images-to-pdf": {
+      "name": "Imágenes a PDF",
+      "short": "Juntá fotos JPG, PNG o WebP en un PDF, en el orden que quieras.",
+      "keywords": "imagenes fotos jpg png webp a pdf convertir juntar crear pdf",
+      "metaTitle": "Convertir imágenes a PDF online gratis (JPG, PNG)",
+      "metaDescription": "Juntá varias fotos en un solo PDF, ordenalas arrastrando y elegí tamaño de página y márgenes. Sin subir archivos.",
+      "intro": "Creá un PDF con tus fotos o capturas, una por página, en el orden que elijas.",
+      "steps": [
+        "Elegí el tamaño de página, la orientación y el margen.",
+        "Agregá tus imágenes y ordenalas arrastrando o con las flechas.",
+        "Tocá «Crear PDF» y descargalo."
+      ],
+      "faq": [
+        {
+          "q": "¿Se pierde calidad?",
+          "a": "Las fotos JPG y PNG se insertan tal cual, sin recomprimir. Otros formatos se convierten a JPG de alta calidad."
+        },
+        {
+          "q": "¿Las fotos del celular salen giradas?",
+          "a": "No. Pliego respeta la orientación que guarda la cámara."
+        },
+        {
+          "q": "¿Mis archivos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador: tus archivos no salen de tu dispositivo."
+        }
+      ]
+    },
+    "pdf-to-images": {
+      "name": "PDF a imágenes",
+      "short": "Pasá cada página de un PDF a JPG o PNG.",
+      "keywords": "pdf a imagen jpg png convertir paginas exportar",
+      "metaTitle": "Convertir PDF a JPG o PNG online gratis",
+      "metaDescription": "Convertí cada página de un PDF en una imagen JPG o PNG, a 72, 150 o 300 dpi, sin subir el archivo.",
+      "intro": "Convertí cada página de tus PDF en una imagen, lista para compartir o insertar en otro documento.",
+      "steps": [
+        "Elegí el formato (JPG o PNG) y la resolución.",
+        "Agregá uno o varios PDF. Cada página se dibuja en tu dispositivo.",
+        "Descargá las imágenes: si son varias, vienen en un ZIP."
+      ],
+      "faq": [
+        {
+          "q": "¿Qué resolución elijo?",
+          "a": "150 dpi alcanza para la pantalla y la mayoría de los usos. 300 dpi es calidad de impresión, pero los archivos pesan más."
+        },
+        {
+          "q": "¿JPG o PNG?",
+          "a": "JPG pesa menos y va bien para páginas con fotos. PNG es mejor para texto y gráficos nítidos."
+        },
+        {
+          "q": "¿Mis archivos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador: tus archivos no salen de tu dispositivo."
+        }
+      ]
+    },
+    "pdf-to-jpg": {
+      "name": "PDF a JPG",
+      "short": "Convertí las páginas de un PDF a imágenes JPG.",
+      "keywords": "pdf a jpg jpeg convertir pasar imagen",
+      "metaTitle": "Convertir PDF a JPG online gratis",
+      "metaDescription": "Pasá cada página de tu PDF a JPG en tu navegador, sin subir archivos.",
+      "intro": "Convertí cada página de tu PDF en una imagen JPG."
+    },
+    "pdf-to-png": {
+      "name": "PDF a PNG",
+      "short": "Convertí las páginas de un PDF a imágenes PNG.",
+      "keywords": "pdf a png convertir pasar imagen",
+      "metaTitle": "Convertir PDF a PNG online gratis",
+      "metaDescription": "Pasá cada página de tu PDF a PNG, ideal para texto y gráficos nítidos, sin subir archivos.",
+      "intro": "Convertí cada página de tu PDF en una imagen PNG nítida."
+    },
+    "pdf-to-text": {
+      "name": "PDF a texto",
+      "short": "Sacá el texto de un PDF a un archivo TXT.",
+      "keywords": "pdf a texto txt extraer copiar texto",
+      "metaTitle": "Extraer texto de un PDF online gratis (PDF a TXT)",
+      "metaDescription": "Copiá todo el texto de un PDF a un archivo .txt en segundos, sin subirlo a ningún servidor.",
+      "intro": "Extraé el texto de tus PDF para copiarlo, buscarlo o editarlo.",
+      "steps": [
+        "Agregá uno o varios PDF.",
+        "Pliego lee el texto de cada página en tu dispositivo.",
+        "Copiá el texto o descargalo como .txt."
+      ],
+      "faq": [
+        {
+          "q": "¿Funciona con PDF escaneados?",
+          "a": "Un escaneo es una imagen y no tiene texto para extraer. Para esos usá la herramienta de OCR, que reconoce el texto en la imagen."
+        },
+        {
+          "q": "¿Se mantiene el formato?",
+          "a": "Se conservan los saltos de línea, pero no las tipografías, colores ni tablas."
+        },
+        {
+          "q": "¿Mis archivos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador: tus archivos no salen de tu dispositivo."
+        }
+      ]
+    },
+    "pdf-organize": {
+      "name": "Ordenar páginas de PDF",
+      "short": "Reordená, girá y borrá páginas viendo las miniaturas.",
+      "keywords": "ordenar reordenar organizar mover borrar eliminar paginas pdf",
+      "metaTitle": "Ordenar páginas de un PDF online gratis",
+      "metaDescription": "Arrastrá las miniaturas para reordenar las páginas de tu PDF, giralas o borralas. Sin subir el archivo.",
+      "intro": "Reordená las páginas de un PDF arrastrando sus miniaturas. También podés girarlas o borrarlas.",
+      "steps": [
+        "Agregá un PDF y esperá las miniaturas.",
+        "Arrastrá las páginas, giralas o borralas.",
+        "Tocá «Guardar PDF» y descargalo."
+      ],
+      "faq": [
+        {
+          "q": "¿Puedo usarlo con el teclado?",
+          "a": "Sí. Enfocá una página, apretá Espacio para levantarla, movela con las flechas y apretá Espacio otra vez para soltarla."
+        },
+        {
+          "q": "¿Se pierden los enlaces o el índice?",
+          "a": "El contenido de las páginas se mantiene, pero el índice (marcadores) del PDF original no se copia."
+        },
+        {
+          "q": "¿Mis archivos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador: tus archivos no salen de tu dispositivo."
+        }
+      ]
+    },
+    "pdf-rotate": {
+      "name": "Rotar PDF",
+      "short": "Girá todas las páginas o solo algunas.",
+      "keywords": "rotar girar dar vuelta paginas pdf orientacion",
+      "metaTitle": "Rotar PDF online gratis: girá una o todas las páginas",
+      "metaDescription": "Girá las páginas de tu PDF 90° o 180°, una por una o todas juntas, en tu navegador.",
+      "intro": "Enderezá las páginas que quedaron de costado o al revés.",
+      "steps": [
+        "Agregá un PDF.",
+        "Girá cada página con sus botones, o todas juntas.",
+        "Guardá y descargá el PDF corregido."
+      ],
+      "faq": [
+        {
+          "q": "¿Se pierde calidad?",
+          "a": "No. Girar solo cambia cómo se muestra la página; el contenido no se recomprime."
+        },
+        {
+          "q": "¿Puedo girar varias páginas a la vez?",
+          "a": "Sí, con «Todas a la izquierda» o «Todas a la derecha»."
+        },
+        {
+          "q": "¿Mis archivos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador: tus archivos no salen de tu dispositivo."
+        }
+      ]
+    },
+    "pdf-protect": {
+      "name": "Proteger PDF con contraseña",
+      "short": "Agregá una contraseña para abrir tus PDF (AES-256).",
+      "keywords": "proteger contraseña clave cifrar encriptar bloquear pdf seguridad",
+      "metaTitle": "Poner contraseña a un PDF online gratis (AES-256)",
+      "metaDescription": "Protegé tus PDF con una contraseña y cifrado AES-256, en tu navegador. El archivo y la contraseña no salen de tu dispositivo.",
+      "intro": "Protegé tus PDF con una contraseña: sin ella no se pueden abrir.",
+      "steps": [
+        "Escribí la contraseña dos veces.",
+        "Agregá uno o varios PDF y tocá «Proteger».",
+        "Descargá los PDF protegidos."
+      ],
+      "faq": [
+        {
+          "q": "¿Qué tan seguro es?",
+          "a": "Se usa cifrado AES-256, el estándar actual de los PDF. La seguridad depende de que la contraseña sea larga y difícil de adivinar."
+        },
+        {
+          "q": "¿Y si me olvido la contraseña?",
+          "a": "No hay forma de recuperarla: Pliego no la guarda ni la ve. Anotala en un lugar seguro."
+        },
+        {
+          "q": "¿La contraseña viaja por internet?",
+          "a": "No. El cifrado se hace en tu navegador."
+        }
+      ]
+    },
+    "pdf-unlock": {
+      "name": "Desbloquear PDF",
+      "short": "Quitá la contraseña de un PDF que podés abrir.",
+      "keywords": "desbloquear quitar sacar contraseña clave proteccion pdf",
+      "metaTitle": "Quitar la contraseña de un PDF online gratis",
+      "metaDescription": "Sacale la contraseña a un PDF que ya sabés abrir, para no tener que escribirla cada vez. En tu navegador.",
+      "intro": "Quitá la contraseña de un PDF del que conocés la clave.",
+      "steps": [
+        "Escribí la contraseña actual del PDF.",
+        "Agregá el PDF y tocá «Desbloquear».",
+        "Descargá el PDF sin contraseña."
+      ],
+      "faq": [
+        {
+          "q": "¿Sirve si no sé la contraseña?",
+          "a": "No. Pliego no rompe contraseñas: necesitás saberla."
+        },
+        {
+          "q": "¿Y si solo tiene restricciones de edición o impresión?",
+          "a": "Dejá el campo vacío: si el PDF se abre sin contraseña, se guardan sin restricciones."
+        },
+        {
+          "q": "¿Mis archivos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador: tus archivos no salen de tu dispositivo."
+        }
+      ]
+    },
+    "pdf-watermark": {
+      "name": "Marca de agua en PDF",
+      "short": "Agregá un texto como «CONFIDENCIAL» a todas las páginas.",
+      "keywords": "marca de agua sello texto confidencial borrador pdf",
+      "metaTitle": "Agregar marca de agua a un PDF online gratis",
+      "metaDescription": "Poné un texto como marca de agua en todas las páginas de tus PDF, con color, tamaño, opacidad y ángulo a elección.",
+      "intro": "Marcá tus PDF con un texto en todas sus páginas, por ejemplo «CONFIDENCIAL» o «BORRADOR».",
+      "steps": [
+        "Escribí el texto y elegí color, tamaño, opacidad y ángulo.",
+        "Agregá tus PDF y tocá «Agregar marca».",
+        "Descargá los PDF marcados."
+      ],
+      "faq": [
+        {
+          "q": "¿Se puede quitar la marca después?",
+          "a": "Queda dibujada en la página. Alguien con un editor de PDF podría quitarla, así que no reemplaza a una contraseña."
+        },
+        {
+          "q": "¿Por qué no aparecen algunos caracteres?",
+          "a": "Se usa una tipografía estándar que incluye acentos y ñ, pero no emojis ni otros alfabetos. Esos caracteres se omiten."
+        },
+        {
+          "q": "¿Mis archivos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador: tus archivos no salen de tu dispositivo."
+        }
+      ]
+    },
+    "ocr": {
+      "name": "OCR: texto de imágenes y PDF",
+      "short": "Reconocé el texto de fotos, capturas y PDF escaneados.",
+      "keywords": "ocr reconocer texto imagen foto escaneo escaneado pdf extraer tesseract",
+      "metaTitle": "OCR online gratis: extraer texto de imágenes y PDF",
+      "metaDescription": "Reconocé el texto de fotos, capturas y PDF escaneados en español e inglés. Todo se procesa en tu navegador.",
+      "intro": "Convertí en texto editable lo que aparece en una foto, una captura o un PDF escaneado.",
+      "steps": [
+        "Elegí los idiomas del texto.",
+        "Agregá imágenes o PDF. El reconocimiento corre en tu dispositivo.",
+        "Copiá el texto o descargalo como .txt."
+      ],
+      "faq": [
+        {
+          "q": "¿Qué tan preciso es?",
+          "a": "Con fotos nítidas y texto impreso funciona muy bien. La letra manuscrita, las fotos borrosas o torcidas dan peores resultados."
+        },
+        {
+          "q": "¿Por qué tarda?",
+          "a": "El reconocimiento es un trabajo pesado y se hace en tu dispositivo, página por página. En el celular puede tardar más."
+        },
+        {
+          "q": "¿Qué usa?",
+          "a": "Tesseract, un motor de OCR libre, compilado a WebAssembly. La primera vez se descargan el motor y los idiomas."
+        },
+        {
+          "q": "¿Mis archivos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador: tus archivos no salen de tu dispositivo."
+        }
+      ]
+    },
+    "csv-to-json": {
+      "name": "CSV a JSON",
+      "short": "Convertí una tabla CSV en una lista JSON.",
+      "keywords": "csv a json convertir pasar",
+      "metaTitle": "Convertir CSV a JSON online gratis",
+      "metaDescription": "Pasá un CSV a JSON con vista previa, en tu navegador y sin subir archivos.",
+      "intro": "Convertí tu CSV en una lista de objetos JSON, con números y valores verdaderos/falsos detectados."
+    },
+    "json-to-csv": {
+      "name": "JSON a CSV",
+      "short": "Convertí un JSON en una tabla CSV para Excel.",
+      "keywords": "json a csv convertir pasar tabla excel",
+      "metaTitle": "Convertir JSON a CSV online gratis",
+      "metaDescription": "Pasá un JSON a CSV con vista previa de la tabla. Los objetos anidados se vuelven columnas. Sin subir archivos.",
+      "intro": "Convertí tu JSON en un CSV que se abre bien en Excel y Google Sheets."
+    },
+    "excel-to-csv": {
+      "name": "Excel a CSV",
+      "short": "Convertí una planilla .xlsx a CSV.",
+      "keywords": "excel xlsx a csv convertir pasar planilla",
+      "metaTitle": "Convertir Excel (XLSX) a CSV online gratis",
+      "metaDescription": "Pasá la primera hoja de un Excel a CSV con vista previa, en tu navegador.",
+      "intro": "Convertí tu planilla de Excel a CSV para importarla en otros sistemas."
+    },
+    "csv-to-excel": {
+      "name": "CSV a Excel",
+      "short": "Convertí un CSV en una planilla .xlsx.",
+      "keywords": "csv a excel xlsx convertir pasar planilla",
+      "metaTitle": "Convertir CSV a Excel (XLSX) online gratis",
+      "metaDescription": "Pasá un CSV a Excel con encabezado en negrita, en tu navegador y sin subir archivos.",
+      "intro": "Convertí tu CSV en una planilla de Excel lista para usar."
+    },
+    "zip-create": {
+      "name": "Crear ZIP",
+      "short": "Juntá archivos o una carpeta en un ZIP.",
+      "keywords": "crear zip comprimir juntar archivos carpeta",
+      "metaTitle": "Crear un ZIP online gratis, sin subir archivos",
+      "metaDescription": "Comprimí archivos o una carpeta entera en un ZIP directamente en tu navegador.",
+      "intro": "Juntá varios archivos, o una carpeta entera, en un único ZIP.",
+      "steps": [
+        "Agregá archivos o elegí una carpeta.",
+        "Poné un nombre y elegí la compresión.",
+        "Tocá «Crear ZIP» y descargalo."
+      ],
+      "faq": [
+        {
+          "q": "¿Se mantienen las carpetas?",
+          "a": "Sí, si elegís una carpeta se conserva su estructura dentro del ZIP."
+        },
+        {
+          "q": "¿Puedo ponerle contraseña?",
+          "a": "Todavía no."
+        },
+        {
+          "q": "¿Mis archivos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador: tus archivos no salen de tu dispositivo."
+        }
+      ]
+    },
+    "zip-extract": {
+      "name": "Extraer ZIP",
+      "short": "Mirá qué hay en un ZIP y descargá solo lo que necesitás.",
+      "keywords": "extraer descomprimir abrir unzip zip archivos",
+      "metaTitle": "Abrir y extraer un ZIP online gratis",
+      "metaDescription": "Mirá el contenido de un ZIP y descargá los archivos que quieras, sin instalar nada y sin subirlo.",
+      "intro": "Abrí un ZIP en el navegador, también en el celular, y descargá los archivos que necesitás.",
+      "steps": [
+        "Agregá un archivo ZIP.",
+        "Buscá en la lista de archivos.",
+        "Descargá cada archivo con su botón."
+      ],
+      "faq": [
+        {
+          "q": "¿Funciona con RAR o 7z?",
+          "a": "Por ahora solo con ZIP."
+        },
+        {
+          "q": "¿Y con ZIP protegidos con contraseña?",
+          "a": "No son compatibles todavía."
+        },
+        {
+          "q": "¿Mis archivos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador: tus archivos no salen de tu dispositivo."
+        }
+      ]
     }
   },
   "dropzone": {
@@ -462,6 +904,9 @@
     "encodeFailed": "No pudimos generar el resultado. Probá con otro formato de salida.",
     "outOfMemory": "Tu dispositivo se quedó sin memoria. Probá con una imagen más chica o cerrá otras pestañas.",
     "canceled": "Cancelado",
+    "pdfEncrypted": "Este PDF tiene contraseña para abrirse. Quitásela primero con «Desbloquear PDF».",
+    "wrongPassword": "La contraseña no es correcta.",
+    "parseFailed": "No pudimos leer los datos. Revisá que el archivo no esté dañado y que el formato elegido en «Leer como» sea el correcto.",
     "unknown": "Algo salió mal. Probá de nuevo."
   },
   "notFound": {
@@ -685,5 +1130,167 @@
     "previewLabel": "Código QR generado",
     "empty": "Completá los datos para ver el código.",
     "tooLong": "Hay demasiado texto para un código QR. Acortalo."
+  },
+  "task": {
+    "cancel": "Cancelar",
+    "results": "Resultado",
+    "start": "{count, plural, one {Procesar # archivo} other {Procesar # archivos}}",
+    "showPreview": "Ver el texto",
+    "changeFile": "Cambiar archivo",
+    "orderHint": "Arrastrá para cambiar el orden (en el celular, mantené apretado) o usá las flechas.",
+    "dragHandle": "Mover {name}",
+    "moveUp": "Subir {name}",
+    "moveDown": "Bajar {name}",
+    "removeFile": "Quitar {name}",
+    "copyText": "Copiar texto",
+    "copied": "Copiado"
+  },
+  "pdf": {
+    "options": "Opciones",
+    "mergedName": "pdf-unido.pdf",
+    "filesInOrder": "PDF en el orden en que se van a unir",
+    "addAtLeastTwo": "Agregá al menos dos PDF",
+    "mergeCount": "Unir {count} PDF",
+    "merging": "Uniendo los PDF…",
+    "pageCount": "{count, plural, one {# página} other {# páginas}}",
+    "pagesSlug": "paginas",
+    "splitMode": "Cómo dividir",
+    "modeRanges": "Por rangos",
+    "modeEach": "Cada página",
+    "modeSelect": "Elegir páginas",
+    "rangesLabel": "Rangos de páginas",
+    "rangesHint": "Separá con comas. Cada rango es un PDF: «1-3, 4-6» genera dos archivos. «8-» va hasta el final.",
+    "rangesInvalid": "Revisá los rangos: tienen que estar entre 1 y {count}.",
+    "eachHint": "{count, plural, one {Se genera # PDF} other {Se generan # PDF, uno por página}}.",
+    "selectHint": "Tocá las páginas que querés sacar. Se juntan en un solo PDF.",
+    "splitInto": "{count, plural, one {Crear # PDF} other {Crear # PDF}}",
+    "split": "Dividir",
+    "splitting": "Dividiendo…",
+    "pages": "Páginas",
+    "pageLabel": "Página {number}",
+    "selectPage": "Elegir la página {number}",
+    "dragPage": "Mover la página {number}",
+    "rotateLeft": "Girar la página {number} a la izquierda",
+    "rotateRight": "Girar la página {number} a la derecha",
+    "deletePage": "Borrar la página {number}",
+    "rotatedSuffix": "-rotado",
+    "organizedSuffix": "-ordenado",
+    "rotateHint": "Girá cada página con sus botones, o todas juntas.",
+    "organizeHint": "Arrastrá las páginas para ordenarlas (en el celular, mantené apretado). También podés girarlas o borrarlas.",
+    "rotateAllLeft": "Todas a la izquierda",
+    "rotateAllRight": "Todas a la derecha",
+    "reset": "Deshacer cambios",
+    "savePdf": "Guardar PDF",
+    "saving": "Guardando el PDF…",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "protectCount": "{count, plural, one {Proteger # PDF} other {Proteger # PDF}}",
+    "typePasswordFirst": "Escribí la contraseña dos veces",
+    "password": "Contraseña",
+    "confirmPassword": "Repetí la contraseña",
+    "passwordMismatch": "Las contraseñas no coinciden.",
+    "passwordHint": "Guardala bien: sin ella no se puede abrir el PDF.",
+    "protectedSuffix": "-protegido",
+    "aes256": "cifrado AES-256",
+    "unlockCount": "{count, plural, one {Desbloquear # PDF} other {Desbloquear # PDF}}",
+    "currentPassword": "Contraseña actual",
+    "unlockHint": "Si el PDF se abre sin contraseña y solo tiene restricciones de edición, dejá este campo vacío.",
+    "unlockedSuffix": "-desbloqueado",
+    "watermarkCount": "{count, plural, one {Agregar marca a # PDF} other {Agregar marca a # PDF}}",
+    "watermarkPlaceholder": "CONFIDENCIAL",
+    "tileWatermark": "Repetir en mosaico sobre toda la página",
+    "watermarkFontHint": "Usa una tipografía estándar: acentos y ñ sí, emojis y otros alfabetos no.",
+    "watermarkSuffix": "-marca-de-agua",
+    "compressionLevel": "Nivel de compresión",
+    "levels": {
+      "light": "Liviana",
+      "balanced": "Recomendada",
+      "strong": "Fuerte"
+    },
+    "levelHints": {
+      "light": "Imágenes a 300 dpi: casi sin pérdida, ideal para imprimir.",
+      "balanced": "Imágenes a 150 dpi: buen equilibrio para leer en pantalla y mandar por mail.",
+      "strong": "Imágenes a 96 dpi: el archivo más chico, para compartir rápido. Puede verse borroso al hacer zoom."
+    },
+    "compressedSuffix": "-comprimido",
+    "alreadySmall": "ya estaba optimizado",
+    "noText": "No tiene texto seleccionable (puede ser un escaneo).",
+    "tryOcr": "Probá con OCR.",
+    "imageFormat": "Formato de imagen",
+    "resolution": "Resolución",
+    "dpiHints": {
+      "72": "Para ver en pantalla. Archivos chicos.",
+      "150": "Buena calidad para pantalla y documentos.",
+      "300": "Calidad de impresión. Archivos grandes."
+    },
+    "imageCount": "{count, plural, one {# imagen} other {# imágenes en ZIP}}",
+    "imagesPdfName": "imagenes",
+    "pageSize": "Tamaño de página",
+    "letter": "Carta",
+    "fitImage": "Igual a la imagen",
+    "orientation": "Orientación",
+    "orientationAuto": "Automática",
+    "portrait": "Vertical",
+    "landscape": "Horizontal",
+    "margin": "Margen",
+    "marginNone": "Sin margen",
+    "marginSmall": "Chico",
+    "marginLarge": "Grande",
+    "imagesInOrder": "Imágenes en el orden de las páginas",
+    "createPdf": "{count, plural, one {Crear PDF con # imagen} other {Crear PDF con # imágenes}}",
+    "creatingPdf": "Creando el PDF…"
+  },
+  "ocr": {
+    "languages": "Idiomas del texto",
+    "languagesHint": "Elegí solo los que aparecen: el reconocimiento es más preciso y rápido.",
+    "language": {
+      "spa": "Español",
+      "eng": "Inglés"
+    },
+    "downloadNote": "La primera vez se descarga el motor de OCR (unos 10 MB). Tus archivos no salen de tu dispositivo.",
+    "noText": "No se encontró texto."
+  },
+  "data": {
+    "options": "Opciones",
+    "preview": "Vista previa",
+    "summary": "{rows, plural, one {# fila} other {# filas}} · {columns, plural, one {# columna} other {# columnas}} · leído como {format}",
+    "previewCaption": "Primeras {shown} de {total} filas",
+    "previewMore": "Se muestran las primeras {shown} filas de {total}. El archivo convertido las incluye todas.",
+    "readAs": "Leer como",
+    "readAsHint": "Se detecta solo. Cambialo si la vista previa no se ve bien.",
+    "convertTo": "Convertir a",
+    "hints": {
+      "csv": "Valores separados por comas, con codificación UTF-8 que Excel abre bien.",
+      "tsv": "Valores separados por tabulaciones.",
+      "json": "Una lista de objetos. Las columnas con punto («direccion.ciudad») se vuelven objetos anidados.",
+      "xml": "Un elemento <row> por fila.",
+      "yaml": "Una lista de objetos, fácil de leer y editar a mano.",
+      "xlsx": "Planilla de Excel con la primera fila como encabezado."
+    },
+    "reading": "Leyendo el archivo…",
+    "convertButton": "Convertir a {format}",
+    "converting": "Convirtiendo…"
+  },
+  "archive": {
+    "defaultName": "archivos",
+    "fileCount": "{count, plural, one {# archivo} other {# archivos}}",
+    "anyFile": "Cualquier tipo de archivo",
+    "chooseFolder": "Elegir una carpeta",
+    "contents": "Contenido",
+    "options": "Opciones",
+    "zipName": "Nombre del ZIP",
+    "compression": "Compresión",
+    "levels": {
+      "store": "Sin comprimir",
+      "normal": "Normal",
+      "max": "Máxima"
+    },
+    "compressionHint": "Fotos, videos y PDF ya vienen comprimidos: se guardan tal cual, así el ZIP se crea más rápido.",
+    "createZip": "Crear ZIP",
+    "creating": "Creando el ZIP…",
+    "opening": "Abriendo el ZIP…",
+    "uncompressed": "descomprimido",
+    "filter": "Buscar en el ZIP",
+    "extractHint": "Descargá cada archivo con su botón. Los ZIP con contraseña no son compatibles."
   }
 }
