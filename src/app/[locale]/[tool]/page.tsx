@@ -73,7 +73,7 @@ export default async function ToolPage({ params }: { params: Params }) {
   const Icon = tool.icon;
 
   return (
-    <div className="space-y-12">
+    <div className="mx-auto max-w-5xl space-y-12">
       <header className="space-y-4">
         <div className="flex items-center gap-3">
           <span className="flex size-11 items-center justify-center rounded-xl bg-muted">

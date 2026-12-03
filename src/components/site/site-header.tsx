@@ -8,7 +8,7 @@ export function SiteHeader() {
   const t = useTranslations("header");
   return (
     <header className="border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Link
           href="/"
           className="flex min-h-11 items-center gap-2 rounded-lg text-lg font-semibold tracking-tight"

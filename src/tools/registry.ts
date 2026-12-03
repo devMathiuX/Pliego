@@ -321,6 +321,7 @@ export const TOOLS = [
   },
   {
     id: "background-remove",
+    badge: "ai",
     status: "available",
     slug: { es: "quitar-fondo", en: "remove-background" },
     category: "image",
@@ -389,6 +390,7 @@ export const TOOLS = [
 
   {
     id: "office-to-pdf",
+    badge: "beta",
     status: "available",
     slug: { es: "office-a-pdf", en: "office-to-pdf" },
     category: "pdf",
@@ -468,6 +470,7 @@ export const TOOLS = [
   },
   {
     id: "ai-origin",
+    badge: "new",
     status: "available",
     slug: { es: "detector-ia", en: "ai-image-checker" },
     category: "metadata",
@@ -506,6 +509,9 @@ export function getToolById(id: string): ToolDefinition | undefined {
 export function getToolBySlug(locale: Locale, slug: string): AvailableTool | undefined {
   return availableTools.find((tool) => tool.slug[locale] === slug);
 }
+
+/** Tools highlighted at the top of the home page when no search or filter is active. */
+export const FEATURED_TOOL_IDS = ["pdf-merge", "image-compress", "background-remove", "images-to-pdf"] as const;
 
 /** Tools shown on the home grid for a category (landing pages with `listed: false` are hidden). */
 export function getToolsByCategory(category: ToolCategory, includeUnlisted = false): readonly ToolDefinition[] {

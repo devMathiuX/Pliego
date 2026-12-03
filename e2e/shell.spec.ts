@@ -19,10 +19,25 @@ test.describe("site shell", () => {
   test("home lists tools and search filters them", async ({ page }) => {
     await page.goto("/es");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Comprimir imagen/ })).toBeVisible();
+    // Featured section plus its own category.
+    await expect(page.getByRole("link", { name: /Comprimir imagen/ })).toHaveCount(2);
+    await page.keyboard.press("/");
+    await expect(page.getByRole("searchbox")).toBeFocused();
     await page.getByRole("searchbox").fill("compresion");
     await expect(page.getByRole("link", { name: /Comprimir imagen/ })).toBeVisible();
     await expect(page.getByText("Unir PDF")).toHaveCount(0);
+  });
+
+  test("category pills filter the grid", async ({ page }) => {
+    await page.goto("/es");
+    const filters = page.getByRole("group", { name: "Filtrar por categoría" });
+    await filters.getByRole("button", { name: "PDF" }).click();
+    await expect(filters.getByRole("button", { name: "PDF" })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("link", { name: /Unir PDF/ })).toHaveCount(1);
+    await expect(page.getByRole("heading", { name: "Destacadas" })).toHaveCount(0);
+    await expect(page.getByText("Comprimir imagen")).toHaveCount(0);
+    await filters.getByRole("button", { name: "Todas" }).click();
+    await expect(page.getByRole("heading", { name: "Destacadas" })).toBeVisible();
   });
 
   test("language switch keeps the translated tool URL", async ({ page }) => {
