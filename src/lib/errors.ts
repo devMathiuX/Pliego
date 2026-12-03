@@ -9,6 +9,9 @@ export const ERROR_CODES = [
   "encodeFailed",
   "outOfMemory",
   "canceled",
+  "pdfEncrypted",
+  "wrongPassword",
+  "parseFailed",
   "unknown",
 ] as const;
 

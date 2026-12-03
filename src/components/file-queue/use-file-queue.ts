@@ -186,7 +186,11 @@ export function useFileQueue(
     dispatch({ type: "clear" });
   }, []);
 
-  const retry = useCallback((id: string) => dispatch({ type: "requeue", ids: [id] }), []);
+  // Retrying is an explicit request, so it starts right away even without autoStart.
+  const retry = useCallback((id: string) => {
+    dispatch({ type: "requeue", ids: [id] });
+    setRunning(true);
+  }, []);
 
   /** Re-runs every finished or failed file (e.g. after changing options). */
   const reprocessAll = useCallback(() => {

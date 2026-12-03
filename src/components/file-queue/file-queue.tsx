@@ -20,6 +20,8 @@ interface FileQueueProps {
   /** Optional selection (used to choose which file the before/after comparator shows). */
   selectedId?: string | null;
   onSelect?: (id: string) => void;
+  /** Tooltip of the selectable file name (default: "Show in the comparator"). */
+  selectTitle?: string;
 }
 
 /** Visual batch queue: one row per file with its size, status, progress and actions. */
@@ -32,6 +34,7 @@ export function FileQueue({
   renderDetails,
   selectedId,
   onSelect,
+  selectTitle,
 }: FileQueueProps) {
   const t = useTranslations("queue");
   const tErrors = useTranslations("errors");
@@ -67,7 +70,7 @@ export function FileQueue({
                     onClick={() => onSelect(item.id)}
                     aria-pressed={selected}
                     className="block max-w-full truncate rounded text-left text-sm font-medium hover:underline"
-                    title={t("compare")}
+                    title={selectTitle ?? t("compare")}
                   >
                     {item.file.name}
                   </button>

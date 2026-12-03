@@ -1,6 +1,18 @@
 import {
   Combine,
   Crop,
+  FileArchive,
+  FileText,
+  FileOutput,
+  Images,
+  LayoutGrid,
+  Lock,
+  LockOpen,
+  PackageOpen,
+  RotateCw,
+  ScanText,
+  Sheet,
+  Stamp,
   Droplets,
   Eraser,
   FileImage,
@@ -17,6 +29,7 @@ import {
   Video,
 } from "lucide-react";
 import type { Locale } from "@/i18n/routing";
+import { DATA_ACCEPT } from "@/lib/data/accept";
 import { ALL_IMAGES_ACCEPT, RASTER_ACCEPT } from "@/lib/image/formats";
 import type { AvailableTool, ToolCategory, ToolDefinition } from "./types";
 
@@ -41,6 +54,26 @@ const convertPage = (
     contentFrom: "image-convert",
     listed: false,
     load: loadConvert,
+  }) as const;
+
+const PDF = "application/pdf,.pdf";
+const loadPdfToImages = () => import("./pdf-to-images/ui");
+const loadData = () => import("./data-convert/ui");
+
+/** "CSV to JSON"-style landing pages for the data converter. */
+const dataPage = (id: string, slug: Record<Locale, string>, to: string) =>
+  ({
+    id,
+    status: "available",
+    slug,
+    category: "data",
+    icon: FileJson,
+    fileKind: "data",
+    accept: DATA_ACCEPT,
+    preset: { to },
+    contentFrom: "data-convert",
+    listed: false,
+    load: loadData,
   }) as const;
 
 /**
@@ -73,7 +106,62 @@ export const TOOLS = [
     category: "extras",
     listed: true,
   },
-  { id: "data-convert", status: "soon", slug: { es: "convertir-datos", en: "convert-data" }, category: "convert", icon: FileJson },
+  {
+    id: "images-to-pdf",
+    status: "available",
+    slug: { es: "imagenes-a-pdf", en: "images-to-pdf" },
+    category: "convert",
+    icon: Images,
+    fileKind: "image",
+    accept: "image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif",
+    load: () => import("./images-to-pdf/ui"),
+  },
+  {
+    id: "pdf-to-images",
+    status: "available",
+    slug: { es: "pdf-a-imagenes", en: "pdf-to-images" },
+    category: "convert",
+    icon: FileOutput,
+    fileKind: "pdf",
+    accept: PDF,
+    load: loadPdfToImages,
+  },
+  {
+    id: "pdf-to-jpg",
+    status: "available",
+    slug: { es: "pdf-a-jpg", en: "pdf-to-jpg" },
+    category: "convert",
+    icon: FileOutput,
+    fileKind: "pdf",
+    accept: PDF,
+    preset: { to: "jpeg" },
+    contentFrom: "pdf-to-images",
+    listed: false,
+    load: loadPdfToImages,
+  },
+  {
+    id: "pdf-to-png",
+    status: "available",
+    slug: { es: "pdf-a-png", en: "pdf-to-png" },
+    category: "convert",
+    icon: FileOutput,
+    fileKind: "pdf",
+    accept: PDF,
+    preset: { to: "png" },
+    contentFrom: "pdf-to-images",
+    listed: false,
+    load: loadPdfToImages,
+  },
+  {
+    id: "pdf-to-text",
+    status: "available",
+    slug: { es: "pdf-a-texto", en: "pdf-to-text" },
+    category: "convert",
+    icon: FileText,
+    fileKind: "pdf",
+    accept: PDF,
+    load: () => import("./pdf-to-text/ui"),
+  },
 
   // ---- Compress ----
   {
@@ -86,12 +174,100 @@ export const TOOLS = [
     accept: RASTER_ACCEPT,
     load: () => import("./image-compress/ui"),
   },
-  { id: "pdf-compress", status: "soon", slug: { es: "comprimir-pdf", en: "compress-pdf" }, category: "compress", icon: Minimize2 },
+  {
+    id: "pdf-compress",
+    status: "available",
+    slug: { es: "comprimir-pdf", en: "compress-pdf" },
+    category: "compress",
+    icon: Minimize2,
+    fileKind: "pdf",
+    accept: PDF,
+    load: () => import("./pdf-compress/ui"),
+  },
   { id: "video-compress", status: "soon", slug: { es: "comprimir-video", en: "compress-video" }, category: "compress", icon: Video },
 
   // ---- PDF ----
-  { id: "pdf-merge", status: "soon", slug: { es: "unir-pdf", en: "merge-pdf" }, category: "pdf", icon: Combine },
-  { id: "pdf-split", status: "soon", slug: { es: "dividir-pdf", en: "split-pdf" }, category: "pdf", icon: Scissors },
+  {
+    id: "pdf-merge",
+    status: "available",
+    slug: { es: "unir-pdf", en: "merge-pdf" },
+    category: "pdf",
+    icon: Combine,
+    fileKind: "pdf",
+    accept: PDF,
+    load: () => import("./pdf-merge/ui"),
+  },
+  {
+    id: "pdf-split",
+    status: "available",
+    slug: { es: "dividir-pdf", en: "split-pdf" },
+    category: "pdf",
+    icon: Scissors,
+    fileKind: "pdf",
+    accept: PDF,
+    load: () => import("./pdf-split/ui"),
+  },
+  {
+    id: "pdf-organize",
+    status: "available",
+    slug: { es: "ordenar-pdf", en: "organize-pdf" },
+    category: "pdf",
+    icon: LayoutGrid,
+    fileKind: "pdf",
+    accept: PDF,
+    load: () => import("./pdf-organize/ui"),
+  },
+  {
+    id: "pdf-rotate",
+    status: "available",
+    slug: { es: "rotar-pdf", en: "rotate-pdf" },
+    category: "pdf",
+    icon: RotateCw,
+    fileKind: "pdf",
+    accept: PDF,
+    preset: { mode: "rotate" },
+    load: () => import("./pdf-organize/ui"),
+  },
+  {
+    id: "pdf-protect",
+    status: "available",
+    slug: { es: "proteger-pdf", en: "protect-pdf" },
+    category: "pdf",
+    icon: Lock,
+    fileKind: "pdf",
+    accept: PDF,
+    load: () => import("./pdf-protect/ui"),
+  },
+  {
+    id: "pdf-unlock",
+    status: "available",
+    slug: { es: "desbloquear-pdf", en: "unlock-pdf" },
+    category: "pdf",
+    icon: LockOpen,
+    fileKind: "pdf",
+    accept: PDF,
+    load: () => import("./pdf-unlock/ui"),
+  },
+  {
+    id: "pdf-watermark",
+    status: "available",
+    slug: { es: "marca-de-agua-pdf", en: "watermark-pdf" },
+    category: "pdf",
+    icon: Stamp,
+    fileKind: "pdf",
+    accept: PDF,
+    load: () => import("./pdf-watermark/ui"),
+  },
+  {
+    id: "ocr",
+    status: "available",
+    slug: { es: "ocr", en: "ocr" },
+    category: "pdf",
+    icon: ScanText,
+    fileKind: "pdf",
+    accept: "application/pdf,.pdf,image/jpeg,image/png,image/webp,image/bmp,image/gif,.jpg,.jpeg,.png,.webp,.bmp,.gif",
+    load: () => import("./ocr/ui"),
+  },
 
   // ---- Image ----
   {
@@ -125,6 +301,42 @@ export const TOOLS = [
     load: () => import("./image-watermark/ui"),
   },
   { id: "background-remove", status: "soon", slug: { es: "quitar-fondo", en: "remove-background" }, category: "image", icon: Sparkles },
+
+  // ---- Data & files ----
+  {
+    id: "data-convert",
+    status: "available",
+    slug: { es: "convertir-datos", en: "convert-data" },
+    category: "data",
+    icon: Sheet,
+    fileKind: "data",
+    accept: DATA_ACCEPT,
+    load: loadData,
+  },
+  dataPage("csv-to-json", { es: "csv-a-json", en: "csv-to-json" }, "json"),
+  dataPage("json-to-csv", { es: "json-a-csv", en: "json-to-csv" }, "csv"),
+  dataPage("excel-to-csv", { es: "excel-a-csv", en: "excel-to-csv" }, "csv"),
+  dataPage("csv-to-excel", { es: "csv-a-excel", en: "csv-to-excel" }, "xlsx"),
+  {
+    id: "zip-create",
+    status: "available",
+    slug: { es: "crear-zip", en: "create-zip" },
+    category: "data",
+    icon: FileArchive,
+    fileKind: "archive",
+    accept: "",
+    load: () => import("./zip-create/ui"),
+  },
+  {
+    id: "zip-extract",
+    status: "available",
+    slug: { es: "extraer-zip", en: "extract-zip" },
+    category: "data",
+    icon: PackageOpen,
+    fileKind: "archive",
+    accept: "application/zip,.zip",
+    load: () => import("./zip-extract/ui"),
+  },
 
   // ---- Metadata ----
   {
