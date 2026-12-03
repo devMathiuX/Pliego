@@ -979,6 +979,37 @@
         }
       ]
     },
+    "video-trim": {
+      "name": "Recortar video",
+      "short": "Cortá el principio o el final, cambiá el encuadre, el tamaño o la orientación.",
+      "keywords": "recortar video cortar video trim duración encuadre crop 9:16 16:9 cuadrado vertical rotar girar espejo reels tiktok historias",
+      "metaTitle": "Recortar video online gratis: duración, encuadre y tamaño",
+      "metaDescription": "Cortá un video por tiempo, recortá el encuadre a 16:9, 9:16, 1:1 o 4:5, cambiá la resolución, rotalo o espejalo. Todo en tu navegador, sin subir nada.",
+      "intro": "Elegí el tramo que querés conservar en la línea de tiempo, ajustá el encuadre para cada red y bajá la resolución si hace falta.",
+      "steps": [
+        "Agregá el video.",
+        "Marcá el inicio y el fin, y si querés elegí un encuadre, un tamaño o una rotación.",
+        "Recortalo y descargá el resultado."
+      ],
+      "faq": [
+        {
+          "q": "¿Cuál es la diferencia entre el corte exacto y el rápido?",
+          "a": "El exacto vuelve a codificar el video y corta justo donde marcaste. El rápido copia el video tal cual, sin perder calidad y en segundos, pero solo puede cortar en los cuadros clave, así que el inicio puede moverse un poco."
+        },
+        {
+          "q": "¿Qué encuadre uso para cada red?",
+          "a": "9:16 para historias, Reels, TikTok y Shorts; 1:1 o 4:5 para el feed de Instagram; 16:9 para YouTube. Con Libre elegís cualquier zona."
+        },
+        {
+          "q": "¿Se agranda el video si elijo 1080p?",
+          "a": "No. El tamaño se aplica al lado más corto y solo achica: si el video ya es más chico, queda igual."
+        },
+        {
+          "q": "¿Mis archivos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador con ffmpeg: tus videos no salen de tu dispositivo."
+        }
+      ]
+    },
     "video-to-gif": {
       "name": "Video a GIF",
       "short": "Elegí el tramo, la velocidad y el tamaño.",
@@ -1606,7 +1637,49 @@
     "removeMetadata": "Borrar metadatos",
     "removeHint": "Copia el audio y el video sin recomprimir, así que no se pierde calidad y es rápido.",
     "removing": "Borrando metadatos…",
-    "cleanSuffix": "-limpio"
+    "cleanSuffix": "-limpio",
+    "trim": {
+      "position": "Posición en el video",
+      "startThumb": "Inicio del recorte",
+      "endThumb": "Fin del recorte",
+      "selection": "Duración: {length}",
+      "range": "Tramo a conservar",
+      "play": "Reproducir tramo",
+      "pause": "Pausar",
+      "markStart": "Inicio acá",
+      "markEnd": "Fin acá",
+      "cropArea": "Zona del encuadre",
+      "cropHint": "Arrastrá el recuadro o sus esquinas para elegir qué parte de la imagen queda.",
+      "noPreview": "Tu navegador no puede mostrar este video, pero igual lo podemos recortar. Elegí el tramo con los controles.",
+      "frame": "Encuadre",
+      "ratios": {
+        "original": "Original",
+        "free": "Libre"
+      },
+      "frameHint": "9:16 para historias y Reels, 1:1 o 4:5 para el feed, 16:9 para YouTube.",
+      "frameHintNoPreview": "Sin vista previa, el encuadre se toma del centro de la imagen.",
+      "size": "Tamaño",
+      "sizeHint": "Lado más corto del video. Nunca lo agranda.",
+      "rotate": "Rotar",
+      "rotateHint": "En el sentido de las agujas del reloj.",
+      "flip": "Espejar (izquierda ↔ derecha)",
+      "mute": "Quitar el audio",
+      "mode": "Tipo de corte",
+      "modes": {
+        "exact": "Exacto",
+        "fast": "Rápido"
+      },
+      "modeHints": {
+        "exact": "Corta justo donde marcaste. Vuelve a codificar, así que tarda más.",
+        "fast": "Sin recomprimir: en segundos y sin perder calidad, pero corta en el cuadro clave más cercano."
+      },
+      "reencodeNote": "Al cambiar el encuadre, el tamaño o la orientación, el video se vuelve a codificar en MP4.",
+      "summary": "Resultado: {width} × {height} px · {length}",
+      "action": "Recortar video",
+      "working": "Recortando el video…",
+      "resultPreview": "Video recortado",
+      "suffix": "-recortado"
+    }
   },
   "background": {
     "preview": "Vista previa",

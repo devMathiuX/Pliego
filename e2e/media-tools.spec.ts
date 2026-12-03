@@ -87,6 +87,31 @@ test.describe("audio and video tools", () => {
     expect(ascii(await bytesOf(await download), 0, 6)).toBe("GIF89a");
   });
 
+  test("trims and reframes a video", async ({ page }) => {
+    await openTool(page, "/en/trim-video");
+    await page.locator('input[type="file"]').setInputFiles(fixture("clip.mp4"));
+    const start = page.getByRole("slider", { name: "Trim start" });
+    await expect(start).toBeVisible();
+    await start.focus();
+    for (let i = 0; i < 5; i++) await start.press("ArrowRight");
+    await page.getByRole("radio", { name: "1:1" }).click();
+    await expect(page.getByText("Result: 240 × 240 px · 0:01.5")).toBeVisible();
+    await page.getByRole("button", { name: "Trim video" }).click();
+    const result = page.getByRole("region", { name: "Result" });
+    const download = page.waitForEvent("download");
+    await result.getByRole("button", { name: "Download clip-trimmed.mp4" }).click({ timeout: 120_000 });
+    expect(ascii(await bytesOf(await download), 4, 8)).toBe("ftyp");
+    const size = await page.getByLabel("Trimmed video").evaluate(
+      (video: HTMLVideoElement) =>
+        new Promise<number[]>((resolve) => {
+          const done = () => resolve([video.videoWidth, video.videoHeight]);
+          if (video.readyState >= 1) done();
+          else video.addEventListener("loadedmetadata", done, { once: true });
+        }),
+    );
+    expect(size).toEqual([240, 240]);
+  });
+
   test("shows and removes video metadata", async ({ page }) => {
     await openTool(page, "/en/video-metadata");
     await page.locator('input[type="file"]').setInputFiles(fixture("clip.mp4"));

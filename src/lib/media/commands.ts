@@ -1,3 +1,5 @@
+import { toPixelRect, type RelativeRect, type Size } from "@/lib/image/geometry";
+
 /**
  * ffmpeg command lines for each tool. Pure functions, unit-tested.
  * Every encode uses `-preset veryfast` where it applies: WebAssembly is several times
@@ -112,6 +114,123 @@ export interface GifSettings {
 export function gifArgs(input: string, output: string, gif: GifSettings): string[] {
   const filters = `fps=${gif.fps},scale=${gif.width}:-1:flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle`;
   return ["-ss", String(gif.start), "-t", String(gif.duration), "-i", input, "-filter_complex", filters, "-loop", "0", output];
+}
+
+export const VIDEO_ROTATIONS = [0, 90, 180, 270] as const;
+export type VideoRotation = (typeof VIDEO_ROTATIONS)[number];
+
+export interface VideoEditSettings {
+  /** Seconds. */
+  start: number;
+  end: number;
+  /** Length of the whole video, in seconds. */
+  duration: number;
+  /** Frame size as shown (after the rotation stored in the file, which ffmpeg also applies). */
+  source: Size;
+  /** Part of the frame to keep, or null for all of it. */
+  crop: RelativeRect | null;
+  /** Shorter side of the result in pixels (1080, 720…), or null to keep it. Never upscales. */
+  maxShortSide: number | null;
+  /** Clockwise. */
+  rotate: VideoRotation;
+  /** Mirror left to right. */
+  flip: boolean;
+  mute: boolean;
+  /** "fast" copies the streams without re-encoding: instant, but cuts at the nearest keyframe. */
+  mode: "exact" | "fast";
+}
+
+export interface VideoEditPlan {
+  /** Crop in pixels (even sizes), or null when the whole frame is kept. */
+  crop: { x: number; y: number; width: number; height: number } | null;
+  /** Size after the crop and the scale, before rotating. */
+  scaled: Size | null;
+  /** Final frame size. */
+  output: Size;
+}
+
+const even = (value: number) => Math.max(2, Math.floor(value / 2) * 2);
+
+/** Works out the crop, scale and final size. Every size is even, as yuv420p requires. */
+export function planVideoEdit(settings: Pick<VideoEditSettings, "source" | "crop" | "maxShortSide" | "rotate">): VideoEditPlan {
+  const { source } = settings;
+  const pixels = toPixelRect(source, settings.crop ?? { x: 0, y: 0, width: 1, height: 1 });
+  const cropped = { ...pixels, width: even(pixels.width), height: even(pixels.height) };
+  const crop = cropped.width === source.width && cropped.height === source.height ? null : cropped;
+  let size: Size = { width: cropped.width, height: cropped.height };
+  let scaled: Size | null = null;
+  const short = Math.min(size.width, size.height);
+  if (settings.maxShortSide && short > settings.maxShortSide) {
+    const factor = settings.maxShortSide / short;
+    size = { width: even(Math.round(size.width * factor)), height: even(Math.round(size.height * factor)) };
+    scaled = size;
+  }
+  const sideways = settings.rotate === 90 || settings.rotate === 270;
+  return { crop, scaled, output: sideways ? { width: size.height, height: size.width } : size };
+}
+
+/** True when the settings change the picture, so the video has to be re-encoded. */
+export function changesFrame(settings: Pick<VideoEditSettings, "crop" | "maxShortSide" | "rotate" | "flip">): boolean {
+  return settings.crop !== null || settings.maxShortSide !== null || settings.rotate !== 0 || settings.flip;
+}
+
+const seconds = (value: number) => String(Math.round(value * 1000) / 1000);
+
+/**
+ * Trim, crop, resize, rotate and mirror in one pass. `-ss` before `-i` seeks fast, and is
+ * still frame-accurate when re-encoding. Filters run in that order: crop, scale, rotate, mirror.
+ */
+export function editVideoArgs(input: string, output: string, settings: VideoEditSettings): string[] {
+  const { start, end, duration } = settings;
+  const trim = [
+    ...(start > 0.01 ? ["-ss", seconds(start)] : []),
+    "-i",
+    input,
+    ...(end < duration - 0.01 || start > 0.01 ? ["-t", seconds(end - start)] : []),
+  ];
+  const audio = settings.mute ? ["-an"] : null;
+
+  if (settings.mode === "fast" && !changesFrame(settings)) {
+    return [...trim, "-map", "0:v:0?", "-map", "0:a:0?", "-c", "copy", ...(audio ?? []), "-avoid_negative_ts", "make_zero", output];
+  }
+
+  const plan = planVideoEdit(settings);
+  const filters: string[] = [];
+  if (plan.crop) filters.push(`crop=${plan.crop.width}:${plan.crop.height}:${plan.crop.x}:${plan.crop.y}`);
+  if (plan.scaled) filters.push(`scale=${plan.scaled.width}:${plan.scaled.height}:flags=lanczos`);
+  if (settings.rotate === 90) filters.push("transpose=1");
+  if (settings.rotate === 180) filters.push("hflip", "vflip");
+  if (settings.rotate === 270) filters.push("transpose=2");
+  if (settings.flip) filters.push("hflip");
+  // setsar=1 keeps players from stretching the cropped frame.
+  if (filters.length) filters.push("setsar=1");
+  return [
+    ...trim,
+    ...(filters.length ? ["-vf", filters.join(",")] : []),
+    ...H264,
+    "-crf",
+    "23",
+    ...(audio ?? ["-c:a", "aac", "-b:a", "160k"]),
+    "-movflags",
+    "+faststart",
+    output,
+  ];
+}
+
+/** Container for a fast (stream copy) cut: the same as the input when ffmpeg can write it. */
+export function copyExtension(name: string): VideoFormat {
+  const extension = /\.([^.]+)$/.exec(name)?.[1]?.toLowerCase();
+  if (extension === "m4v") return "mp4";
+  return (VIDEO_FORMATS as readonly string[]).includes(extension ?? "") ? (extension as VideoFormat) : "mkv";
+}
+
+/** 63.25 → "1:03.2"; 3725 → "1:02:05.0" */
+export function formatClock(value: number): string {
+  const tenths = Math.max(0, Math.round(value * 10));
+  const hours = Math.floor(tenths / 36000);
+  const minutes = Math.floor((tenths % 36000) / 600);
+  const secs = ((tenths % 600) / 10).toFixed(1).padStart(4, "0");
+  return hours ? `${hours}:${String(minutes).padStart(2, "0")}:${secs}` : `${minutes}:${secs}`;
 }
 
 /** Audio track out of a video. AAC is copied as is into .m4a (no quality loss, instant). */
