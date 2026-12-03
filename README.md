@@ -4,9 +4,9 @@ Herramientas gratis, bilingües (español / inglés) y mobile-first para convert
 
 Free, bilingual, mobile-first toolkit to convert, compress and edit files. Everything runs in the browser.
 
-> Estado: **Fase 3** — PDF, datos y ZIP.
+> Estado: **Fase 4** — audio, video, quitar fondo y Office→PDF.
 
-Herramientas disponibles: comprimir, convertir (JPG, PNG, WebP, AVIF, ICO; entrada HEIC, GIF, BMP y SVG), redimensionar, recortar y marca de agua en imágenes; ver, borrar y editar metadatos; detector de origen IA (C2PA + XMP/IPTC); generador de QR. PDF: unir, dividir, ordenar páginas con miniaturas arrastrables, rotar, proteger y quitar contraseña, marca de agua, comprimir (3 niveles), PDF a imágenes, imágenes a PDF, PDF a texto y OCR (español e inglés). Datos: conversor CSV/TSV/JSON/XML/YAML/Excel con vista previa, crear y extraer ZIP. Más páginas de entrada por conversión (`/es/jpg-a-png`, `/en/heic-to-jpg`, `/es/pdf-a-jpg`, `/en/csv-to-json`, generador de favicon…).
+Herramientas disponibles: comprimir, convertir (JPG, PNG, WebP, AVIF, ICO; entrada HEIC, GIF, BMP y SVG), redimensionar, recortar y marca de agua en imágenes; ver, borrar y editar metadatos; detector de origen IA (C2PA + XMP/IPTC); generador de QR. PDF: unir, dividir, ordenar páginas con miniaturas arrastrables, rotar, proteger y quitar contraseña, marca de agua, comprimir (3 niveles), PDF a imágenes, imágenes a PDF, PDF a texto y OCR (español e inglés). Datos: conversor CSV/TSV/JSON/XML/YAML/Excel con vista previa, crear y extraer ZIP. Audio y video (ffmpeg): convertir video (MP4, WebM, MOV, MKV) y audio (MP3, M4A, OGG, WAV, FLAC), comprimir video con presets o CRF, video a GIF, extraer audio, ver y borrar metadatos. Quitar fondo de imágenes con IA. Office (Word, Excel, PowerPoint, OpenDocument) a PDF, la única herramienta que usa un servidor. Más páginas de entrada por conversión (`/es/jpg-a-png`, `/en/heic-to-jpg`, `/es/pdf-a-jpg`, `/en/csv-to-json`, generador de favicon…).
 
 ## Correr el proyecto
 
@@ -26,7 +26,20 @@ npm run dev        # http://localhost:3000
 | `npm test` | Tests unitarios (Vitest) |
 | `npm run e2e` | Tests end-to-end (Playwright) contra el build de producción. Corré `npx playwright install chromium` la primera vez, o apuntá `PLAYWRIGHT_CHROMIUM_PATH` a un Chromium instalado. |
 
-Variable opcional: `NEXT_PUBLIC_SITE_URL` (URL pública, para canonical, hreflang y sitemap). Por defecto `https://pliego.vercel.app`.
+Variables de entorno (todas opcionales):
+
+| Variable | Para qué |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | URL pública, para canonical, hreflang y sitemap. Por defecto `https://pliego.vercel.app`. |
+| `GOTENBERG_URL` | URL de una instancia de [Gotenberg](https://gotenberg.dev) para Office→PDF. Sin ella, esa herramienta responde «servidor no disponible». |
+| `GOTENBERG_USERNAME`, `GOTENBERG_PASSWORD` | Basic auth de Gotenberg, si la tiene. |
+| `OFFICE_RATE_LIMIT` | Conversiones por IP cada 10 minutos (por defecto 10). |
+
+### Office→PDF (Gotenberg)
+
+`/api/office-to-pdf` reenvía el archivo a Gotenberg (LibreOffice en un contenedor) con un nombre neutro (`document.docx`), devuelve el PDF en streaming y no escribe nada a disco ni loguea el contenido. Gotenberg borra sus temporales al terminar cada pedido. Para levantarlo gratis, por ejemplo en Render o Fly.io: imagen `gotenberg/gotenberg:8`, puerto 3000, y poné su URL en `GOTENBERG_URL`. Los planes gratis se duermen cuando no hay uso: el cliente reintenta con espera durante unos 75 segundos y muestra «el servidor se está despertando».
+
+**Límite de Vercel:** las funciones de Vercel aceptan cuerpos de hasta **4,5 MB**, así que en Vercel los documentos más grandes fallan aunque el límite de Pliego sea 20 MB. Para aceptar hasta 20 MB, desplegá Pliego en un host sin ese límite (un contenedor Node con `npm start`) o apuntá el cliente directo a Gotenberg detrás de un proxy propio.
 
 ## Arquitectura
 
@@ -56,6 +69,11 @@ src/
     ocr/                   # Tesseract
     data/                  # modelo de tabla, parsers y serializadores, worker
     archive/               # ZIP (fflate, worker)
+    media/                 # ffmpeg.wasm: comandos, motor (WORKERFS, progreso, cancelar), ffprobe
+    background/            # quitar fondo (@imgly/background-removal, worker)
+    office/ server/        # cliente y formatos de Office→PDF; rate limit del servidor
+  app/api/office-to-pdf/   # proxy a Gotenberg (la única ruta que recibe archivos)
+  tools/isolation.ts       # rutas con COOP/COEP (las de ffmpeg)
     vendor.ts              # rutas de /vendor con la versión de cada paquete
     ...                    # zip, descarga y Web Share, límites, bytes, storage, errores
 ```
@@ -76,7 +94,10 @@ src/
 - **Archivos de runtime en `/vendor`.** `scripts/copy-vendor.mjs` copia a `public/vendor/` (ignorado por git) lo que las librerías cargan en tiempo de ejecución: el worker, fuentes y CMaps de PDF.js, Ghostscript, el worker, núcleo y modelos `spa`/`eng` de Tesseract, y el WASM de C2PA. Así todo se sirve desde el mismo dominio, sin CDNs. Las carpetas llevan la versión del paquete; `src/lib/vendor.test.ts` falla si no coinciden con lo instalado.
 - **PDF.** Las operaciones de estructura (unir, dividir, ordenar, rotar, contraseña, marca de agua, imágenes a PDF) usan `@cantoo/pdf-lib` (fork mantenido de pdf-lib con cifrado AES-256) dentro de un worker. Las miniaturas, PDF a imágenes, PDF a texto y el OCR de PDF usan PDF.js. Comprimir usa Ghostscript en su propio worker; se carga desde `/vendor` con un `import()` que el bundler ignora, para que sus 15 MB no entren al build.
 - **Cancelar.** Igual que con las imágenes, cancelar termina el worker (pdf-lib, Ghostscript, Tesseract o el de datos); el próximo uso crea uno nuevo.
-- **COOP/COEP.** No se configuran globalmente. Se agregarán en la fase 4, solo en las rutas de ffmpeg.
+- **ffmpeg.wasm.** El núcleo multihilo (`@ffmpeg/core-mt`) necesita `SharedArrayBuffer`, o sea aislamiento cross-origin. Los headers COOP `same-origin` y COEP `require-corp` se ponen **solo** en las páginas de audio y video (`src/tools/isolation.ts`, leído por `next.config.ts`) y en los scripts de `/vendor/ffmpeg-*`, cuyos workers corren dentro de esas páginas. Los enlaces a esas páginas son `<a>` comunes (carga completa) para que el navegador aplique los headers. Si el navegador no permite el aislamiento, se usa el núcleo de un hilo y la UI avisa que va más lento. El wrapper `@ffmpeg/ffmpeg` también se sirve desde `/vendor` porque Turbopack no puede empaquetar su `new Worker(new URL(variable))`.
+- **Comandos de ffmpeg.** Viven en `src/lib/media/commands.ts` (con tests): H.264 con `-preset veryfast`, presets de compresión por CRF y altura máxima, GIF con `palettegen`/`paletteuse`, audio copiado sin recodificar cuando se puede y borrado de metadatos con `-map_metadata -1 -c copy`. El progreso sale de las líneas `Duration:` y `time=` del log. Los archivos se montan con WORKERFS, sin copiarlos a la memoria de WebAssembly.
+- **Quitar fondo.** `@imgly/background-removal` corre en un worker con el modelo `small` y los runtimes ONNX de un hilo, servidos desde `/vendor` (unos 45 MB la primera vez).
+- **Peso de `/vendor`.** Unos 170 MB en total (no se versiona; lo genera `copy-vendor`). Lo más grande es `ffmpeg-core.wasm` (~31 MB, uno por núcleo) y los modelos de quitar fondo. Cada archivo se descarga solo en la herramienta que lo usa.
 
 ## Agregar una herramienta
 
@@ -118,6 +139,10 @@ Pliego se publica bajo licencia **MIT**. Dependencias:
 | fast-xml-parser | XML | MIT |
 | yaml | YAML | ISC |
 | read-excel-file, write-excel-file | Leer y escribir Excel (.xlsx) | MIT |
+| @ffmpeg/ffmpeg | Wrapper de ffmpeg.wasm | MIT |
+| @ffmpeg/core, @ffmpeg/core-mt (FFmpeg) | Audio y video | **GPL-2.0-or-later** (con x264) |
+| @imgly/background-removal, -data | Quitar fondo (modelo ONNX) | **AGPL-3.0** |
+| Gotenberg (servicio aparte, no es dependencia) | Office→PDF con LibreOffice | MIT (LibreOffice: MPL-2.0) |
 
 Datos y archivos de prueba: listas de confianza de C2PA (`public/c2pa/`, CC BY 4.0, publicadas por la C2PA); imagen de prueba `e2e/fixtures/c2pa-C.jpg` del repositorio c2pa-rs (MIT / Apache-2.0).
 
@@ -125,4 +150,8 @@ Datos y archivos de prueba: listas de confianza de C2PA (`public/c2pa/`, CC BY 4
 
 ### Dependencias AGPL
 
-**Ghostscript** (`@okathira/ghostpdl-wasm`, AGPL-3.0) se usa para comprimir PDF. Se sirve sin modificar desde `public/vendor/` y corre en el navegador de cada persona. Por la AGPL, **este repositorio tiene que seguir siendo público**, con el código fuente completo de Pliego disponible para quien use el sitio (el enlace «Código abierto en GitHub» del pie de página cumple esa función).
+**Ghostscript** (`@okathira/ghostpdl-wasm`, AGPL-3.0) se usa para comprimir PDF, y **IMG.LY Background Removal** (`@imgly/background-removal`, AGPL-3.0) para quitar fondos. Ambos se sirven sin modificar y corren en el navegador de cada persona. Por la AGPL, **este repositorio tiene que seguir siendo público**, con el código fuente completo de Pliego disponible para quien use el sitio (el enlace «Código abierto en GitHub» del pie de página cumple esa función).
+
+### FFmpeg (GPL)
+
+Los núcleos de ffmpeg.wasm (`@ffmpeg/core`, `@ffmpeg/core-mt`) incluyen x264 y son **GPL-2.0-or-later**. Se sirven sin modificar desde `public/vendor/` como programa aparte que el navegador descarga y ejecuta; su código fuente está en [github.com/ffmpegwasm/ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm). Pliego sigue siendo MIT, y el repositorio público cumple también con ofrecer el código.

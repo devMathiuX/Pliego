@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Link } from "@/i18n/navigation";
+import { isIsolatedPath } from "@/tools/isolation";
 import { cn } from "@/lib/cn";
 import { getToolsByCategory } from "@/tools/registry";
 import { CATEGORIES, type ToolDefinition } from "@/tools/types";
@@ -85,7 +86,15 @@ export function ToolSearch() {
               const className = "flex h-full items-start gap-3 rounded-xl border bg-surface p-4";
               return (
                 <li key={tool.id}>
-                  {tool.status === "available" ? (
+                  {tool.status === "available" && isIsolatedPath(`/${locale}/${tool.slug[locale]}`) ? (
+                    // Full page load, so the page gets its cross-origin isolation headers.
+                    <a
+                      href={`/${locale}/${tool.slug[locale]}`}
+                      className={cn(className, "transition-colors hover:border-primary/50 hover:bg-muted/40")}
+                    >
+                      {body}
+                    </a>
+                  ) : tool.status === "available" ? (
                     <Link
                       href={`/${tool.slug[locale]}`}
                       className={cn(className, "transition-colors hover:border-primary/50 hover:bg-muted/40")}

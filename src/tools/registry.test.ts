@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { routing } from "@/i18n/routing";
+import { ISOLATED_SLUGS, isIsolatedPath } from "./isolation";
 import { TOOLS, getToolBySlug, localizePath } from "./registry";
+import type { ToolDefinition } from "./types";
 
 describe("tool registry", () => {
   it("has unique ids and unique slugs per locale", () => {
@@ -29,5 +31,17 @@ describe("tool registry", () => {
     expect(localizePath("/en/compress-image", "es")).toBe("/es/comprimir-imagen");
     expect(localizePath("/es", "en")).toBe("/en");
     expect(localizePath("/es/privacidad", "en")).toBe("/en/privacidad");
+  });
+
+  it("isolates exactly the ffmpeg tools", () => {
+    for (const locale of routing.locales) {
+      const isolated = (TOOLS as readonly ToolDefinition[]).filter((tool) => tool.status === "available" && tool.isolated)
+        .map((tool) => tool.slug[locale])
+        .sort();
+      expect(isolated).toEqual([...ISOLATED_SLUGS[locale]].sort());
+    }
+    expect(isIsolatedPath("/es/video-a-gif")).toBe(true);
+    expect(isIsolatedPath("/en/video-to-gif/")).toBe(true);
+    expect(isIsolatedPath("/es/comprimir-imagen")).toBe(false);
   });
 });
