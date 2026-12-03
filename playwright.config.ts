@@ -16,6 +16,8 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: "off",
+    // Requests handled by a service worker bypass page.route(); pwa.spec.ts turns it back on.
+    serviceWorkers: "block",
     // Lets you point at a preinstalled Chromium (e.g. in CI images) instead of `playwright install`.
     launchOptions: process.env.PLAYWRIGHT_CHROMIUM_PATH
       ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH }

@@ -5,21 +5,46 @@ import { Faq, type FaqItem } from "@/components/tool-layout/faq";
 import { HowItWorks } from "@/components/tool-layout/how-it-works";
 import { PrivacyBadge } from "@/components/tool-layout/privacy-badge";
 import { ToolRenderer } from "@/components/tool-layout/tool-renderer";
+import { InfoPage } from "@/components/info-page/info-page";
 import { routing, type Locale } from "@/i18n/routing";
+import { PAGES, getPageBySlug, pagePath } from "@/lib/pages";
 import { availableTools, getToolBySlug, toolPath } from "@/tools/registry";
 
 type Params = Promise<{ locale: Locale; tool: string }>;
 
-/** Every available tool is pre-rendered in every language; any other slug is a 404. */
+/**
+ * Every available tool, and the info pages (privacy, about), pre-rendered in every
+ * language; any other slug is a 404.
+ */
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
-    availableTools.map((tool) => ({ locale, tool: tool.slug[locale] })),
+    [...availableTools, ...PAGES].map((entry) => ({ locale, tool: entry.slug[locale] })),
   );
+}
+
+function alternates(path: (locale: Locale) => string, locale: Locale) {
+  return {
+    canonical: path(locale),
+    languages: {
+      ...Object.fromEntries(routing.locales.map((l) => [l, path(l)])),
+      "x-default": path(routing.defaultLocale),
+    },
+  };
 }
 export const dynamicParams = false;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, tool: slug } = await params;
+  const page = getPageBySlug(locale, slug);
+  if (page) {
+    const t = await getTranslations({ locale, namespace: `pages.${page.id}` });
+    return {
+      title: t("metaTitle"),
+      description: t("metaDescription"),
+      alternates: alternates((l) => pagePath(page.id, l), locale),
+      openGraph: { title: t("metaTitle"), description: t("metaDescription"), type: "website", locale, url: pagePath(page.id, locale) },
+    };
+  }
   const tool = getToolBySlug(locale, slug);
   if (!tool) return {};
   const t = await getTranslations({ locale, namespace: `tools.${tool.id}` });
@@ -28,13 +53,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return {
     title,
     description,
-    alternates: {
-      canonical: toolPath(tool, locale),
-      languages: {
-        ...Object.fromEntries(routing.locales.map((l) => [l, toolPath(tool, l)])),
-        "x-default": toolPath(tool, routing.defaultLocale),
-      },
-    },
+    alternates: alternates((l) => toolPath(tool, l), locale),
     openGraph: { title, description, type: "website", locale, url: toolPath(tool, locale) },
   };
 }
@@ -42,6 +61,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function ToolPage({ params }: { params: Params }) {
   const { locale, tool: slug } = await params;
   setRequestLocale(locale);
+  const page = getPageBySlug(locale, slug);
+  if (page) return <InfoPage page={page} locale={locale} />;
   const tool = getToolBySlug(locale, slug);
   if (!tool) notFound();
 

@@ -17,12 +17,16 @@
     }
   },
   "footer": {
-    "promise": "Your files are processed on your device.",
-    "source": "Open source on GitHub"
+    "promise": "Your files are processed on your device (except Office to PDF).",
+    "source": "Open source on GitHub",
+    "label": "Information",
+    "privacy": "Privacy",
+    "about": "About"
   },
   "privacy": {
     "local": "Your files never leave your device.",
-    "server": "This tool temporarily uploads your file to our server to convert it and deletes it when done."
+    "server": "This tool temporarily uploads your file to our server to convert it and deletes it when done.",
+    "serverShort": "Uploaded temporarily and deleted when done."
   },
   "home": {
     "title": "Your files, ready in seconds",
@@ -1615,5 +1619,83 @@
     "serverTitle": "This tool uses our server",
     "serverBody": "Converting Word, Excel or PowerPoint needs LibreOffice, which can't run in a browser. Your file is uploaded over an encrypted connection, converted and deleted as soon as it's done. We keep no copies. Up to 20 MB per file.",
     "waking": "The conversion server was asleep and is waking up. This can take up to a minute; we keep retrying for you."
+  },
+  "pages": {
+    "privacy": {
+      "metaTitle": "Privacy",
+      "metaDescription": "How Pliego handles your files and data: almost everything runs in your browser, with no accounts, no cookies and no analytics.",
+      "title": "Privacy",
+      "intro": "Pliego's idea is simple: your files are yours and have no reason to travel anywhere. Here's what happens to them and what data we touch.",
+      "updated": "Last updated: December 2026.",
+      "sections": [
+        {
+          "title": "Your files stay on your device",
+          "paragraphs": [
+            "Every tool but one processes files inside your browser with JavaScript and WebAssembly. Compressing, converting, editing, removing backgrounds, OCR and audio and video processing all happen on your phone or computer. Neither the file nor its contents are sent over the network.",
+            "What does get downloaded are the programs that do the work (for example ffmpeg, Ghostscript or the background-removal model), always from Pliego's own domain. They stay in your browser cache so they start faster next time."
+          ]
+        },
+        {
+          "title": "The exception: Office to PDF",
+          "paragraphs": [
+            "Converting Word, Excel or PowerPoint to PDF needs LibreOffice, which can't run in a browser. That tool, and only that tool, uploads the file over an encrypted connection to a conversion server (Gotenberg). The file travels under a generic name, is converted, the PDF is sent back to you and the file is deleted when it's done. We keep no copies, don't look at it and don't use it for anything else.",
+            "That tool's page says so before you upload anything."
+          ]
+        },
+        {
+          "title": "No accounts, no cookies, no analytics",
+          "paragraphs": [
+            "There's no sign-up or login. Pliego uses no cookies, ads, tracking pixels or analytics tools.",
+            "Your preferences (light or dark theme and the last options you picked in each tool) are saved in your browser's local storage. They never leave your device, and you can delete them by clearing the site's data."
+          ]
+        },
+        {
+          "title": "What the server sees",
+          "paragraphs": [
+            "Like any website, the hosting provider logs technical data about each visit (IP address, browser, requested page and time) to run and protect the service. Those logs don't include your files. For Office to PDF, your IP is also used to limit the number of conversions and prevent abuse, only in memory and for a few minutes."
+          ]
+        },
+        {
+          "title": "Open source",
+          "paragraphs": [
+            "All of Pliego's code is public at github.com/devMathiuX/Pliego. You can check exactly what each tool does. If you have questions or find a problem, open an issue there."
+          ]
+        }
+      ]
+    },
+    "about": {
+      "metaTitle": "About Pliego",
+      "metaDescription": "Pliego is a free, open-source set of tools to convert, compress and edit files right in your browser.",
+      "title": "About Pliego",
+      "intro": "Pliego brings together the tools everyone needs now and then: shrink a photo, merge PDFs, turn a video into a GIF or an Excel sheet into CSV. Free, no sign-up, no ads and no uploads.",
+      "updated": "Open-source project, MIT license.",
+      "sections": [
+        {
+          "title": "Why it exists",
+          "paragraphs": [
+            "Most online converters ask you to upload your files to someone else's server. For a personal document, a photo with its location or a contract, that's an unnecessary risk. Browsers can now do that work on their own, so that's where Pliego does it."
+          ]
+        },
+        {
+          "title": "How it works",
+          "paragraphs": [
+            "Each tool loads only what it needs: image codecs, PDF.js and pdf-lib, Ghostscript, Tesseract, ffmpeg or an AI model, compiled to WebAssembly. The heavy lifting runs in the background (Web Workers), so the page never freezes, you see the progress and you can cancel at any time.",
+            "It's built for phones first: big buttons, everything works by touch, and it works offline with the tools you've already used. You can also install it as an app."
+          ]
+        },
+        {
+          "title": "Code and licenses",
+          "paragraphs": [
+            "The code is at github.com/devMathiuX/Pliego under the MIT license. Pliego uses free libraries from many projects; some, like Ghostscript and the background-removal model, are AGPL, and the ffmpeg cores are GPL. The full list is in the repository's README."
+          ]
+        },
+        {
+          "title": "Languages",
+          "paragraphs": [
+            "Pliego is available in Spanish and English. Switch languages with the button at the top: it takes you to the same tool in the other language."
+          ]
+        }
+      ]
+    }
   }
 }

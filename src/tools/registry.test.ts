@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { routing } from "@/i18n/routing";
+import { PAGES } from "@/lib/pages";
 import { ISOLATED_SLUGS, isIsolatedPath } from "./isolation";
 import { TOOLS, getToolBySlug, localizePath } from "./registry";
 import type { ToolDefinition } from "./types";
@@ -9,7 +10,7 @@ describe("tool registry", () => {
     const ids = TOOLS.map((tool) => tool.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const locale of routing.locales) {
-      const slugs = TOOLS.map((tool) => tool.slug[locale]);
+      const slugs = [...TOOLS, ...PAGES].map((tool) => tool.slug[locale]);
       expect(new Set(slugs).size).toBe(slugs.length);
     }
   });
@@ -30,7 +31,9 @@ describe("tool registry", () => {
     expect(localizePath("/es/comprimir-imagen", "en")).toBe("/en/compress-image");
     expect(localizePath("/en/compress-image", "es")).toBe("/es/comprimir-imagen");
     expect(localizePath("/es", "en")).toBe("/en");
-    expect(localizePath("/es/privacidad", "en")).toBe("/en/privacidad");
+    expect(localizePath("/es/privacidad", "en")).toBe("/en/privacy");
+    expect(localizePath("/en/about", "es")).toBe("/es/acerca-de");
+    expect(localizePath("/es/otra-cosa", "en")).toBe("/en/otra-cosa");
   });
 
   it("isolates exactly the ffmpeg tools", () => {

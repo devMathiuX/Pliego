@@ -23,7 +23,8 @@ export function LocaleSwitcher() {
       href={href}
       hrefLang={other}
       lang={other}
-      aria-label={NAMES[other]}
+      // The visible code comes first so the accessible name contains it (WCAG 2.5.3).
+      aria-label={`${other.toUpperCase()}, ${NAMES[other]}`}
       className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg px-2 font-mono text-sm font-medium uppercase hover:bg-muted"
     >
       {other}
