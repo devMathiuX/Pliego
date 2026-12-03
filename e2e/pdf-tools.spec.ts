@@ -54,7 +54,8 @@ test.describe("PDF tools", () => {
     await page.getByLabel("Rangos de páginas").fill("1, 2-3");
     await page.getByRole("button", { name: "Crear 2 PDF" }).click();
     const results = page.getByRole("region", { name: "Resultado" });
-    await expect(results.getByText("doc-paginas-1.pdf")).toBeVisible();
+    // The first run also starts the PDF worker, which is slow on CI machines.
+    await expect(results.getByText("doc-paginas-1.pdf")).toBeVisible({ timeout: 30_000 });
     await expect(results.getByText("doc-paginas-2-3.pdf")).toBeVisible();
     const download = page.waitForEvent("download");
     await results.getByRole("button", { name: "Descargar doc-paginas-2-3.pdf" }).click();
