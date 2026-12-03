@@ -84,7 +84,37 @@
     "image-convert": {
       "name": "Convert image",
       "short": "JPG, PNG, WebP, AVIF, HEIC, SVG and ICO favicons.",
-      "keywords": "convert change format jpg png webp avif heic svg ico favicon"
+      "keywords": "convert change format jpg jpeg png webp avif heic heif svg ico favicon gif bmp iphone",
+      "metaTitle": "Convert images online for free: JPG, PNG, WebP, AVIF, HEIC, SVG",
+      "metaDescription": "Convert your images to JPG, PNG, WebP, AVIF or ICO right in the browser. Works with iPhone HEIC photos and SVG. No uploads.",
+      "intro": "Change the format of your images in batches. Works with iPhone HEIC photos, GIF, BMP and SVG.",
+      "steps": [
+        "Pick the output format and, when it applies, the quality.",
+        "Drag your images in, choose them or paste them with Ctrl+V. They are converted one by one on your device.",
+        "Download each image, or all of them in a ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded to a server?",
+          "a": "No. Conversion happens in your browser. No file leaves your device."
+        },
+        {
+          "q": "Can I convert iPhone HEIC photos?",
+          "a": "Yes. Pliego reads HEIC and HEIF and converts them to JPG, PNG, WebP or AVIF."
+        },
+        {
+          "q": "What happens to transparency when converting to JPG?",
+          "a": "JPG has no transparency: transparent areas are filled with the background color you choose (white by default)."
+        },
+        {
+          "q": "How is an SVG converted?",
+          "a": "The SVG is drawn as an image at its original size (or 1024 px for small icons) and then converted to the chosen format."
+        },
+        {
+          "q": "What does the ICO favicon include?",
+          "a": "A single .ico file with 16, 32, 48, 64, 128 and 256 px sizes, ready to use as a favicon."
+        }
+      ]
     },
     "data-convert": {
       "name": "Convert data",
@@ -114,7 +144,29 @@
     "image-resize": {
       "name": "Resize image",
       "short": "Change the size in pixels or percent, in batches too.",
-      "keywords": "resize scale crop dimensions image photo"
+      "keywords": "resize scale shrink enlarge dimensions pixels image photo",
+      "metaTitle": "Resize images online for free (px or %)",
+      "metaDescription": "Change the size of your photos in pixels or percent, keeping the aspect ratio, in batches and without uploads.",
+      "intro": "Resize one or many images at once, in pixels or percent.",
+      "steps": [
+        "Choose whether to resize by percent or to a size in pixels.",
+        "Add your images. They are processed with a high-quality (Lanczos) filter on your device.",
+        "Download each image, or all of them in a ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Will my images get distorted?",
+          "a": "Not with “Keep aspect ratio” on. If you fill in both width and height, the image fits inside that box without distortion."
+        },
+        {
+          "q": "Can I make an image bigger?",
+          "a": "Yes, although enlarging adds no detail: the image may look softer."
+        },
+        {
+          "q": "Are my images uploaded to a server?",
+          "a": "No. Everything happens in your browser."
+        }
+      ]
     },
     "background-remove": {
       "name": "Remove background",
@@ -122,19 +174,257 @@
       "keywords": "remove background cut out transparent png"
     },
     "metadata-view": {
-      "name": "View and remove metadata",
-      "short": "EXIF, GPS, camera and author. Wipe them in one click.",
-      "keywords": "metadata exif gps location camera remove strip privacy"
+      "name": "View metadata",
+      "short": "EXIF, GPS, camera, date and author of your photos.",
+      "keywords": "metadata exif view read gps location camera date author software photo privacy",
+      "metaTitle": "View photo EXIF and GPS metadata online",
+      "metaDescription": "See what information your photos hide: GPS location, camera, date, author and software. No uploads.",
+      "intro": "Find out what data a photo carries before you share it: location, camera, date, author and more.",
+      "steps": [
+        "Add one or more photos.",
+        "Pliego reads their metadata on your device and warns you if they include the location.",
+        "If you want, remove everything in one click and download the clean photo."
+      ],
+      "faq": [
+        {
+          "q": "Why does the location matter?",
+          "a": "Many phone photos store the exact coordinates where they were taken. Anyone you share them with can see that location."
+        },
+        {
+          "q": "Does Pliego look up the address on a map?",
+          "a": "Not automatically: showing the address would mean sending the coordinates to an outside service. The map only opens if you tap the link."
+        },
+        {
+          "q": "Are my photos uploaded to a server?",
+          "a": "No. Metadata is read in your browser."
+        }
+      ]
     },
     "ai-origin": {
       "name": "Does this image say it's AI?",
       "short": "Reads Content Credentials (C2PA) and origin metadata.",
-      "keywords": "ai artificial intelligence c2pa content credentials origin detector generated"
+      "keywords": "ai artificial intelligence c2pa content credentials origin detector generated dall-e midjourney firefly gemini",
+      "metaTitle": "Was this image made with AI? Read its Content Credentials",
+      "metaDescription": "Check whether an image declares it was generated with AI: Content Credentials (C2PA), IPTC and metadata. No uploads.",
+      "intro": "Check what an image says about its origin: Content Credentials (C2PA) and metadata that flag AI-generated content. The file is not modified.",
+      "steps": [
+        "Add an image (or an MP4 video).",
+        "Pliego reads its Content Credentials and origin metadata on your device.",
+        "See the result: whether it declares AI, who signed it and its edit history."
+      ],
+      "faq": [
+        {
+          "q": "Can it tell for sure whether an image is AI?",
+          "a": "No. Pliego only reads what the file declares. Many AI images carry no mark at all, and marks are lost when someone takes a screenshot or re-saves the image."
+        },
+        {
+          "q": "What are Content Credentials?",
+          "a": "An open standard (C2PA) for signing a file's origin and history. Used by Adobe, OpenAI, Google, Microsoft, several cameras and newsrooms."
+        },
+        {
+          "q": "What does “unverified signer” mean?",
+          "a": "The signature is valid, but the certificate isn't on the official C2PA trust list. The file wasn't altered, but we can't confirm who signed it."
+        },
+        {
+          "q": "Does it detect SynthID?",
+          "a": "No. Invisible watermarks like SynthID can only be detected by the maker's own tools."
+        },
+        {
+          "q": "Is my image uploaded to a server?",
+          "a": "No. Everything is analyzed in your browser."
+        }
+      ]
     },
     "qr-generator": {
       "name": "QR code generator",
       "short": "URL, text, WiFi or contact, with colors and a logo.",
-      "keywords": "qr code generate create wifi url contact"
+      "keywords": "qr code generate create wifi url contact vcard logo color",
+      "metaTitle": "Free QR code generator (URL, WiFi, contact, with logo)",
+      "metaDescription": "Create QR codes for links, text, WiFi or contacts, with colors and your logo in the middle. Download as PNG and SVG.",
+      "intro": "Create a QR code for a link, text, your WiFi or a contact card. Customize colors and add your logo.",
+      "steps": [
+        "Choose what you want to share and fill in the details.",
+        "Adjust colors and size, and add a logo in the middle if you like.",
+        "Download the QR as PNG or SVG (vector, great for print)."
+      ],
+      "faq": [
+        {
+          "q": "Does the QR code expire?",
+          "a": "No. The content is inside the code: it goes through no server and works forever."
+        },
+        {
+          "q": "Can the logo stop it from scanning?",
+          "a": "Pliego uses the highest error correction when there's a logo, so the code still scans. Test it with your phone before printing."
+        },
+        {
+          "q": "Why does it warn me about contrast?",
+          "a": "Scanners need a clear difference between the code and the background. A dark code on a light background is safest."
+        }
+      ]
+    },
+    "jpg-to-png": {
+      "name": "JPG to PNG",
+      "short": "Convert JPG photos to lossless PNG.",
+      "keywords": "jpg jpeg to png convert",
+      "metaTitle": "Convert JPG to PNG online for free",
+      "metaDescription": "Convert JPG images to PNG in your browser, in batches and without uploading files.",
+      "intro": "Convert your JPGs to PNG, a lossless format that is great for editing and graphics."
+    },
+    "png-to-jpg": {
+      "name": "PNG to JPG",
+      "short": "Make PNGs smaller by converting them to JPG.",
+      "keywords": "png to jpg jpeg convert",
+      "metaTitle": "Convert PNG to JPG online for free",
+      "metaDescription": "Convert PNG images to JPG in your browser, choosing quality and background color. No uploads.",
+      "intro": "Convert your PNGs to JPG so they are lighter. Choose the color that replaces transparency."
+    },
+    "heic-to-jpg": {
+      "name": "HEIC to JPG",
+      "short": "iPhone photos to widely compatible JPG.",
+      "keywords": "heic heif to jpg jpeg iphone convert",
+      "metaTitle": "Convert HEIC to JPG online for free (iPhone photos)",
+      "metaDescription": "Convert iPhone HEIC photos to JPG in your browser. Nothing to install and no uploads.",
+      "intro": "Convert your iPhone's HEIC photos to JPG so they open on any computer or app."
+    },
+    "webp-to-jpg": {
+      "name": "WebP to JPG",
+      "short": "Convert WebP to widely compatible JPG.",
+      "keywords": "webp to jpg jpeg convert",
+      "metaTitle": "Convert WebP to JPG online for free",
+      "metaDescription": "Convert WebP images to JPG in your browser, in batches and without uploading files.",
+      "intro": "Convert WebP images to JPG to use them in apps that don't accept WebP yet."
+    },
+    "png-to-webp": {
+      "name": "PNG to WebP",
+      "short": "Lighter PNGs for the web.",
+      "keywords": "png to webp convert web",
+      "metaTitle": "Convert PNG to WebP online for free",
+      "metaDescription": "Convert PNG images to WebP in your browser: much lighter and with transparency. No uploads.",
+      "intro": "Convert your PNGs to WebP: transparency is kept and files are much smaller."
+    },
+    "svg-to-png": {
+      "name": "SVG to PNG",
+      "short": "Rasterize SVG vectors to PNG.",
+      "keywords": "svg to png rasterize vector convert",
+      "metaTitle": "Convert SVG to PNG online for free",
+      "metaDescription": "Convert SVG files to PNG in your browser, with transparency. No uploads.",
+      "intro": "Convert your SVGs to PNG with a transparent background, for places that don't accept vectors."
+    },
+    "favicon-generator": {
+      "name": "Favicon generator",
+      "short": "A multi-size .ico from your logo.",
+      "keywords": "favicon ico icon generate create web logo",
+      "metaTitle": "Free online ICO favicon generator",
+      "metaDescription": "Create a .ico favicon with 16 to 256 px sizes from your PNG, JPG or SVG logo. No uploads.",
+      "intro": "Add your logo and download a .ico favicon with every size browsers use."
+    },
+    "image-crop": {
+      "name": "Crop image",
+      "short": "1:1, 4:5, 16:9, 9:16 or free crops, in batches too.",
+      "keywords": "crop cut aspect ratio square instagram story 1:1 4:5 16:9 9:16",
+      "metaTitle": "Crop images online for free (1:1, 4:5, 16:9, 9:16)",
+      "metaDescription": "Crop photos to Instagram, story or YouTube ratios, or freely. In batches and without uploads.",
+      "intro": "Crop your photos to a fixed or free ratio. The area you mark is applied to every image in the batch.",
+      "steps": [
+        "Choose the ratio: square, portrait, landscape or free.",
+        "Add your images and adjust the box on the first one, with a mouse or your finger.",
+        "Tap “Crop” and download the images, one by one or in a ZIP."
+      ],
+      "faq": [
+        {
+          "q": "How are the other images in the batch cropped?",
+          "a": "With the same relative area you marked. If an image has a different shape, a centered crop with the same ratio is used."
+        },
+        {
+          "q": "Can I use it with the keyboard?",
+          "a": "Yes. With the box focused, arrow keys move it and Shift + arrows resize it."
+        },
+        {
+          "q": "Are my images uploaded to a server?",
+          "a": "No. Everything happens in your browser."
+        }
+      ]
+    },
+    "image-watermark": {
+      "name": "Watermark",
+      "short": "Text or logo, with position, opacity and rotation.",
+      "keywords": "watermark logo text copyright protect photos signature",
+      "metaTitle": "Add a watermark to photos online for free",
+      "metaDescription": "Add text or your logo as a watermark to many photos at once, with position, opacity and rotation. No uploads.",
+      "intro": "Protect your photos with text or your logo. Choose position, size, opacity and rotation, or repeat it as a tile.",
+      "steps": [
+        "Type the text or choose your logo, and adjust position, size and opacity.",
+        "Add your photos and tap “Process”. They are stamped on your device.",
+        "Check the result in the comparison and download the photos."
+      ],
+      "faq": [
+        {
+          "q": "Is my logo stored?",
+          "a": "No. Pliego remembers your options but never stores files."
+        },
+        {
+          "q": "Can the watermark be removed?",
+          "a": "A visible mark discourages unauthorized use, but no mark is impossible to remove. A repeated tile is the hardest to erase."
+        },
+        {
+          "q": "Are my photos uploaded to a server?",
+          "a": "No. Everything happens in your browser."
+        }
+      ]
+    },
+    "metadata-remove": {
+      "name": "Remove metadata",
+      "short": "Strip EXIF, GPS and author from many photos at once.",
+      "keywords": "remove strip delete clean metadata exif gps location privacy photo",
+      "metaTitle": "Remove EXIF and GPS metadata from photos online",
+      "metaDescription": "Remove the location, camera and all other metadata from your photos in batches, without losing quality and without uploads.",
+      "intro": "Clean your photos before sharing them: location, camera, dates and author are removed.",
+      "steps": [
+        "Add your photos (as many as you like).",
+        "Pliego removes the metadata on your device. For JPG, PNG and WebP not a single pixel changes.",
+        "Download the clean photos, one by one or in a ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Is quality lost?",
+          "a": "Not for JPG, PNG and WebP: only metadata blocks are removed. AVIF and HEIC are re-encoded (HEIC becomes JPG) at high quality."
+        },
+        {
+          "q": "What is kept?",
+          "a": "The color profile and the orientation, so the photo looks exactly the same."
+        },
+        {
+          "q": "Are my photos uploaded to a server?",
+          "a": "No. Everything happens in your browser."
+        }
+      ]
+    },
+    "metadata-edit": {
+      "name": "Edit metadata",
+      "short": "Change title, author, date, copyright and description.",
+      "keywords": "edit change metadata exif author copyright date title description photo",
+      "metaTitle": "Edit photo metadata online (author, date, copyright)",
+      "metaDescription": "Change the title, author, date, copyright and description of your JPG and PNG photos. No uploads.",
+      "intro": "Fix or fill in a photo's details: title, description, author, copyright and date.",
+      "steps": [
+        "Choose a JPG or PNG photo.",
+        "Edit the fields you want. Empty fields are removed.",
+        "Download the photo with the new details."
+      ],
+      "faq": [
+        {
+          "q": "Which formats can be edited?",
+          "a": "JPG (EXIF) and PNG (standard text fields)."
+        },
+        {
+          "q": "Is quality lost?",
+          "a": "No. Only the metadata is rewritten; the image is untouched."
+        },
+        {
+          "q": "Are my photos uploaded to a server?",
+          "a": "No. Everything happens in your browser."
+        }
+      ]
     }
   },
   "dropzone": {
@@ -174,24 +464,226 @@
     "canceled": "Canceled",
     "unknown": "Something went wrong. Please try again."
   },
-  "imageCompress": {
+  "notFound": {
+    "title": "We couldn't find this page",
+    "description": "The tool may not exist yet, or the link may be mistyped.",
+    "back": "Go home"
+  },
+  "imageTool": {
     "options": "Options",
     "format": "Output format",
     "formatOriginal": "Same",
     "quality": "Quality",
     "qualityHint": "Lower quality, smaller file. Between 70 and 80 the difference is barely visible.",
-    "pngLossless": "PNG is lossless: Pliego optimizes it without changing a single pixel.",
-    "reapply": "Compress again with these options",
+    "lossless": "This format is lossless: it is optimized without changing a single pixel.",
+    "reapply": "Process again with these options",
+    "start": "{count, plural, one {Process # image} other {Process # images}}",
     "keptOriginal": "already optimized",
     "compareTitle": "Before and after",
     "saved": "−{percent}%",
     "before": "Original",
-    "after": "Compressed",
-    "compareSlider": "Compare original and compressed"
+    "after": "Result",
+    "compareSlider": "Compare original and result",
+    "convertTo": "Converts to",
+    "icoHint": "Includes {sizes} px sizes in a single file.",
+    "background": "Background color",
+    "backgroundHint": "Replaces transparency, which this format doesn't support.",
+    "resizeBy": "Resize by",
+    "percent": "Percent",
+    "pixels": "Pixels",
+    "scale": "Scale",
+    "width": "Width",
+    "height": "Height",
+    "auto": "auto",
+    "keepAspect": "Keep aspect ratio",
+    "pixelsHint": "Leave one field empty to calculate it from the aspect ratio.",
+    "ratio": "Aspect ratio",
+    "ratioFree": "Free",
+    "cropHint": "1:1 for posts, 4:5 for Instagram, 16:9 for YouTube, 9:16 for stories.",
+    "cropPreview": "Crop preview",
+    "cropArea": "Crop area",
+    "cropBatchHint": "Drag the box or its corners. This crop applies to every image in the list.",
+    "cropNoPreview": "Your browser can't preview this image; a centered crop will be used.",
+    "watermarkKind": "Watermark type",
+    "watermarkText": "Text",
+    "watermarkImage": "Logo",
+    "text": "Text",
+    "color": "Color",
+    "chooseLogo": "Choose logo",
+    "changeLogo": "Change logo",
+    "watermarkMissing": "Type some text or choose a logo",
+    "position": "Position",
+    "size": "Size",
+    "opacity": "Opacity",
+    "rotation": "Rotation",
+    "tile": "Repeat as a tile over the whole image",
+    "positions": {
+      "top-left": "Top left",
+      "top": "Top",
+      "top-right": "Top right",
+      "left": "Left",
+      "center": "Center",
+      "right": "Right",
+      "bottom-left": "Bottom left",
+      "bottom": "Bottom",
+      "bottom-right": "Bottom right"
+    }
   },
-  "notFound": {
-    "title": "We couldn't find this page",
-    "description": "The tool may not exist yet, or the link may be mistyped.",
-    "back": "Go home"
+  "metadata": {
+    "reading": "Reading metadata…",
+    "readCount": "{count, plural, one {# file read} other {# files read}}",
+    "close": "Close {name}",
+    "gpsWarning": "This photo includes the location where it was taken.",
+    "openMap": "View on OpenStreetMap (opens an external site)",
+    "none": "We found no metadata in this file.",
+    "allFields": "All fields ({count})",
+    "removeAndDownload": "Remove metadata and download",
+    "removeExplainer": "GPS location, camera, dates, author, software and comments are removed. The color profile and orientation are kept.",
+    "cleaned": "metadata removed",
+    "reencoded": "re-encoded to remove metadata",
+    "editHint": "Empty fields are removed from the file.",
+    "saveAndDownload": "Save and download",
+    "editFields": {
+      "title": "Title",
+      "description": "Description",
+      "author": "Author",
+      "copyright": "Copyright",
+      "date": "Date taken"
+    },
+    "cardinal": {
+      "n": "N",
+      "s": "S",
+      "e": "E",
+      "w": "W"
+    },
+    "groups": {
+      "description": "Description",
+      "author": "Author",
+      "date": "Dates",
+      "camera": "Camera",
+      "capture": "Shot",
+      "software": "Software",
+      "location": "Location"
+    },
+    "fields": {
+      "ImageDescription": "Description",
+      "XPTitle": "Title",
+      "Title": "Title",
+      "Description": "Description",
+      "XPComment": "Comment",
+      "Artist": "Author",
+      "XPAuthor": "Author",
+      "Author": "Author",
+      "Copyright": "Copyright",
+      "DateTimeOriginal": "Date taken",
+      "CreateDate": "Created",
+      "ModifyDate": "Modified",
+      "Creation Time": "Created",
+      "Make": "Make",
+      "Model": "Model",
+      "LensModel": "Lens",
+      "ExposureTime": "Exposure",
+      "FNumber": "Aperture",
+      "ISO": "ISO",
+      "FocalLength": "Focal length",
+      "Flash": "Flash",
+      "Software": "Software",
+      "CreatorTool": "Creator tool",
+      "HostComputer": "Device",
+      "GPSAltitude": "Altitude"
+    }
+  },
+  "aiOrigin": {
+    "synthIdNotice": "Pliego can't detect invisible watermarks like SynthID: only the maker's own tools can. Finding no information doesn't mean the image isn't AI.",
+    "analyzing": "Analyzing…",
+    "close": "Close {name}",
+    "verdict": {
+      "ai": "Declares it's AI",
+      "credentials": "Has credentials with no AI mark",
+      "none": "No origin information"
+    },
+    "verdictDetail": {
+      "ai": "The file says it was generated or edited with artificial intelligence.",
+      "credentials": "It has Content Credentials, but none indicate generative AI.",
+      "none": "We found no Content Credentials or origin metadata. That proves nothing: many images lose them when shared."
+    },
+    "credentialsTitle": "Content Credentials",
+    "signature": "Signature",
+    "validation": {
+      "Trusted": "Valid, from a trusted signer",
+      "Valid": "Valid, unverified signer",
+      "Invalid": "Invalid: the file changed after signing or the signature is damaged"
+    },
+    "signer": "Signed by",
+    "signedAt": "Signed on",
+    "generator": "Created with",
+    "ingredients": "Source files",
+    "history": "Edit history",
+    "metadataTitle": "Origin metadata",
+    "credentialsError": "We couldn't read Content Credentials in this browser; only metadata was checked.",
+    "actions": {
+      "c2pa_created": "Created",
+      "c2pa_edited": "Edited",
+      "c2pa_opened": "Opened",
+      "c2pa_placed": "Element placed",
+      "c2pa_converted": "Format converted",
+      "c2pa_cropped": "Cropped",
+      "c2pa_resized": "Resized",
+      "c2pa_color_adjustments": "Color adjustments",
+      "c2pa_filtered": "Filter applied",
+      "c2pa_drawing": "Drawing",
+      "c2pa_published": "Published",
+      "c2pa_transcoded": "Transcoded",
+      "c2pa_removed": "Element removed",
+      "c2pa_orientation": "Rotated",
+      "c2pa_repackaged": "Repackaged",
+      "c2pa_watermarked": "Watermarked"
+    },
+    "sourceTypes": {
+      "trainedAlgorithmicMedia": "AI-generated",
+      "compositeWithTrainedAlgorithmicMedia": "Composite with AI content",
+      "digitalCapture": "Camera capture",
+      "digitalArt": "Digital art",
+      "algorithmicMedia": "Algorithmic (not AI)",
+      "composite": "Composite",
+      "minorHumanEdits": "Minor edits",
+      "screenCapture": "Screen capture"
+    }
+  },
+  "qr": {
+    "content": "Content",
+    "kind": "Type",
+    "kinds": {
+      "url": "Link",
+      "text": "Text",
+      "wifi": "WiFi",
+      "contact": "Contact"
+    },
+    "url": "Web address",
+    "text": "Text",
+    "ssid": "Network name (SSID)",
+    "security": "Security",
+    "noPassword": "No password",
+    "password": "Password",
+    "hidden": "Hidden network",
+    "contact": {
+      "name": "Name",
+      "phone": "Phone",
+      "email": "Email",
+      "organization": "Company",
+      "url": "Website"
+    },
+    "foreground": "Code color",
+    "background": "Background color",
+    "size": "Download size",
+    "margin": "Margin",
+    "addLogo": "Add logo",
+    "changeLogo": "Change logo",
+    "removeLogo": "Remove logo",
+    "lowContrast": "Low contrast: some scanners won't be able to read the code.",
+    "preview": "Preview",
+    "previewLabel": "Generated QR code",
+    "empty": "Fill in the details to see the code.",
+    "tooLong": "There's too much text for a QR code. Make it shorter."
   }
 }

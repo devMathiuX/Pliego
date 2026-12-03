@@ -16,15 +16,30 @@ interface ToolBase {
   icon: LucideIcon;
 }
 
+/** Props every tool UI receives. */
+export interface ToolProps {
+  /** Fixed options for SEO landing pages, e.g. { from: "jpeg", to: "png" } for "JPG to PNG". */
+  preset?: Record<string, string>;
+}
+
 /** A tool that is built and has its own page. */
 export interface AvailableTool extends ToolBase {
   status: "available";
+  /** Passed to the UI as `preset`. */
+  preset?: Record<string, string>;
+  /**
+   * Landing pages that reuse another tool's "How it works" and FAQ texts
+   * (they only need their own name, short text, meta texts and intro).
+   */
+  contentFrom?: string;
+  /** false hides the tool from the home grid (it still appears in search and the sitemap). */
+  listed?: boolean;
   /** Which size limit applies (see lib/limits.ts). */
   fileKind: FileKind;
   /** Value for the file input's `accept` attribute. */
   accept: string;
   /** Lazily loads the tool's UI, so each tool's code (and WASM) is only downloaded on its page. */
-  load: () => Promise<{ default: ComponentType }>;
+  load: () => Promise<{ default: ComponentType<ToolProps> }>;
   /** True if the tool uploads files to a server (shows a warning instead of the privacy badge). */
   usesServer?: boolean;
 }

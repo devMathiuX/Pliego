@@ -38,8 +38,10 @@ describe("translations", () => {
         for (const field of ["metaTitle", "metaDescription", "intro"]) {
           expect(get(messages, `tools.${tool.id}.${field}`), `${tool.id}.${field}`).toBeTypeOf("string");
         }
-        expect(get(messages, `tools.${tool.id}.steps`)).toHaveLength(3);
-        expect((get(messages, `tools.${tool.id}.faq`) as unknown[]).length).toBeGreaterThan(0);
+        // Landing pages borrow steps and FAQ from their parent tool.
+        const content = "contentFrom" in tool ? tool.contentFrom : tool.id;
+        expect(get(messages, `tools.${content}.steps`), `${content}.steps`).toHaveLength(3);
+        expect((get(messages, `tools.${content}.faq`) as unknown[]).length).toBeGreaterThan(0);
       }
     }
     for (const category of CATEGORIES) expect(get(messages, `categories.${category}`)).toBeTypeOf("string");

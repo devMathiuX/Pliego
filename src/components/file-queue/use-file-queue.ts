@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useReducer, useRef } from "react";
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { toErrorCode, type ErrorCode } from "@/lib/errors";
 
 export type QueueStatus = "queued" | "processing" | "done" | "error";
@@ -11,6 +11,9 @@ export interface QueueResult {
   name: string;
   /** Optional tool-specific note key, e.g. "keptOriginal". */
   note?: string;
+  /** Pixel size of image results. */
+  width?: number;
+  height?: number;
 }
 
 export interface QueueItem {
@@ -81,8 +84,17 @@ export interface RejectedFile {
  * Batch queue: files are processed one at a time (to keep memory bounded on phones),
  * each with its own status, progress and result. Every item can be canceled or retried.
  */
-export function useFileQueue(processor: Processor, options: { onIdle?: () => void } = {}) {
+export function useFileQueue(
+  processor: Processor,
+  options: {
+    onIdle?: () => void;
+    /** false: files wait in the queue until `start()` is called (e.g. after choosing a crop). */
+    autoStart?: boolean;
+  } = {},
+) {
+  const autoStart = options.autoStart ?? true;
   const [items, dispatch] = useReducer(reducer, []);
+  const [running, setRunning] = useState(autoStart);
   const processorRef = useRef(processor);
   const onIdleRef = useRef(options.onIdle);
   const controllers = useRef(new Map<string, AbortController>());
@@ -94,10 +106,13 @@ export function useFileQueue(processor: Processor, options: { onIdle?: () => voi
 
   // Start the next queued file whenever nothing is running.
   useEffect(() => {
+    if (!running) return;
     if (items.some((item) => item.status === "processing")) return;
     const next = items.find((item) => item.status === "queued");
     if (!next) {
       if (items.length > 0) onIdleRef.current?.();
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- the batch finished; wait for the next start()
+      if (!autoStart) setRunning(false);
       return;
     }
 
@@ -125,7 +140,7 @@ export function useFileQueue(processor: Processor, options: { onIdle?: () => voi
         dispatch({ type: "error", id: next.id, error: toErrorCode(error) });
       })
       .finally(() => controllers.current.delete(next.id));
-  }, [items]);
+  }, [items, running, autoStart]);
 
   // Abort everything still running when the tool unmounts.
   useEffect(() => {
@@ -180,7 +195,11 @@ export function useFileQueue(processor: Processor, options: { onIdle?: () => voi
     dispatch({ type: "requeue", ids: items.map((item) => item.id) });
   }, [items]);
 
-  const isBusy = items.some((item) => item.status === "queued" || item.status === "processing");
+  /** Starts processing the queued files (only needed with `autoStart: false`). */
+  const start = useCallback(() => setRunning(true), []);
 
-  return { items, add, cancel, remove, clear, retry, reprocessAll, isBusy };
+  const isBusy = items.some((item) => item.status === "processing") || (running && items.some((item) => item.status === "queued"));
+  const pending = items.filter((item) => item.status === "queued").length;
+
+  return { items, add, cancel, remove, clear, retry, reprocessAll, start, isBusy, pending };
 }

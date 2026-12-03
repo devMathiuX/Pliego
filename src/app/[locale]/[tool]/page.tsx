@@ -46,6 +46,8 @@ export default async function ToolPage({ params }: { params: Params }) {
   if (!tool) notFound();
 
   const t = await getTranslations({ locale, namespace: `tools.${tool.id}` });
+  // Landing pages (e.g. "JPG to PNG") reuse the parent tool's steps and FAQ.
+  const tContent = await getTranslations({ locale, namespace: `tools.${tool.contentFrom ?? tool.id}` });
   const tPage = await getTranslations({ locale, namespace: "toolPage" });
   const Icon = tool.icon;
 
@@ -64,8 +66,8 @@ export default async function ToolPage({ params }: { params: Params }) {
 
       <ToolRenderer toolId={tool.id} />
 
-      <HowItWorks title={tPage("howItWorks")} steps={t.raw("steps") as string[]} />
-      <Faq title={tPage("faq")} items={t.raw("faq") as FaqItem[]} />
+      <HowItWorks title={tPage("howItWorks")} steps={tContent.raw("steps") as string[]} />
+      <Faq title={tPage("faq")} items={tContent.raw("faq") as FaqItem[]} />
     </div>
   );
 }

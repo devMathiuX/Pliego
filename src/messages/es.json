@@ -84,7 +84,37 @@
     "image-convert": {
       "name": "Convertir imagen",
       "short": "JPG, PNG, WebP, AVIF, HEIC, SVG y favicons ICO.",
-      "keywords": "convertir pasar cambiar formato jpg png webp avif heic svg ico favicon"
+      "keywords": "convertir pasar cambiar formato jpg jpeg png webp avif heic heif svg ico favicon gif bmp iphone",
+      "metaTitle": "Convertir imágenes online gratis: JPG, PNG, WebP, AVIF, HEIC, SVG",
+      "metaDescription": "Pasá tus imágenes a JPG, PNG, WebP, AVIF o ICO directamente en el navegador. Acepta fotos HEIC del iPhone y SVG. Sin subir archivos.",
+      "intro": "Cambiá el formato de tus imágenes en lote. Acepta fotos HEIC del iPhone, GIF, BMP y SVG.",
+      "steps": [
+        "Elegí el formato de salida y, si corresponde, la calidad.",
+        "Arrastrá tus imágenes, elegilas o pegalas con Ctrl+V. Se convierten una por una en tu dispositivo.",
+        "Descargá cada imagen o todas juntas en un ZIP."
+      ],
+      "faq": [
+        {
+          "q": "¿Mis imágenes se suben a algún servidor?",
+          "a": "No. La conversión ocurre en tu navegador. Ningún archivo sale de tu dispositivo."
+        },
+        {
+          "q": "¿Puedo convertir fotos HEIC del iPhone?",
+          "a": "Sí. Pliego lee HEIC y HEIF y los convierte a JPG, PNG, WebP o AVIF."
+        },
+        {
+          "q": "¿Qué pasa con la transparencia al pasar a JPG?",
+          "a": "JPG no admite transparencia: las zonas transparentes se rellenan con el color de fondo que elijas (blanco por defecto)."
+        },
+        {
+          "q": "¿Cómo se convierte un SVG?",
+          "a": "El SVG se dibuja como imagen a su tamaño original (o a 1024 px si es un ícono chico) y después se convierte al formato elegido."
+        },
+        {
+          "q": "¿Qué incluye el favicon ICO?",
+          "a": "Un solo archivo .ico con los tamaños 16, 32, 48, 64, 128 y 256 px, listo para usar como favicon."
+        }
+      ]
     },
     "data-convert": {
       "name": "Convertir datos",
@@ -114,7 +144,29 @@
     "image-resize": {
       "name": "Redimensionar imagen",
       "short": "Cambiá el tamaño en píxeles o porcentaje, también en lote.",
-      "keywords": "redimensionar cambiar tamaño escalar recortar imagen foto"
+      "keywords": "redimensionar cambiar tamaño escalar achicar agrandar pixeles imagen foto",
+      "metaTitle": "Redimensionar imágenes online gratis (px o %)",
+      "metaDescription": "Cambiá el tamaño de tus fotos en píxeles o porcentaje, manteniendo la proporción, en lote y sin subir archivos.",
+      "intro": "Cambiá el tamaño de una o muchas imágenes a la vez, en píxeles o en porcentaje.",
+      "steps": [
+        "Elegí si querés redimensionar por porcentaje o a un tamaño en píxeles.",
+        "Agregá tus imágenes. Se procesan con un filtro de alta calidad (Lanczos) en tu dispositivo.",
+        "Descargá cada imagen o todas juntas en un ZIP."
+      ],
+      "faq": [
+        {
+          "q": "¿Se deforman las imágenes?",
+          "a": "No, si dejás activado «Mantener proporción». Si completás ancho y alto, la imagen entra en ese recuadro sin deformarse."
+        },
+        {
+          "q": "¿Puedo agrandar una imagen?",
+          "a": "Sí, aunque agrandar no agrega detalle: la imagen puede verse menos nítida."
+        },
+        {
+          "q": "¿Mis imágenes se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador."
+        }
+      ]
     },
     "background-remove": {
       "name": "Quitar fondo",
@@ -122,19 +174,257 @@
       "keywords": "quitar eliminar borrar fondo recortar png transparente"
     },
     "metadata-view": {
-      "name": "Ver y borrar metadatos",
-      "short": "EXIF, GPS, cámara y autor. Borralos con un clic.",
-      "keywords": "metadatos exif gps ubicacion camara borrar limpiar privacidad"
+      "name": "Ver metadatos",
+      "short": "EXIF, GPS, cámara, fecha y autor de tus fotos.",
+      "keywords": "metadatos exif ver leer gps ubicacion camara fecha autor software foto privacidad",
+      "metaTitle": "Ver metadatos EXIF y GPS de una foto online",
+      "metaDescription": "Mirá qué información esconden tus fotos: ubicación GPS, cámara, fecha, autor y software. Sin subir archivos.",
+      "intro": "Descubrí qué datos lleva una foto antes de compartirla: ubicación, cámara, fecha, autor y más.",
+      "steps": [
+        "Agregá una o varias fotos.",
+        "Pliego lee sus metadatos en tu dispositivo y te avisa si incluyen la ubicación.",
+        "Si querés, borrá todo con un clic y descargá la foto limpia."
+      ],
+      "faq": [
+        {
+          "q": "¿Por qué importa la ubicación?",
+          "a": "Muchas fotos del celular guardan las coordenadas exactas de donde se sacaron. Al compartirlas, cualquiera puede ver esa ubicación."
+        },
+        {
+          "q": "¿Pliego busca la dirección en un mapa?",
+          "a": "No automáticamente: mostrar la dirección exigiría enviar las coordenadas a un servicio externo. Solo se abre el mapa si tocás el enlace."
+        },
+        {
+          "q": "¿Mis fotos se suben a algún servidor?",
+          "a": "No. Los metadatos se leen en tu navegador."
+        }
+      ]
     },
     "ai-origin": {
       "name": "¿Esta imagen dice que es de IA?",
       "short": "Lee Content Credentials (C2PA) y metadatos de origen.",
-      "keywords": "ia inteligencia artificial c2pa content credentials origen detector generada"
+      "keywords": "ia inteligencia artificial c2pa content credentials origen detector generada dall-e midjourney firefly gemini",
+      "metaTitle": "¿Esta imagen fue hecha con IA? Leé sus Content Credentials",
+      "metaDescription": "Revisá si una imagen declara haber sido generada con IA: Content Credentials (C2PA), IPTC y metadatos. Sin subir archivos.",
+      "intro": "Revisá lo que una imagen dice sobre su origen: Content Credentials (C2PA) y metadatos que marcan contenido generado con IA. No modifica el archivo.",
+      "steps": [
+        "Agregá una imagen (o un video MP4).",
+        "Pliego lee sus Content Credentials y metadatos de origen en tu dispositivo.",
+        "Mirá el resultado: si declara IA, quién la firmó y su historial de ediciones."
+      ],
+      "faq": [
+        {
+          "q": "¿Puede saber con certeza si una imagen es de IA?",
+          "a": "No. Pliego solo lee lo que el archivo declara. Muchas imágenes de IA no traen ninguna marca, y las marcas se pierden al sacar una captura o volver a guardar la imagen."
+        },
+        {
+          "q": "¿Qué son las Content Credentials?",
+          "a": "Un estándar abierto (C2PA) para firmar el origen y el historial de un archivo. Las usan Adobe, OpenAI, Google, Microsoft, varias cámaras y medios."
+        },
+        {
+          "q": "¿Qué significa «firma no verificada»?",
+          "a": "La firma es válida, pero el certificado no está en la lista de confianza oficial de C2PA. El archivo no fue alterado, pero no podemos confirmar quién lo firmó."
+        },
+        {
+          "q": "¿Detecta SynthID?",
+          "a": "No. Las marcas de agua invisibles como SynthID solo las detectan las herramientas del propio fabricante."
+        },
+        {
+          "q": "¿Mi imagen se sube a algún servidor?",
+          "a": "No. Todo se analiza en tu navegador."
+        }
+      ]
     },
     "qr-generator": {
       "name": "Generador de QR",
       "short": "URL, texto, WiFi o contacto, con color y logo.",
-      "keywords": "qr codigo generar crear wifi url contacto"
+      "keywords": "qr codigo generar crear wifi url contacto vcard logo color",
+      "metaTitle": "Generador de códigos QR gratis (URL, WiFi, contacto, con logo)",
+      "metaDescription": "Creá códigos QR para enlaces, texto, WiFi o contactos, con colores y tu logo al centro. Descargá en PNG y SVG.",
+      "intro": "Creá un código QR para un enlace, un texto, tu WiFi o una tarjeta de contacto. Personalizá colores y agregá tu logo.",
+      "steps": [
+        "Elegí qué querés compartir y completá los datos.",
+        "Ajustá colores, tamaño y, si querés, agregá un logo al centro.",
+        "Descargá el QR en PNG o en SVG (vector, ideal para imprimir)."
+      ],
+      "faq": [
+        {
+          "q": "¿El QR vence?",
+          "a": "No. El contenido va dentro del código: no pasa por ningún servidor y funciona para siempre."
+        },
+        {
+          "q": "¿El logo puede impedir que se lea?",
+          "a": "Pliego usa la corrección de errores más alta cuando hay logo, así el código se sigue leyendo. Probalo con tu celular antes de imprimir."
+        },
+        {
+          "q": "¿Por qué me avisa del contraste?",
+          "a": "Los lectores necesitan buena diferencia entre el color del código y el fondo. Lo más seguro es un código oscuro sobre fondo claro."
+        }
+      ]
+    },
+    "jpg-to-png": {
+      "name": "JPG a PNG",
+      "short": "Convertí fotos JPG a PNG sin pérdida.",
+      "keywords": "jpg jpeg a png convertir pasar",
+      "metaTitle": "Convertir JPG a PNG online gratis",
+      "metaDescription": "Pasá imágenes JPG a PNG en tu navegador, en lote y sin subir archivos.",
+      "intro": "Convertí tus JPG a PNG, un formato sin pérdida ideal para editar o para gráficos."
+    },
+    "png-to-jpg": {
+      "name": "PNG a JPG",
+      "short": "Achicá PNG pasándolos a JPG.",
+      "keywords": "png a jpg jpeg convertir pasar",
+      "metaTitle": "Convertir PNG a JPG online gratis",
+      "metaDescription": "Pasá imágenes PNG a JPG en tu navegador, eligiendo calidad y color de fondo. Sin subir archivos.",
+      "intro": "Convertí tus PNG a JPG para que pesen menos. Elegí el color que reemplaza la transparencia."
+    },
+    "heic-to-jpg": {
+      "name": "HEIC a JPG",
+      "short": "Fotos del iPhone a JPG compatible.",
+      "keywords": "heic heif a jpg jpeg iphone convertir pasar",
+      "metaTitle": "Convertir HEIC a JPG online gratis (fotos de iPhone)",
+      "metaDescription": "Pasá fotos HEIC del iPhone a JPG en tu navegador. Sin instalar nada y sin subir tus fotos.",
+      "intro": "Convertí las fotos HEIC de tu iPhone a JPG para abrirlas en cualquier computadora o app."
+    },
+    "webp-to-jpg": {
+      "name": "WebP a JPG",
+      "short": "Convertí WebP a JPG compatible.",
+      "keywords": "webp a jpg jpeg convertir pasar",
+      "metaTitle": "Convertir WebP a JPG online gratis",
+      "metaDescription": "Pasá imágenes WebP a JPG en tu navegador, en lote y sin subir archivos.",
+      "intro": "Convertí imágenes WebP a JPG para usarlas en apps que todavía no aceptan WebP."
+    },
+    "png-to-webp": {
+      "name": "PNG a WebP",
+      "short": "PNG más livianos para la web.",
+      "keywords": "png a webp convertir pasar web",
+      "metaTitle": "Convertir PNG a WebP online gratis",
+      "metaDescription": "Pasá imágenes PNG a WebP en tu navegador: mucho más livianas y con transparencia. Sin subir archivos.",
+      "intro": "Convertí tus PNG a WebP: mantienen la transparencia y pesan mucho menos."
+    },
+    "svg-to-png": {
+      "name": "SVG a PNG",
+      "short": "Rasterizá vectores SVG a PNG.",
+      "keywords": "svg a png rasterizar vector convertir",
+      "metaTitle": "Convertir SVG a PNG online gratis",
+      "metaDescription": "Pasá archivos SVG a PNG en tu navegador, con transparencia. Sin subir archivos.",
+      "intro": "Convertí tus SVG a PNG con fondo transparente, para usarlos donde no se aceptan vectores."
+    },
+    "favicon-generator": {
+      "name": "Generador de favicon",
+      "short": "Un .ico con todos los tamaños desde tu logo.",
+      "keywords": "favicon ico icono generar crear web logo",
+      "metaTitle": "Generador de favicon ICO online gratis",
+      "metaDescription": "Creá un favicon .ico con tamaños de 16 a 256 px a partir de tu logo PNG, JPG o SVG. Sin subir archivos.",
+      "intro": "Subí tu logo y descargá un favicon .ico con todos los tamaños que usan los navegadores."
+    },
+    "image-crop": {
+      "name": "Recortar imagen",
+      "short": "Recortes 1:1, 4:5, 16:9, 9:16 o libres, también en lote.",
+      "keywords": "recortar cortar crop proporcion cuadrado instagram historia 1:1 4:5 16:9 9:16",
+      "metaTitle": "Recortar imágenes online gratis (1:1, 4:5, 16:9, 9:16)",
+      "metaDescription": "Recortá fotos con proporciones para Instagram, historias o YouTube, o en forma libre. En lote y sin subir archivos.",
+      "intro": "Recortá tus fotos con una proporción fija o libre. El recorte que marques se aplica a todas las imágenes del lote.",
+      "steps": [
+        "Elegí la proporción: cuadrada, vertical, horizontal o libre.",
+        "Agregá tus imágenes y ajustá el recuadro sobre la primera, con el mouse o con el dedo.",
+        "Tocá «Recortar» y descargá las imágenes, sueltas o en un ZIP."
+      ],
+      "faq": [
+        {
+          "q": "¿Cómo se recortan las demás imágenes del lote?",
+          "a": "Con la misma zona relativa que marcaste. Si una imagen tiene otra forma, se usa un recorte centrado con la misma proporción."
+        },
+        {
+          "q": "¿Puedo usarlo con el teclado?",
+          "a": "Sí. Con el recuadro enfocado, las flechas lo mueven y Mayús + flechas cambian su tamaño."
+        },
+        {
+          "q": "¿Mis imágenes se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador."
+        }
+      ]
+    },
+    "image-watermark": {
+      "name": "Marca de agua",
+      "short": "Texto o logo, con posición, opacidad y rotación.",
+      "keywords": "marca de agua watermark logo texto copyright proteger fotos firma",
+      "metaTitle": "Poner marca de agua a fotos online gratis",
+      "metaDescription": "Agregá un texto o tu logo como marca de agua a muchas fotos a la vez, con posición, opacidad y rotación. Sin subir archivos.",
+      "intro": "Protegé tus fotos con un texto o tu logo. Elegí posición, tamaño, opacidad y rotación, o repetilo en mosaico.",
+      "steps": [
+        "Escribí el texto o elegí tu logo, y ajustá posición, tamaño y opacidad.",
+        "Agregá tus fotos y tocá «Procesar». Se marcan en tu dispositivo.",
+        "Revisá el resultado en el comparador y descargá las fotos."
+      ],
+      "faq": [
+        {
+          "q": "¿Se guarda mi logo?",
+          "a": "No. Pliego recuerda tus opciones, pero nunca guarda archivos."
+        },
+        {
+          "q": "¿La marca se puede quitar?",
+          "a": "Una marca visible dificulta el uso sin permiso, pero ninguna marca es imposible de quitar. El mosaico repetido es lo más difícil de borrar."
+        },
+        {
+          "q": "¿Mis fotos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador."
+        }
+      ]
+    },
+    "metadata-remove": {
+      "name": "Borrar metadatos",
+      "short": "Quitá EXIF, GPS y autor de muchas fotos a la vez.",
+      "keywords": "borrar quitar eliminar limpiar metadatos exif gps ubicacion privacidad foto",
+      "metaTitle": "Borrar metadatos EXIF y GPS de fotos online",
+      "metaDescription": "Quitá la ubicación, la cámara y el resto de los metadatos de tus fotos en lote, sin perder calidad y sin subir archivos.",
+      "intro": "Limpiá tus fotos antes de compartirlas: se borran la ubicación, la cámara, las fechas y el autor.",
+      "steps": [
+        "Agregá tus fotos (podés agregar muchas a la vez).",
+        "Pliego borra los metadatos en tu dispositivo. En JPG, PNG y WebP no se toca ni un píxel.",
+        "Descargá las fotos limpias, sueltas o en un ZIP."
+      ],
+      "faq": [
+        {
+          "q": "¿Se pierde calidad?",
+          "a": "En JPG, PNG y WebP no: solo se quitan los bloques de metadatos. AVIF y HEIC se vuelven a codificar (HEIC pasa a JPG) con calidad alta."
+        },
+        {
+          "q": "¿Qué se conserva?",
+          "a": "El perfil de color y la orientación, para que la foto se vea igual que antes."
+        },
+        {
+          "q": "¿Mis fotos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador."
+        }
+      ]
+    },
+    "metadata-edit": {
+      "name": "Editar metadatos",
+      "short": "Cambiá título, autor, fecha, copyright y descripción.",
+      "keywords": "editar cambiar metadatos exif autor copyright fecha titulo descripcion foto",
+      "metaTitle": "Editar metadatos de fotos online (autor, fecha, copyright)",
+      "metaDescription": "Cambiá el título, el autor, la fecha, el copyright y la descripción de tus fotos JPG y PNG. Sin subir archivos.",
+      "intro": "Corregí o completá los datos de una foto: título, descripción, autor, copyright y fecha.",
+      "steps": [
+        "Elegí una foto JPG o PNG.",
+        "Editá los campos que quieras. Los que dejes vacíos se borran.",
+        "Descargá la foto con los datos nuevos."
+      ],
+      "faq": [
+        {
+          "q": "¿Qué formatos se pueden editar?",
+          "a": "JPG (EXIF) y PNG (campos de texto estándar)."
+        },
+        {
+          "q": "¿Se pierde calidad?",
+          "a": "No. Solo se reescriben los metadatos; la imagen queda intacta."
+        },
+        {
+          "q": "¿Mis fotos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador."
+        }
+      ]
     }
   },
   "dropzone": {
@@ -174,24 +464,226 @@
     "canceled": "Cancelado",
     "unknown": "Algo salió mal. Probá de nuevo."
   },
-  "imageCompress": {
+  "notFound": {
+    "title": "No encontramos esta página",
+    "description": "Puede que la herramienta todavía no exista o que el enlace esté mal escrito.",
+    "back": "Ir al inicio"
+  },
+  "imageTool": {
     "options": "Opciones",
     "format": "Formato de salida",
     "formatOriginal": "Mismo",
     "quality": "Calidad",
     "qualityHint": "Menos calidad, menos peso. Entre 70 y 80 la diferencia casi no se nota.",
-    "pngLossless": "PNG no pierde calidad: Pliego lo optimiza sin cambiar ningún píxel.",
-    "reapply": "Volver a comprimir con estas opciones",
+    "lossless": "Este formato no pierde calidad: se optimiza sin cambiar ningún píxel.",
+    "reapply": "Volver a procesar con estas opciones",
+    "start": "{count, plural, one {Procesar # imagen} other {Procesar # imágenes}}",
     "keptOriginal": "ya estaba optimizada",
     "compareTitle": "Antes y después",
     "saved": "−{percent}%",
     "before": "Original",
-    "after": "Comprimida",
-    "compareSlider": "Comparar original y comprimida"
+    "after": "Resultado",
+    "compareSlider": "Comparar original y resultado",
+    "convertTo": "Se convierte a",
+    "icoHint": "Incluye los tamaños {sizes} px en un solo archivo.",
+    "background": "Color de fondo",
+    "backgroundHint": "Reemplaza la transparencia, porque este formato no la admite.",
+    "resizeBy": "Redimensionar por",
+    "percent": "Porcentaje",
+    "pixels": "Píxeles",
+    "scale": "Escala",
+    "width": "Ancho",
+    "height": "Alto",
+    "auto": "auto",
+    "keepAspect": "Mantener proporción",
+    "pixelsHint": "Dejá un campo vacío para calcularlo según la proporción.",
+    "ratio": "Proporción",
+    "ratioFree": "Libre",
+    "cropHint": "1:1 para publicaciones, 4:5 para Instagram, 16:9 para YouTube, 9:16 para historias.",
+    "cropPreview": "Vista previa del recorte",
+    "cropArea": "Zona de recorte",
+    "cropBatchHint": "Arrastrá el recuadro o sus esquinas. Este recorte se aplica a todas las imágenes de la lista.",
+    "cropNoPreview": "Tu navegador no puede mostrar esta imagen; se usará un recorte centrado.",
+    "watermarkKind": "Tipo de marca",
+    "watermarkText": "Texto",
+    "watermarkImage": "Logo",
+    "text": "Texto",
+    "color": "Color",
+    "chooseLogo": "Elegir logo",
+    "changeLogo": "Cambiar logo",
+    "watermarkMissing": "Escribí un texto o elegí un logo",
+    "position": "Posición",
+    "size": "Tamaño",
+    "opacity": "Opacidad",
+    "rotation": "Rotación",
+    "tile": "Repetir en mosaico sobre toda la imagen",
+    "positions": {
+      "top-left": "Arriba a la izquierda",
+      "top": "Arriba",
+      "top-right": "Arriba a la derecha",
+      "left": "Izquierda",
+      "center": "Centro",
+      "right": "Derecha",
+      "bottom-left": "Abajo a la izquierda",
+      "bottom": "Abajo",
+      "bottom-right": "Abajo a la derecha"
+    }
   },
-  "notFound": {
-    "title": "No encontramos esta página",
-    "description": "Puede que la herramienta todavía no exista o que el enlace esté mal escrito.",
-    "back": "Ir al inicio"
+  "metadata": {
+    "reading": "Leyendo metadatos…",
+    "readCount": "{count, plural, one {# archivo leído} other {# archivos leídos}}",
+    "close": "Cerrar {name}",
+    "gpsWarning": "Esta foto incluye la ubicación donde se sacó.",
+    "openMap": "Ver en OpenStreetMap (se abre un sitio externo)",
+    "none": "No encontramos metadatos en este archivo.",
+    "allFields": "Todos los campos ({count})",
+    "removeAndDownload": "Borrar metadatos y descargar",
+    "removeExplainer": "Se borran la ubicación GPS, la cámara, las fechas, el autor, el software y los comentarios. Se conservan el perfil de color y la orientación.",
+    "cleaned": "metadatos borrados",
+    "reencoded": "recodificada para borrar los metadatos",
+    "editHint": "Los campos vacíos se borran del archivo.",
+    "saveAndDownload": "Guardar y descargar",
+    "editFields": {
+      "title": "Título",
+      "description": "Descripción",
+      "author": "Autor",
+      "copyright": "Copyright",
+      "date": "Fecha de captura"
+    },
+    "cardinal": {
+      "n": "N",
+      "s": "S",
+      "e": "E",
+      "w": "O"
+    },
+    "groups": {
+      "description": "Descripción",
+      "author": "Autor",
+      "date": "Fechas",
+      "camera": "Cámara",
+      "capture": "Toma",
+      "software": "Software",
+      "location": "Ubicación"
+    },
+    "fields": {
+      "ImageDescription": "Descripción",
+      "XPTitle": "Título",
+      "Title": "Título",
+      "Description": "Descripción",
+      "XPComment": "Comentario",
+      "Artist": "Autor",
+      "XPAuthor": "Autor",
+      "Author": "Autor",
+      "Copyright": "Copyright",
+      "DateTimeOriginal": "Fecha de captura",
+      "CreateDate": "Fecha de creación",
+      "ModifyDate": "Fecha de modificación",
+      "Creation Time": "Fecha de creación",
+      "Make": "Marca",
+      "Model": "Modelo",
+      "LensModel": "Lente",
+      "ExposureTime": "Exposición",
+      "FNumber": "Apertura",
+      "ISO": "ISO",
+      "FocalLength": "Distancia focal",
+      "Flash": "Flash",
+      "Software": "Software",
+      "CreatorTool": "Herramienta de creación",
+      "HostComputer": "Dispositivo",
+      "GPSAltitude": "Altitud"
+    }
+  },
+  "aiOrigin": {
+    "synthIdNotice": "Pliego no puede detectar marcas de agua invisibles como SynthID: eso solo lo hacen las herramientas del propio fabricante. Que no aparezca información no significa que la imagen no sea de IA.",
+    "analyzing": "Analizando…",
+    "close": "Cerrar {name}",
+    "verdict": {
+      "ai": "Declara que es IA",
+      "credentials": "Tiene credenciales sin marca de IA",
+      "none": "Sin información de origen"
+    },
+    "verdictDetail": {
+      "ai": "El archivo dice que fue generado o modificado con inteligencia artificial.",
+      "credentials": "Tiene Content Credentials, pero ninguna indica uso de IA generativa.",
+      "none": "No encontramos Content Credentials ni metadatos de origen. Eso no prueba nada: muchas imágenes los pierden al compartirse."
+    },
+    "credentialsTitle": "Content Credentials",
+    "signature": "Firma",
+    "validation": {
+      "Trusted": "Válida y de un firmante confiable",
+      "Valid": "Válida, firmante no verificado",
+      "Invalid": "Inválida: el archivo cambió después de firmarse o la firma está dañada"
+    },
+    "signer": "Firmado por",
+    "signedAt": "Fecha de firma",
+    "generator": "Creado con",
+    "ingredients": "Archivos de origen",
+    "history": "Historial de ediciones",
+    "metadataTitle": "Metadatos de origen",
+    "credentialsError": "No pudimos leer las Content Credentials en este navegador; se revisaron solo los metadatos.",
+    "actions": {
+      "c2pa_created": "Creado",
+      "c2pa_edited": "Editado",
+      "c2pa_opened": "Abierto",
+      "c2pa_placed": "Elemento agregado",
+      "c2pa_converted": "Convertido de formato",
+      "c2pa_cropped": "Recortado",
+      "c2pa_resized": "Redimensionado",
+      "c2pa_color_adjustments": "Ajustes de color",
+      "c2pa_filtered": "Filtro aplicado",
+      "c2pa_drawing": "Dibujo",
+      "c2pa_published": "Publicado",
+      "c2pa_transcoded": "Recodificado",
+      "c2pa_removed": "Elemento quitado",
+      "c2pa_orientation": "Rotado",
+      "c2pa_repackaged": "Reempaquetado",
+      "c2pa_watermarked": "Marca de agua agregada"
+    },
+    "sourceTypes": {
+      "trainedAlgorithmicMedia": "Generado con IA",
+      "compositeWithTrainedAlgorithmicMedia": "Combinado con contenido de IA",
+      "digitalCapture": "Captura de cámara",
+      "digitalArt": "Arte digital",
+      "algorithmicMedia": "Generado por algoritmo (no IA)",
+      "composite": "Composición",
+      "minorHumanEdits": "Ediciones menores",
+      "screenCapture": "Captura de pantalla"
+    }
+  },
+  "qr": {
+    "content": "Contenido",
+    "kind": "Tipo",
+    "kinds": {
+      "url": "Enlace",
+      "text": "Texto",
+      "wifi": "WiFi",
+      "contact": "Contacto"
+    },
+    "url": "Dirección web",
+    "text": "Texto",
+    "ssid": "Nombre de la red (SSID)",
+    "security": "Seguridad",
+    "noPassword": "Sin contraseña",
+    "password": "Contraseña",
+    "hidden": "Red oculta",
+    "contact": {
+      "name": "Nombre",
+      "phone": "Teléfono",
+      "email": "Email",
+      "organization": "Empresa",
+      "url": "Sitio web"
+    },
+    "foreground": "Color del código",
+    "background": "Color de fondo",
+    "size": "Tamaño de descarga",
+    "margin": "Margen",
+    "addLogo": "Agregar logo",
+    "changeLogo": "Cambiar logo",
+    "removeLogo": "Quitar logo",
+    "lowContrast": "Poco contraste: algunos lectores no van a poder leer el código.",
+    "preview": "Vista previa",
+    "previewLabel": "Código QR generado",
+    "empty": "Completá los datos para ver el código.",
+    "tooLong": "Hay demasiado texto para un código QR. Acortalo."
   }
 }
