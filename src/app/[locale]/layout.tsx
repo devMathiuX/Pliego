@@ -7,6 +7,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ThemeProvider } from "next-themes";
 import { SiteFooter } from "@/components/site/site-footer";
+import { ServiceWorker } from "@/components/site/service-worker";
 import { SiteHeader } from "@/components/site/site-header";
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/site";
@@ -28,6 +29,10 @@ export async function generateMetadata({
     title: { default: t("title"), template: "%s · Pliego" },
     description: t("description"),
     applicationName: "Pliego",
+    openGraph: { siteName: "Pliego" },
+    twitter: { card: "summary_large_image" },
+    icons: { apple: "/icons/apple-touch-icon.png" },
+    appleWebApp: { capable: true, title: "Pliego", statusBarStyle: "default" },
   };
 }
 
@@ -70,6 +75,7 @@ export default async function LocaleLayout({
               {children}
             </main>
             <SiteFooter />
+            <ServiceWorker />
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

@@ -35,6 +35,7 @@ import {
   Presentation,
 } from "lucide-react";
 import type { Locale } from "@/i18n/routing";
+import { PAGES } from "@/lib/pages";
 import { DATA_ACCEPT } from "@/lib/data/accept";
 import { AUDIO_ACCEPT, VIDEO_ACCEPT } from "@/lib/media/accept";
 import { OFFICE_ACCEPT } from "@/lib/office/formats";
@@ -520,14 +521,14 @@ export function toolPath(tool: ToolDefinition, locale: Locale): string {
 
 /**
  * Translates a pathname to another locale, mapping tool slugs:
- * "/es/comprimir-imagen" → "/en/compress-image". Unknown paths keep their rest segment.
+ * "/es/comprimir-imagen" → "/en/compress-image" (info pages too). Unknown paths keep their rest segment.
  */
 export function localizePath(pathname: string, target: Locale): string {
   const [, current, ...rest] = pathname.split("/");
   const restPath = rest.join("/");
   if (current && rest.length === 1) {
-    const tool = allTools.find((t) => (t.slug as Record<string, string>)[current] === rest[0]);
-    if (tool) return `/${target}/${tool.slug[target]}`;
+    const match = [...allTools, ...PAGES].find((t) => (t.slug as Record<string, string>)[current] === rest[0]);
+    if (match) return `/${target}/${match.slug[target]}`;
   }
   return restPath ? `/${target}/${restPath}` : `/${target}`;
 }

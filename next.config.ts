@@ -24,6 +24,11 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(self), microphone=(), geolocation=()" },
         ],
       },
+      {
+        // Always revalidate the service worker so updates reach people quickly.
+        source: "/sw.js",
+        headers: [{ key: "Cache-Control", value: "no-cache" }],
+      },
       ...ISOLATED_PATHS.map((source) => ({
         source,
         headers: [

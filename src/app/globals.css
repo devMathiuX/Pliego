@@ -15,7 +15,8 @@
   --surface: #ffffff;
   --surface-foreground: #1c1917;
   --muted: #f5f5f4;
-  --muted-foreground: #78716c;
+  /* Darker than stone-500 so small text on --muted still passes AA (5.3:1). */
+  --muted-foreground: #6b6560;
   --border: #e7e5e4;
   --input: #e7e5e4;
 

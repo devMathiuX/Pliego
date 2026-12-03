@@ -65,6 +65,7 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@imgly/background-removal-data": "1.4.5",
     "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4.3.5",

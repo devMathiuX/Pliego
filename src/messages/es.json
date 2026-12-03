@@ -17,12 +17,16 @@
     }
   },
   "footer": {
-    "promise": "Tus archivos se procesan en tu dispositivo.",
-    "source": "Código abierto en GitHub"
+    "promise": "Tus archivos se procesan en tu dispositivo (salvo Office a PDF).",
+    "source": "Código abierto en GitHub",
+    "label": "Información",
+    "privacy": "Privacidad",
+    "about": "Acerca de"
   },
   "privacy": {
     "local": "Tus archivos no salen de tu dispositivo.",
-    "server": "Esta herramienta sube tu archivo temporalmente a nuestro servidor para convertirlo y lo borra al terminar."
+    "server": "Esta herramienta sube tu archivo temporalmente a nuestro servidor para convertirlo y lo borra al terminar.",
+    "serverShort": "Se sube temporalmente y se borra al terminar."
   },
   "home": {
     "title": "Tus archivos, listos en segundos",
@@ -1615,5 +1619,83 @@
     "serverTitle": "Esta herramienta usa nuestro servidor",
     "serverBody": "Convertir Word, Excel o PowerPoint necesita LibreOffice, que no corre en el navegador. Tu archivo se sube por una conexión cifrada, se convierte y se borra apenas termina. No guardamos copias. Máximo 20 MB por archivo.",
     "waking": "El servidor de conversión estaba dormido y se está despertando. Puede tardar hasta un minuto; seguimos intentando solos."
+  },
+  "pages": {
+    "privacy": {
+      "metaTitle": "Privacidad",
+      "metaDescription": "Cómo trata Pliego tus archivos y tus datos: casi todo se procesa en tu navegador, sin cuentas, sin cookies y sin analítica.",
+      "title": "Privacidad",
+      "intro": "La idea de Pliego es simple: tus archivos son tuyos y no tienen por qué viajar a ningún lado. Acá explicamos qué pasa con ellos y qué datos tocamos.",
+      "updated": "Última actualización: diciembre de 2026.",
+      "sections": [
+        {
+          "title": "Tus archivos no salen de tu dispositivo",
+          "paragraphs": [
+            "Todas las herramientas, salvo una, procesan los archivos dentro de tu navegador con JavaScript y WebAssembly. Comprimir, convertir, editar, quitar el fondo, leer texto con OCR o procesar audio y video ocurre en tu celular o tu computadora. Ni el archivo ni su contenido se mandan por la red.",
+            "Lo que sí se descarga son los programas que hacen el trabajo (por ejemplo ffmpeg, Ghostscript o el modelo para quitar fondos), siempre desde el mismo dominio de Pliego. Quedan en la caché de tu navegador para que la próxima vez arranquen más rápido."
+          ]
+        },
+        {
+          "title": "La excepción: Office a PDF",
+          "paragraphs": [
+            "Convertir Word, Excel o PowerPoint a PDF necesita LibreOffice, que no corre en un navegador. Esa herramienta, y solo esa, sube el archivo por una conexión cifrada a un servidor de conversión (Gotenberg). El archivo viaja con un nombre genérico, se convierte, se te devuelve el PDF y se borra al terminar. No guardamos copias, no lo miramos y no lo usamos para nada más.",
+            "La página de esa herramienta lo avisa antes de que subas nada."
+          ]
+        },
+        {
+          "title": "Sin cuentas, sin cookies, sin analítica",
+          "paragraphs": [
+            "No hay registro ni inicio de sesión. Pliego no usa cookies, publicidad, píxeles de seguimiento ni herramientas de analítica.",
+            "Tus preferencias (tema claro u oscuro y las últimas opciones que elegiste en cada herramienta) se guardan en el almacenamiento local de tu navegador. No salen de tu dispositivo y podés borrarlas limpiando los datos del sitio."
+          ]
+        },
+        {
+          "title": "Lo que ve el servidor",
+          "paragraphs": [
+            "Como cualquier sitio, el proveedor de hosting registra datos técnicos de cada visita (dirección IP, navegador, página pedida y hora) para operar y proteger el servicio. Esos registros no incluyen tus archivos. Para Office a PDF, además, se usa tu IP para limitar la cantidad de conversiones y evitar abusos, solo en memoria y por unos minutos."
+          ]
+        },
+        {
+          "title": "Código abierto",
+          "paragraphs": [
+            "Todo el código de Pliego es público en github.com/devMathiuX/Pliego. Podés revisar exactamente qué hace cada herramienta. Si tenés preguntas o encontrás un problema, abrí un issue ahí."
+          ]
+        }
+      ]
+    },
+    "about": {
+      "metaTitle": "Acerca de Pliego",
+      "metaDescription": "Pliego es un conjunto de herramientas gratis y de código abierto para convertir, comprimir y editar archivos directamente en el navegador.",
+      "title": "Acerca de Pliego",
+      "intro": "Pliego junta en un solo lugar las herramientas que todos necesitamos de vez en cuando: achicar una foto, unir PDF, pasar un video a GIF o un Excel a CSV. Gratis, sin registro, sin anuncios y sin subir tus archivos.",
+      "updated": "Proyecto de código abierto, licencia MIT.",
+      "sections": [
+        {
+          "title": "Por qué existe",
+          "paragraphs": [
+            "La mayoría de los conversores online te piden que subas tus archivos a un servidor ajeno. Para un documento personal, una foto con ubicación o un contrato, eso es un riesgo innecesario. Hoy los navegadores pueden hacer ese trabajo solos, así que Pliego lo hace ahí."
+          ]
+        },
+        {
+          "title": "Cómo funciona",
+          "paragraphs": [
+            "Cada herramienta carga solo lo que necesita: codecs de imagen, PDF.js y pdf-lib, Ghostscript, Tesseract, ffmpeg o un modelo de IA, compilados a WebAssembly. El trabajo pesado corre en segundo plano (Web Workers), así que la página no se congela, ves el progreso y podés cancelar en cualquier momento.",
+            "Está pensado primero para el celular: botones grandes, todo se puede hacer con el dedo y funciona sin conexión con las herramientas que ya usaste. También podés instalarlo como app."
+          ]
+        },
+        {
+          "title": "Código y licencias",
+          "paragraphs": [
+            "El código está en github.com/devMathiuX/Pliego bajo licencia MIT. Pliego usa librerías libres de muchos proyectos; algunas, como Ghostscript y el modelo para quitar fondos, son AGPL, y los núcleos de ffmpeg son GPL. La lista completa está en el README del repositorio."
+          ]
+        },
+        {
+          "title": "Idiomas",
+          "paragraphs": [
+            "Pliego está en español e inglés. Cambiá de idioma con el botón de arriba: te lleva a la misma herramienta en el otro idioma."
+          ]
+        }
+      ]
+    }
   }
 }
