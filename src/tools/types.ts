@@ -4,7 +4,7 @@ import type { Locale } from "@/i18n/routing";
 import type { FileKind } from "@/lib/limits";
 
 /** Home page sections, in display order. */
-export const CATEGORIES = ["convert", "compress", "pdf", "image", "data", "metadata", "extras"] as const;
+export const CATEGORIES = ["convert", "compress", "pdf", "image", "media", "data", "metadata", "extras"] as const;
 export type ToolCategory = (typeof CATEGORIES)[number];
 
 interface ToolBase {
@@ -40,6 +40,8 @@ export interface AvailableTool extends ToolBase {
   accept: string;
   /** Lazily loads the tool's UI, so each tool's code (and WASM) is only downloaded on its page. */
   load: () => Promise<{ default: ComponentType<ToolProps> }>;
+  /** Uses ffmpeg.wasm: its page is cross-origin isolated (listed in tools/isolation.ts). */
+  isolated?: boolean;
   /** True if the tool uploads files to a server (shows a warning instead of the privacy badge). */
   usesServer?: boolean;
 }

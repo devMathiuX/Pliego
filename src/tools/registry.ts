@@ -27,9 +27,17 @@ import {
   Scissors,
   Sparkles,
   Video,
+  AudioLines,
+  Clapperboard,
+  FileAudio,
+  FileVideo,
+  Film,
+  Presentation,
 } from "lucide-react";
 import type { Locale } from "@/i18n/routing";
 import { DATA_ACCEPT } from "@/lib/data/accept";
+import { AUDIO_ACCEPT, VIDEO_ACCEPT } from "@/lib/media/accept";
+import { OFFICE_ACCEPT } from "@/lib/office/formats";
 import { ALL_IMAGES_ACCEPT, RASTER_ACCEPT } from "@/lib/image/formats";
 import type { AvailableTool, ToolCategory, ToolDefinition } from "./types";
 
@@ -184,7 +192,17 @@ export const TOOLS = [
     accept: PDF,
     load: () => import("./pdf-compress/ui"),
   },
-  { id: "video-compress", status: "soon", slug: { es: "comprimir-video", en: "compress-video" }, category: "compress", icon: Video },
+  {
+    id: "video-compress",
+    status: "available",
+    slug: { es: "comprimir-video", en: "compress-video" },
+    category: "compress",
+    icon: Video,
+    fileKind: "video",
+    accept: VIDEO_ACCEPT,
+    isolated: true,
+    load: () => import("./video-compress/ui"),
+  },
 
   // ---- PDF ----
   {
@@ -300,7 +318,85 @@ export const TOOLS = [
     accept: RASTER_ACCEPT,
     load: () => import("./image-watermark/ui"),
   },
-  { id: "background-remove", status: "soon", slug: { es: "quitar-fondo", en: "remove-background" }, category: "image", icon: Sparkles },
+  {
+    id: "background-remove",
+    status: "available",
+    slug: { es: "quitar-fondo", en: "remove-background" },
+    category: "image",
+    icon: Sparkles,
+    fileKind: "image",
+    accept: RASTER_ACCEPT,
+    load: () => import("./background-remove/ui"),
+  },
+
+  // ---- Audio & video ----
+  {
+    id: "video-convert",
+    status: "available",
+    slug: { es: "convertir-video", en: "convert-video" },
+    category: "media",
+    icon: FileVideo,
+    fileKind: "video",
+    accept: VIDEO_ACCEPT,
+    isolated: true,
+    load: () => import("./video-convert/ui"),
+  },
+  {
+    id: "audio-convert",
+    status: "available",
+    slug: { es: "convertir-audio", en: "convert-audio" },
+    category: "media",
+    icon: FileAudio,
+    fileKind: "audio",
+    accept: AUDIO_ACCEPT,
+    isolated: true,
+    load: () => import("./audio-convert/ui"),
+  },
+  {
+    id: "video-to-gif",
+    status: "available",
+    slug: { es: "video-a-gif", en: "video-to-gif" },
+    category: "media",
+    icon: Film,
+    fileKind: "video",
+    accept: VIDEO_ACCEPT,
+    isolated: true,
+    load: () => import("./video-to-gif/ui"),
+  },
+  {
+    id: "extract-audio",
+    status: "available",
+    slug: { es: "extraer-audio", en: "extract-audio" },
+    category: "media",
+    icon: AudioLines,
+    fileKind: "video",
+    accept: VIDEO_ACCEPT,
+    isolated: true,
+    load: () => import("./extract-audio/ui"),
+  },
+  {
+    id: "media-metadata",
+    status: "available",
+    slug: { es: "metadatos-video", en: "video-metadata" },
+    category: "metadata",
+    icon: Clapperboard,
+    fileKind: "video",
+    accept: `${VIDEO_ACCEPT},${AUDIO_ACCEPT}`,
+    isolated: true,
+    load: () => import("./media-metadata/ui"),
+  },
+
+  {
+    id: "office-to-pdf",
+    status: "available",
+    slug: { es: "office-a-pdf", en: "office-to-pdf" },
+    category: "pdf",
+    icon: Presentation,
+    fileKind: "office",
+    accept: OFFICE_ACCEPT,
+    usesServer: true,
+    load: () => import("./office-to-pdf/ui"),
+  },
 
   // ---- Data & files ----
   {

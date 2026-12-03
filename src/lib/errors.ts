@@ -12,6 +12,9 @@ export const ERROR_CODES = [
   "pdfEncrypted",
   "wrongPassword",
   "parseFailed",
+  "noAudio",
+  "serverBusy",
+  "serverUnavailable",
   "unknown",
 ] as const;
 

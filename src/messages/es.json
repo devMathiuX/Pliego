@@ -38,6 +38,7 @@
     "compress": "Comprimir",
     "pdf": "PDF",
     "image": "Imagen",
+    "media": "Audio y video",
     "data": "Datos y archivos",
     "metadata": "Metadatos",
     "extras": "Extras"
@@ -178,7 +179,29 @@
     "video-compress": {
       "name": "Comprimir video",
       "short": "Presets para WhatsApp, alta calidad o tamaño mínimo.",
-      "keywords": "comprimir reducir achicar peso video mp4 webm mov whatsapp"
+      "keywords": "comprimir reducir achicar peso video mp4 webm mov whatsapp",
+      "metaTitle": "Comprimir video online gratis, sin subirlo",
+      "metaDescription": "Reducí el peso de tus videos con presets para WhatsApp, equilibrado o mínimo, o elegí la calidad. Se procesan en tu navegador con ffmpeg.",
+      "intro": "Achicá tus videos para mandarlos por WhatsApp o mail, sin instalar nada y sin subirlos a ningún lado.",
+      "steps": [
+        "Elegí un ajuste: WhatsApp, equilibrado, mínimo o personalizado.",
+        "Agregá tus videos. Se comprimen de a uno en tu dispositivo.",
+        "Descargá cada video o todos juntos en un ZIP."
+      ],
+      "faq": [
+        {
+          "q": "¿Cuánto se achica?",
+          "a": "Depende del video. Los grabados con el celular suelen bajar a la mitad o menos con el ajuste equilibrado. Si el resultado pesa más que el original, te devolvemos el original."
+        },
+        {
+          "q": "¿Por qué tarda la primera vez?",
+          "a": "Pliego usa ffmpeg compilado a WebAssembly para procesar audio y video en tu navegador. La primera vez se descargan unos 30 MB que después quedan en la caché. Procesar video en el celular puede ser lento: los archivos cortos andan mejor."
+        },
+        {
+          "q": "¿Mis archivos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador: tus archivos no salen de tu dispositivo."
+        }
+      ]
     },
     "pdf-merge": {
       "name": "Unir PDF",
@@ -264,7 +287,29 @@
     "background-remove": {
       "name": "Quitar fondo",
       "short": "Fondo transparente o del color que elijas.",
-      "keywords": "quitar eliminar borrar fondo recortar png transparente"
+      "keywords": "quitar eliminar borrar fondo recortar png transparente ia",
+      "metaTitle": "Quitar el fondo de una imagen gratis, sin subirla",
+      "metaDescription": "Quitá el fondo de tus fotos con IA, directo en tu navegador. Descargá un PNG transparente o con fondo blanco o de color.",
+      "intro": "Quitá el fondo de fotos de personas, mascotas o productos con un modelo de IA que corre en tu dispositivo.",
+      "steps": [
+        "Elegí el fondo: transparente, blanco o un color.",
+        "Agregá tus imágenes. Se procesan de a una en tu dispositivo.",
+        "Revisá el resultado y descargalo."
+      ],
+      "faq": [
+        {
+          "q": "¿Cómo funciona sin subir la foto?",
+          "a": "Usamos un modelo de IA (IMG.LY Background Removal) que se descarga una vez y corre en tu navegador con WebAssembly."
+        },
+        {
+          "q": "¿Con qué fotos anda mejor?",
+          "a": "Con un sujeto claro sobre un fondo que se distinga. El pelo muy suelto, los objetos transparentes o los fondos del mismo color que el sujeto pueden quedar imperfectos."
+        },
+        {
+          "q": "¿Mis archivos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador: tus archivos no salen de tu dispositivo."
+        }
+      ]
     },
     "metadata-view": {
       "name": "Ver metadatos",
@@ -867,6 +912,168 @@
           "a": "No. Todo ocurre en tu navegador: tus archivos no salen de tu dispositivo."
         }
       ]
+    },
+    "video-convert": {
+      "name": "Convertir video",
+      "short": "MP4, WebM, MOV o MKV.",
+      "keywords": "convertir video mp4 webm mov mkv avi formato cambiar",
+      "metaTitle": "Convertir video a MP4, WebM, MOV o MKV gratis",
+      "metaDescription": "Convertí videos entre MP4, WebM, MOV y MKV en tu navegador, sin subirlos a ningún servidor.",
+      "intro": "Cambiá el formato de tus videos para que se reproduzcan donde los necesitás.",
+      "steps": [
+        "Elegí el formato de salida.",
+        "Agregá tus videos. Se convierten de a uno en tu dispositivo.",
+        "Descargá cada video o todos juntos en un ZIP."
+      ],
+      "faq": [
+        {
+          "q": "¿Qué formato me conviene?",
+          "a": "MP4 si no sabés: se abre en cualquier celular, computadora o red social. WebM es más liviano para la web y MOV es el formato de Apple."
+        },
+        {
+          "q": "¿Por qué tarda la primera vez?",
+          "a": "Pliego usa ffmpeg compilado a WebAssembly para procesar audio y video en tu navegador. La primera vez se descargan unos 30 MB que después quedan en la caché. Procesar video en el celular puede ser lento: los archivos cortos andan mejor."
+        },
+        {
+          "q": "¿Mis archivos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador: tus archivos no salen de tu dispositivo."
+        }
+      ]
+    },
+    "audio-convert": {
+      "name": "Convertir audio",
+      "short": "MP3, M4A, OGG, WAV o FLAC.",
+      "keywords": "convertir audio mp3 m4a aac ogg opus wav flac formato musica",
+      "metaTitle": "Convertir audio a MP3, M4A, WAV o FLAC gratis",
+      "metaDescription": "Convertí archivos de audio entre MP3, M4A, OGG, WAV y FLAC en tu navegador, sin subirlos.",
+      "intro": "Convertí audios y notas de voz al formato que necesites.",
+      "steps": [
+        "Elegí el formato de salida.",
+        "Agregá tus audios. Se convierten de a uno en tu dispositivo.",
+        "Descargá cada archivo o todos juntos en un ZIP."
+      ],
+      "faq": [
+        {
+          "q": "¿Puedo convertir audios de WhatsApp?",
+          "a": "Sí. Las notas de voz de WhatsApp son archivos .opus u .ogg: agregalos y convertilos a MP3 o M4A."
+        },
+        {
+          "q": "¿Se pierde calidad?",
+          "a": "WAV y FLAC no pierden calidad. MP3, M4A y OGG comprimen, pero a 192 kb/s la diferencia casi no se nota. Convertir de MP3 a FLAC no recupera la calidad que ya se perdió."
+        },
+        {
+          "q": "¿Mis archivos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador: tus archivos no salen de tu dispositivo."
+        }
+      ]
+    },
+    "video-to-gif": {
+      "name": "Video a GIF",
+      "short": "Elegí el tramo, la velocidad y el tamaño.",
+      "keywords": "video a gif convertir animado mp4 gif crear meme",
+      "metaTitle": "Video a GIF online gratis, en buena calidad",
+      "metaDescription": "Convertí un tramo de un video en un GIF animado. Elegí inicio, duración, cuadros por segundo y ancho. Todo en tu navegador.",
+      "intro": "Convertí un tramo de un video en un GIF animado con colores fieles.",
+      "steps": [
+        "Agregá el video.",
+        "Elegí desde dónde empieza, cuánto dura, la fluidez y el ancho.",
+        "Creá el GIF y descargalo."
+      ],
+      "faq": [
+        {
+          "q": "¿Por qué el GIF pesa tanto?",
+          "a": "El formato GIF es viejo y comprime poco. Para que pese menos, acortá la duración, bajá los cuadros por segundo o elegí un ancho menor."
+        },
+        {
+          "q": "¿Cómo logran buenos colores?",
+          "a": "Usamos los filtros palettegen y paletteuse de ffmpeg: se arma una paleta de 256 colores a medida de tu video, en vez de una paleta genérica."
+        },
+        {
+          "q": "¿Mis archivos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador: tus archivos no salen de tu dispositivo."
+        }
+      ]
+    },
+    "extract-audio": {
+      "name": "Extraer audio de un video",
+      "short": "Sacá la pista de audio en M4A, MP3 o WAV.",
+      "keywords": "extraer sacar audio video mp3 m4a wav musica sonido pista",
+      "metaTitle": "Extraer audio de un video a MP3 o M4A gratis",
+      "metaDescription": "Sacá el audio de tus videos en M4A, MP3 o WAV, en tu navegador y sin subirlos.",
+      "intro": "Quedate solo con el sonido de un video: una canción, una charla o una nota de voz.",
+      "steps": [
+        "Elegí el formato del audio.",
+        "Agregá tus videos. Se procesan de a uno en tu dispositivo.",
+        "Descargá cada audio o todos juntos en un ZIP."
+      ],
+      "faq": [
+        {
+          "q": "¿Qué formato elijo?",
+          "a": "M4A es el más rápido y no pierde calidad, porque en la mayoría de los videos copia el audio tal cual. MP3 es el más compatible. WAV sirve para editar."
+        },
+        {
+          "q": "¿Por qué tarda la primera vez?",
+          "a": "Pliego usa ffmpeg compilado a WebAssembly para procesar audio y video en tu navegador. La primera vez se descargan unos 30 MB que después quedan en la caché. Procesar video en el celular puede ser lento: los archivos cortos andan mejor."
+        },
+        {
+          "q": "¿Mis archivos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador: tus archivos no salen de tu dispositivo."
+        }
+      ]
+    },
+    "media-metadata": {
+      "name": "Metadatos de video y audio",
+      "short": "Mirá códecs, duración y etiquetas, y borralas.",
+      "keywords": "metadatos video audio info codec duracion etiquetas ubicacion gps borrar",
+      "metaTitle": "Ver y borrar metadatos de videos y audios",
+      "metaDescription": "Mirá el formato, los códecs, la duración y las etiquetas de un video o audio, y borrá los metadatos (como la ubicación) sin recomprimir.",
+      "intro": "Revisá qué información guarda un video o audio y borrala antes de compartirlo.",
+      "steps": [
+        "Agregá un video o audio.",
+        "Mirá sus detalles técnicos y sus etiquetas.",
+        "Si querés, borrá los metadatos y descargá la copia limpia."
+      ],
+      "faq": [
+        {
+          "q": "¿Qué metadatos puede tener un video?",
+          "a": "Fecha de grabación, modelo del celular, programa usado y, muchas veces, la ubicación GPS donde se grabó."
+        },
+        {
+          "q": "¿Se pierde calidad al borrarlos?",
+          "a": "No. El audio y el video se copian sin recomprimir; solo se descartan las etiquetas."
+        },
+        {
+          "q": "¿Mis archivos se suben a algún servidor?",
+          "a": "No. Todo ocurre en tu navegador: tus archivos no salen de tu dispositivo."
+        }
+      ]
+    },
+    "office-to-pdf": {
+      "name": "Office a PDF",
+      "short": "Word, Excel o PowerPoint a PDF.",
+      "keywords": "word excel powerpoint office pdf convertir docx xlsx pptx odt doc libreoffice",
+      "metaTitle": "Convertir Word, Excel y PowerPoint a PDF gratis",
+      "metaDescription": "Convertí documentos de Word, Excel, PowerPoint y OpenDocument a PDF. El archivo se sube temporalmente y se borra apenas termina.",
+      "intro": "Pasá documentos de Word, planillas de Excel y presentaciones de PowerPoint a PDF.",
+      "steps": [
+        "Agregá tus documentos (hasta 20 MB cada uno).",
+        "Tocá «Subir y convertir». Se convierten de a uno con LibreOffice.",
+        "Descargá cada PDF o todos juntos en un ZIP."
+      ],
+      "faq": [
+        {
+          "q": "¿Por qué esta herramienta sube el archivo?",
+          "a": "Para convertir documentos de Office hace falta LibreOffice, que es demasiado grande para correr en el navegador. Es la única herramienta de Pliego que usa un servidor."
+        },
+        {
+          "q": "¿Qué pasa con mi archivo?",
+          "a": "Viaja cifrado, se convierte y se borra apenas termina. No guardamos copias ni lo miramos."
+        },
+        {
+          "q": "¿Por qué a veces tarda en arrancar?",
+          "a": "El servidor de conversión se apaga cuando nadie lo usa. Si estaba dormido, tarda hasta un minuto en despertar; Pliego reintenta solo."
+        }
+      ]
     }
   },
   "dropzone": {
@@ -907,6 +1114,9 @@
     "pdfEncrypted": "Este PDF tiene contraseña para abrirse. Quitásela primero con «Desbloquear PDF».",
     "wrongPassword": "La contraseña no es correcta.",
     "parseFailed": "No pudimos leer los datos. Revisá que el archivo no esté dañado y que el formato elegido en «Leer como» sea el correcto.",
+    "noAudio": "Este video no tiene audio.",
+    "serverBusy": "Hubo muchas conversiones seguidas. Esperá unos minutos y probá de nuevo.",
+    "serverUnavailable": "El servidor de conversión no está disponible ahora. Probá de nuevo más tarde.",
     "unknown": "Algo salió mal. Probá de nuevo."
   },
   "notFound": {
@@ -1135,7 +1345,7 @@
     "cancel": "Cancelar",
     "results": "Resultado",
     "start": "{count, plural, one {Procesar # archivo} other {Procesar # archivos}}",
-    "showPreview": "Ver el texto",
+    "showPreview": "Ver vista previa",
     "changeFile": "Cambiar archivo",
     "orderHint": "Arrastrá para cambiar el orden (en el celular, mantené apretado) o usá las flechas.",
     "dragHandle": "Mover {name}",
@@ -1292,5 +1502,118 @@
     "uncompressed": "descomprimido",
     "filter": "Buscar en el ZIP",
     "extractHint": "Descargá cada archivo con su botón. Los ZIP con contraseña no son compatibles."
+  },
+  "media": {
+    "convertTo": "Convertir a",
+    "videoHints": {
+      "mp4": "H.264 + AAC. Se reproduce en cualquier lado.",
+      "webm": "VP9 + Opus. Ideal para la web; algunos iPhone viejos no lo abren.",
+      "mov": "H.264 + AAC en contenedor QuickTime, para Apple y editores de video.",
+      "mkv": "H.264 + AAC en Matroska. Admite varias pistas y subtítulos."
+    },
+    "audioHints": {
+      "mp3": "Compatible con todo. 192 kb/s.",
+      "m4a": "AAC: mejor calidad que MP3 al mismo peso. 192 kb/s.",
+      "ogg": "Opus: muy liviano y de buena calidad.",
+      "wav": "Sin compresión: máxima calidad, archivos grandes.",
+      "flac": "Sin pérdida de calidad y más liviano que WAV."
+    },
+    "preset": "Ajuste",
+    "presets": {
+      "whatsapp": "WhatsApp",
+      "balanced": "Equilibrado",
+      "small": "Mínimo",
+      "custom": "Personalizado"
+    },
+    "presetHints": {
+      "whatsapp": "720p y peso moderado, para mandar por mensajería.",
+      "balanced": "Mantiene la resolución y baja bastante el peso, casi sin diferencia visible.",
+      "small": "480p y compresión fuerte: el menor peso posible.",
+      "custom": "Elegí vos la calidad y la resolución máxima."
+    },
+    "crf": "Calidad (CRF)",
+    "crfHint": "Menor número, mejor calidad y más peso. 23 es un buen punto medio; arriba de 30 se notan los cuadros.",
+    "maxHeight": "Resolución máxima",
+    "original": "Original",
+    "compressedSuffix": "-comprimido",
+    "alreadySmall": "Ya estaba bien comprimido: te devolvemos el original.",
+    "audioFormat": "Formato del audio",
+    "extractHints": {
+      "m4a": "Si el video trae audio AAC (lo normal en celulares), se copia tal cual: rápido y sin perder calidad.",
+      "mp3": "Compatible con todo. 192 kb/s.",
+      "wav": "Sin compresión, para editar."
+    },
+    "engineNote": "La primera vez se descargan unos 30 MB (ffmpeg). Los videos largos pueden tardar varios minutos en el celular.",
+    "singleThread": "Tu navegador no permite usar varios núcleos acá, así que va a ir más lento.",
+    "videoPreview": "Vista previa del video",
+    "options": "Opciones",
+    "start": "Inicio",
+    "useCurrentTime": "Usar el momento actual del video",
+    "length": "Duración",
+    "lengthHint": "Hasta {max} segundos. Los GIF largos pesan mucho.",
+    "fps": "Cuadros por segundo",
+    "fpsHint": "Más cuadros, movimiento más suave y más peso.",
+    "width": "Ancho",
+    "createGif": "Crear GIF",
+    "creatingGif": "Creando el GIF…",
+    "gifPreview": "GIF creado",
+    "reading": "Leyendo el archivo…",
+    "details": "Detalles",
+    "container": "Formato",
+    "duration": "Duración",
+    "size": "Peso",
+    "bitrate": "Tasa de bits",
+    "stream": {
+      "video": "Video",
+      "audio": "Audio",
+      "subtitle": "Subtítulos",
+      "other": "Otra pista"
+    },
+    "channels": "{count, plural, one {# canal} other {# canales}}",
+    "tags": "Metadatos",
+    "tagNames": {
+      "title": "Título",
+      "artist": "Artista",
+      "album": "Álbum",
+      "album_artist": "Artista del álbum",
+      "composer": "Compositor",
+      "genre": "Género",
+      "date": "Fecha",
+      "creation_time": "Fecha de creación",
+      "comment": "Comentario",
+      "description": "Descripción",
+      "copyright": "Copyright",
+      "encoder": "Programa",
+      "location": "Ubicación",
+      "make": "Marca",
+      "model": "Modelo",
+      "track": "Pista"
+    },
+    "noTags": "Este archivo no tiene metadatos.",
+    "hasLocation": "Este archivo guarda la ubicación donde se grabó. Borrá los metadatos antes de compartirlo si no querés que se sepa.",
+    "removeMetadata": "Borrar metadatos",
+    "removeHint": "Copia el audio y el video sin recomprimir, así que no se pierde calidad y es rápido.",
+    "removing": "Borrando metadatos…",
+    "cleanSuffix": "-limpio"
+  },
+  "background": {
+    "preview": "Vista previa",
+    "original": "Original",
+    "result": "Sin fondo",
+    "background": "Fondo",
+    "transparent": "Transparente",
+    "white": "Blanco",
+    "color": "Color",
+    "transparentHint": "Se guarda como PNG con transparencia.",
+    "colorHint": "Se guarda como JPG con el fondo que elijas.",
+    "pickColor": "Color del fondo",
+    "modelNote": "La primera vez se descarga el modelo de IA (unos 45 MB). Funciona mejor con personas, animales y productos sobre un fondo que se distinga.",
+    "suffix": "-sin-fondo"
+  },
+  "office": {
+    "uploadCount": "{count, plural, one {Subir y convertir # archivo} other {Subir y convertir # archivos}}",
+    "serverTitle": "Esta herramienta usa nuestro servidor",
+    "serverBody": "Convertir Word, Excel o PowerPoint necesita LibreOffice, que no corre en el navegador. Tu archivo se sube por una conexión cifrada, se convierte y se borra apenas termina. No guardamos copias. Máximo 20 MB por archivo.",
+    "waking": "El servidor de conversión estaba dormido y se está despertando. Puede tardar hasta un minuto; seguimos intentando solos."
   }
 }

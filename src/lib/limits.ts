@@ -1,5 +1,5 @@
 /** Kinds of files Pliego processes; each has its own size limit. */
-export type FileKind = "image" | "pdf" | "video" | "audio" | "data" | "archive";
+export type FileKind = "image" | "pdf" | "video" | "audio" | "data" | "archive" | "office";
 
 export interface DeviceProfile {
   /** Touch-first, small-screen device. */
@@ -32,6 +32,9 @@ export function getSizeLimit(kind: FileKind, device: DeviceProfile): number {
       return 50 * MB;
     case "archive":
       return constrained ? 200 * MB : 500 * MB;
+    case "office":
+      // Sent to the conversion server; see lib/office/formats.ts.
+      return 20 * MB;
   }
 }
 
