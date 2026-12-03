@@ -28,7 +28,8 @@ export function ToolSearch() {
 
   const sections = CATEGORIES.map((category) => ({
     category,
-    tools: getToolsByCategory(category).filter(matches),
+    // Landing pages (e.g. "JPG to PNG") only show up when searching.
+    tools: getToolsByCategory(category, needle.length > 0).filter(matches),
   })).filter((section) => section.tools.length > 0);
 
   return (

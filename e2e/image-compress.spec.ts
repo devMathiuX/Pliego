@@ -1,23 +1,9 @@
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-import { expect, test, type Page, type Request } from "@playwright/test";
-
-const here = path.dirname(fileURLToPath(import.meta.url));
-const fixture = (name: string) => path.join(here, "fixtures", name);
-
-/** Waits until the tool UI is hydrated (its code is loaded lazily). */
-async function openTool(page: Page, url: string) {
-  await page.goto(url);
-  await page.waitForLoadState("networkidle");
-}
+import { expect, test } from "@playwright/test";
+import { fixture, openTool, watchUploads } from "./helpers";
 
 test.describe("compress image", () => {
   test("compresses locally, compares and downloads", async ({ page }) => {
-    // Record every request that carries a body: none should (files never leave the device).
-    const uploads: Request[] = [];
-    page.on("request", (request) => {
-      if (request.postDataBuffer()) uploads.push(request);
-    });
+    const uploads = watchUploads(page);
 
     await openTool(page, "/es/comprimir-imagen");
     await page.getByRole("radio", { name: "WebP" }).click();
@@ -28,7 +14,7 @@ test.describe("compress image", () => {
     await expect(queue.getByText(/−\d+%/).first()).toBeVisible();
 
     // Before/after comparator with keyboard control.
-    const slider = page.getByRole("slider", { name: "Comparar original y comprimida" });
+    const slider = page.getByRole("slider", { name: "Comparar original y resultado" });
     await expect(slider).toHaveValue("50");
     await slider.focus();
     await page.keyboard.press("ArrowRight");
