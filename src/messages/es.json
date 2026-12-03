@@ -1,0 +1,197 @@
+{
+  "meta": {
+    "title": "Pliego — Convertí, comprimí y editá archivos sin subirlos",
+    "description": "Herramientas gratis para convertir, comprimir y editar imágenes, PDF, audio y video directamente en tu navegador. Sin registro, sin anuncios: tus archivos no salen de tu dispositivo."
+  },
+  "common": {
+    "skipToContent": "Saltar al contenido"
+  },
+  "header": {
+    "home": "Pliego, inicio",
+    "settings": "Idioma y tema",
+    "theme": "Tema: {current}. Cambiar a {next}",
+    "themes": {
+      "system": "automático",
+      "light": "claro",
+      "dark": "oscuro"
+    }
+  },
+  "footer": {
+    "promise": "Tus archivos se procesan en tu dispositivo.",
+    "source": "Código abierto en GitHub"
+  },
+  "privacy": {
+    "local": "Tus archivos no salen de tu dispositivo.",
+    "server": "Esta herramienta sube tu archivo temporalmente a nuestro servidor para convertirlo y lo borra al terminar."
+  },
+  "home": {
+    "title": "Tus archivos, listos en segundos",
+    "subtitle": "Convertí, comprimí y editá imágenes, PDF, audio y video desde el navegador. Gratis, sin registro y sin subir nada.",
+    "searchPlaceholder": "Buscar una herramienta…",
+    "searchLabel": "Buscar herramientas",
+    "noResults": "No encontramos herramientas con ese nombre.",
+    "results": "{count, plural, =0 {Ninguna herramienta} one {# herramienta} other {# herramientas}}",
+    "soon": "Pronto"
+  },
+  "categories": {
+    "convert": "Convertir",
+    "compress": "Comprimir",
+    "pdf": "PDF",
+    "image": "Imagen",
+    "metadata": "Metadatos",
+    "extras": "Extras"
+  },
+  "toolPage": {
+    "howItWorks": "Cómo funciona",
+    "faq": "Preguntas frecuentes"
+  },
+  "tools": {
+    "image-compress": {
+      "name": "Comprimir imagen",
+      "short": "Reducí el peso de JPG, PNG, WebP y AVIF sin perder calidad visible.",
+      "keywords": "comprimir compresión reducir achicar peso optimizar foto imagen jpg jpeg png webp avif",
+      "metaTitle": "Comprimir imagen online gratis (JPG, PNG, WebP, AVIF)",
+      "metaDescription": "Reducí el peso de tus fotos en el navegador, con comparador antes/después. Sin subir archivos, sin registro y sin marcas de agua.",
+      "intro": "Bajá el peso de tus fotos e imágenes eligiendo la calidad y el formato. Compará el antes y el después antes de descargar.",
+      "steps": [
+        "Elegí el formato de salida y la calidad, o dejá los valores recomendados.",
+        "Arrastrá tus imágenes, elegilas o pegalas con Ctrl+V. Se procesan una por una en tu dispositivo.",
+        "Compará el resultado con el original y descargá cada imagen o todas juntas en un ZIP."
+      ],
+      "faq": [
+        {
+          "q": "¿Mis imágenes se suben a algún servidor?",
+          "a": "No. La compresión ocurre en tu navegador con WebAssembly. Podés comprobarlo en la pestaña Red de las herramientas de desarrollo: ningún archivo sale de tu dispositivo."
+        },
+        {
+          "q": "¿Qué formato me conviene?",
+          "a": "WebP funciona en todos los navegadores actuales y suele pesar bastante menos que JPG. AVIF comprime todavía más, pero tarda más en generarse. JPG es el más compatible. PNG no pierde calidad, ideal para capturas de pantalla y gráficos."
+        },
+        {
+          "q": "¿Qué calidad elijo?",
+          "a": "Entre 70 y 80 la diferencia casi no se nota y el ahorro es grande. Usá el comparador antes/después para decidir."
+        },
+        {
+          "q": "¿Por qué una imagen quedó igual?",
+          "a": "Si la imagen ya estaba optimizada y volver a comprimirla la hacía más pesada, Pliego conserva el archivo original."
+        },
+        {
+          "q": "¿Hay un límite de tamaño?",
+          "a": "Sí: 50 MB por imagen. Podés comprimir todas las imágenes que quieras, de a una o en lote."
+        }
+      ]
+    },
+    "image-convert": {
+      "name": "Convertir imagen",
+      "short": "JPG, PNG, WebP, AVIF, HEIC, SVG y favicons ICO.",
+      "keywords": "convertir pasar cambiar formato jpg png webp avif heic svg ico favicon"
+    },
+    "data-convert": {
+      "name": "Convertir datos",
+      "short": "CSV, JSON, XML, YAML y Excel, con vista previa.",
+      "keywords": "convertir csv json xml yaml excel xlsx tabla datos"
+    },
+    "pdf-compress": {
+      "name": "Comprimir PDF",
+      "short": "Tres niveles de compresión para tus PDF.",
+      "keywords": "comprimir reducir achicar peso pdf documento"
+    },
+    "video-compress": {
+      "name": "Comprimir video",
+      "short": "Presets para WhatsApp, alta calidad o tamaño mínimo.",
+      "keywords": "comprimir reducir achicar peso video mp4 webm mov whatsapp"
+    },
+    "pdf-merge": {
+      "name": "Unir PDF",
+      "short": "Juntá varios PDF en uno, en el orden que quieras.",
+      "keywords": "unir juntar combinar fusionar pdf"
+    },
+    "pdf-split": {
+      "name": "Dividir PDF",
+      "short": "Separá por rangos, cada N páginas o extraé páginas.",
+      "keywords": "dividir separar cortar extraer paginas pdf"
+    },
+    "image-resize": {
+      "name": "Redimensionar imagen",
+      "short": "Cambiá el tamaño en píxeles o porcentaje, también en lote.",
+      "keywords": "redimensionar cambiar tamaño escalar recortar imagen foto"
+    },
+    "background-remove": {
+      "name": "Quitar fondo",
+      "short": "Fondo transparente o del color que elijas.",
+      "keywords": "quitar eliminar borrar fondo recortar png transparente"
+    },
+    "metadata-view": {
+      "name": "Ver y borrar metadatos",
+      "short": "EXIF, GPS, cámara y autor. Borralos con un clic.",
+      "keywords": "metadatos exif gps ubicacion camara borrar limpiar privacidad"
+    },
+    "ai-origin": {
+      "name": "¿Esta imagen dice que es de IA?",
+      "short": "Lee Content Credentials (C2PA) y metadatos de origen.",
+      "keywords": "ia inteligencia artificial c2pa content credentials origen detector generada"
+    },
+    "qr-generator": {
+      "name": "Generador de QR",
+      "short": "URL, texto, WiFi o contacto, con color y logo.",
+      "keywords": "qr codigo generar crear wifi url contacto"
+    }
+  },
+  "dropzone": {
+    "dragHere": "Arrastrá tus archivos acá",
+    "tapToChoose": "Elegí tus archivos",
+    "choose": "Elegir archivos",
+    "paste": "o pegalos con Ctrl+V (⌘V en Mac)",
+    "limits": "{formats} · hasta {size} por archivo"
+  },
+  "queue": {
+    "label": "Archivos",
+    "summary": "{done} de {total} listos",
+    "compare": "Ver en el comparador",
+    "status": {
+      "queued": "En espera",
+      "processing": "Procesando…",
+      "done": "Listo",
+      "error": "Error"
+    },
+    "progressOf": "Progreso de {name}",
+    "download": "Descargar {name}",
+    "retry": "Reintentar {name}",
+    "cancel": "Cancelar {name}",
+    "remove": "Quitar {name}",
+    "downloadAllZip": "Descargar todo ({count}) en ZIP",
+    "downloadOne": "Descargar",
+    "share": "Compartir",
+    "clear": "Vaciar lista",
+    "zipName": "pliego.zip"
+  },
+  "errors": {
+    "tooLarge": "Es demasiado grande para procesarla en este dispositivo. Probá achicarla antes o usá una computadora.",
+    "unsupportedType": "Este formato no es compatible con esta herramienta.",
+    "decodeFailed": "No pudimos leer el archivo. Puede estar dañado o en un formato que tu navegador no soporta.",
+    "encodeFailed": "No pudimos generar el resultado. Probá con otro formato de salida.",
+    "outOfMemory": "Tu dispositivo se quedó sin memoria. Probá con una imagen más chica o cerrá otras pestañas.",
+    "canceled": "Cancelado",
+    "unknown": "Algo salió mal. Probá de nuevo."
+  },
+  "imageCompress": {
+    "options": "Opciones",
+    "format": "Formato de salida",
+    "formatOriginal": "Mismo",
+    "quality": "Calidad",
+    "qualityHint": "Menos calidad, menos peso. Entre 70 y 80 la diferencia casi no se nota.",
+    "pngLossless": "PNG no pierde calidad: Pliego lo optimiza sin cambiar ningún píxel.",
+    "reapply": "Volver a comprimir con estas opciones",
+    "keptOriginal": "ya estaba optimizada",
+    "compareTitle": "Antes y después",
+    "saved": "−{percent}%",
+    "before": "Original",
+    "after": "Comprimida",
+    "compareSlider": "Comparar original y comprimida"
+  },
+  "notFound": {
+    "title": "No encontramos esta página",
+    "description": "Puede que la herramienta todavía no exista o que el enlace esté mal escrito.",
+    "back": "Ir al inicio"
+  }
+}
