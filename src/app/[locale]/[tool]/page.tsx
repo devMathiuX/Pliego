@@ -1,0 +1,71 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Faq, type FaqItem } from "@/components/tool-layout/faq";
+import { HowItWorks } from "@/components/tool-layout/how-it-works";
+import { PrivacyBadge } from "@/components/tool-layout/privacy-badge";
+import { ToolRenderer } from "@/components/tool-layout/tool-renderer";
+import { routing, type Locale } from "@/i18n/routing";
+import { availableTools, getToolBySlug, toolPath } from "@/tools/registry";
+
+type Params = Promise<{ locale: Locale; tool: string }>;
+
+/** Every available tool is pre-rendered in every language; any other slug is a 404. */
+export function generateStaticParams() {
+  return routing.locales.flatMap((locale) =>
+    availableTools.map((tool) => ({ locale, tool: tool.slug[locale] })),
+  );
+}
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { locale, tool: slug } = await params;
+  const tool = getToolBySlug(locale, slug);
+  if (!tool) return {};
+  const t = await getTranslations({ locale, namespace: `tools.${tool.id}` });
+  const title = t("metaTitle");
+  const description = t("metaDescription");
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: toolPath(tool, locale),
+      languages: {
+        ...Object.fromEntries(routing.locales.map((l) => [l, toolPath(tool, l)])),
+        "x-default": toolPath(tool, routing.defaultLocale),
+      },
+    },
+    openGraph: { title, description, type: "website", locale, url: toolPath(tool, locale) },
+  };
+}
+
+export default async function ToolPage({ params }: { params: Params }) {
+  const { locale, tool: slug } = await params;
+  setRequestLocale(locale);
+  const tool = getToolBySlug(locale, slug);
+  if (!tool) notFound();
+
+  const t = await getTranslations({ locale, namespace: `tools.${tool.id}` });
+  const tPage = await getTranslations({ locale, namespace: "toolPage" });
+  const Icon = tool.icon;
+
+  return (
+    <div className="space-y-12">
+      <header className="space-y-4">
+        <div className="flex items-center gap-3">
+          <span className="flex size-11 items-center justify-center rounded-xl bg-muted">
+            <Icon className="size-5 text-primary-text" aria-hidden="true" />
+          </span>
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t("name")}</h1>
+        </div>
+        <p className="max-w-2xl text-lg text-muted-foreground">{t("intro")}</p>
+        <PrivacyBadge usesServer={tool.usesServer} />
+      </header>
+
+      <ToolRenderer toolId={tool.id} />
+
+      <HowItWorks title={tPage("howItWorks")} steps={t.raw("steps") as string[]} />
+      <Faq title={tPage("faq")} items={t.raw("faq") as FaqItem[]} />
+    </div>
+  );
+}

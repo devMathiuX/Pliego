@@ -1,0 +1,197 @@
+{
+  "meta": {
+    "title": "Pliego — Convert, compress and edit files without uploading them",
+    "description": "Free tools to convert, compress and edit images, PDFs, audio and video right in your browser. No sign-up, no ads: your files never leave your device."
+  },
+  "common": {
+    "skipToContent": "Skip to content"
+  },
+  "header": {
+    "home": "Pliego, home",
+    "settings": "Language and theme",
+    "theme": "Theme: {current}. Switch to {next}",
+    "themes": {
+      "system": "automatic",
+      "light": "light",
+      "dark": "dark"
+    }
+  },
+  "footer": {
+    "promise": "Your files are processed on your device.",
+    "source": "Open source on GitHub"
+  },
+  "privacy": {
+    "local": "Your files never leave your device.",
+    "server": "This tool temporarily uploads your file to our server to convert it and deletes it when done."
+  },
+  "home": {
+    "title": "Your files, ready in seconds",
+    "subtitle": "Convert, compress and edit images, PDFs, audio and video in your browser. Free, no sign-up, nothing uploaded.",
+    "searchPlaceholder": "Search for a tool…",
+    "searchLabel": "Search tools",
+    "noResults": "No tools match that name.",
+    "results": "{count, plural, =0 {No tools} one {# tool} other {# tools}}",
+    "soon": "Soon"
+  },
+  "categories": {
+    "convert": "Convert",
+    "compress": "Compress",
+    "pdf": "PDF",
+    "image": "Image",
+    "metadata": "Metadata",
+    "extras": "Extras"
+  },
+  "toolPage": {
+    "howItWorks": "How it works",
+    "faq": "Frequently asked questions"
+  },
+  "tools": {
+    "image-compress": {
+      "name": "Compress image",
+      "short": "Shrink JPG, PNG, WebP and AVIF files with no visible quality loss.",
+      "keywords": "compress compression reduce shrink size optimize photo image jpg jpeg png webp avif",
+      "metaTitle": "Compress images online for free (JPG, PNG, WebP, AVIF)",
+      "metaDescription": "Shrink your photos in the browser, with a before/after comparison. No uploads, no sign-up and no watermarks.",
+      "intro": "Make your photos and images lighter by choosing the quality and format. Compare before and after, then download.",
+      "steps": [
+        "Pick the output format and quality, or keep the recommended values.",
+        "Drag your images in, choose them or paste them with Ctrl+V. They are processed one by one on your device.",
+        "Compare the result with the original and download each image, or all of them in a ZIP."
+      ],
+      "faq": [
+        {
+          "q": "Are my images uploaded to a server?",
+          "a": "No. Compression runs in your browser with WebAssembly. You can check it in the Network tab of the developer tools: no file leaves your device."
+        },
+        {
+          "q": "Which format should I choose?",
+          "a": "WebP works in every current browser and is usually much smaller than JPG. AVIF compresses even more but takes longer to create. JPG is the most compatible. PNG is lossless, great for screenshots and graphics."
+        },
+        {
+          "q": "What quality should I use?",
+          "a": "Between 70 and 80 the difference is barely visible and the savings are large. Use the before/after comparison to decide."
+        },
+        {
+          "q": "Why did an image stay the same?",
+          "a": "If the image was already optimized and compressing it again made it bigger, Pliego keeps the original file."
+        },
+        {
+          "q": "Is there a size limit?",
+          "a": "Yes: 50 MB per image. You can compress as many images as you like, one at a time or in a batch."
+        }
+      ]
+    },
+    "image-convert": {
+      "name": "Convert image",
+      "short": "JPG, PNG, WebP, AVIF, HEIC, SVG and ICO favicons.",
+      "keywords": "convert change format jpg png webp avif heic svg ico favicon"
+    },
+    "data-convert": {
+      "name": "Convert data",
+      "short": "CSV, JSON, XML, YAML and Excel, with a preview.",
+      "keywords": "convert csv json xml yaml excel xlsx table data"
+    },
+    "pdf-compress": {
+      "name": "Compress PDF",
+      "short": "Three compression levels for your PDFs.",
+      "keywords": "compress reduce shrink size pdf document"
+    },
+    "video-compress": {
+      "name": "Compress video",
+      "short": "Presets for WhatsApp, high quality or smallest size.",
+      "keywords": "compress reduce shrink size video mp4 webm mov whatsapp"
+    },
+    "pdf-merge": {
+      "name": "Merge PDF",
+      "short": "Combine several PDFs into one, in any order.",
+      "keywords": "merge join combine pdf"
+    },
+    "pdf-split": {
+      "name": "Split PDF",
+      "short": "Split by ranges, every N pages, or extract pages.",
+      "keywords": "split separate cut extract pages pdf"
+    },
+    "image-resize": {
+      "name": "Resize image",
+      "short": "Change the size in pixels or percent, in batches too.",
+      "keywords": "resize scale crop dimensions image photo"
+    },
+    "background-remove": {
+      "name": "Remove background",
+      "short": "Transparent background or a color of your choice.",
+      "keywords": "remove background cut out transparent png"
+    },
+    "metadata-view": {
+      "name": "View and remove metadata",
+      "short": "EXIF, GPS, camera and author. Wipe them in one click.",
+      "keywords": "metadata exif gps location camera remove strip privacy"
+    },
+    "ai-origin": {
+      "name": "Does this image say it's AI?",
+      "short": "Reads Content Credentials (C2PA) and origin metadata.",
+      "keywords": "ai artificial intelligence c2pa content credentials origin detector generated"
+    },
+    "qr-generator": {
+      "name": "QR code generator",
+      "short": "URL, text, WiFi or contact, with colors and a logo.",
+      "keywords": "qr code generate create wifi url contact"
+    }
+  },
+  "dropzone": {
+    "dragHere": "Drag your files here",
+    "tapToChoose": "Choose your files",
+    "choose": "Choose files",
+    "paste": "or paste them with Ctrl+V (⌘V on Mac)",
+    "limits": "{formats} · up to {size} per file"
+  },
+  "queue": {
+    "label": "Files",
+    "summary": "{done} of {total} ready",
+    "compare": "Show in the comparison",
+    "status": {
+      "queued": "Waiting",
+      "processing": "Processing…",
+      "done": "Ready",
+      "error": "Error"
+    },
+    "progressOf": "Progress of {name}",
+    "download": "Download {name}",
+    "retry": "Retry {name}",
+    "cancel": "Cancel {name}",
+    "remove": "Remove {name}",
+    "downloadAllZip": "Download all ({count}) as ZIP",
+    "downloadOne": "Download",
+    "share": "Share",
+    "clear": "Clear list",
+    "zipName": "pliego.zip"
+  },
+  "errors": {
+    "tooLarge": "Too large to process on this device. Try making it smaller first, or use a computer.",
+    "unsupportedType": "This format isn't supported by this tool.",
+    "decodeFailed": "We couldn't read the file. It may be damaged or in a format your browser doesn't support.",
+    "encodeFailed": "We couldn't create the result. Try another output format.",
+    "outOfMemory": "Your device ran out of memory. Try a smaller image or close other tabs.",
+    "canceled": "Canceled",
+    "unknown": "Something went wrong. Please try again."
+  },
+  "imageCompress": {
+    "options": "Options",
+    "format": "Output format",
+    "formatOriginal": "Same",
+    "quality": "Quality",
+    "qualityHint": "Lower quality, smaller file. Between 70 and 80 the difference is barely visible.",
+    "pngLossless": "PNG is lossless: Pliego optimizes it without changing a single pixel.",
+    "reapply": "Compress again with these options",
+    "keptOriginal": "already optimized",
+    "compareTitle": "Before and after",
+    "saved": "−{percent}%",
+    "before": "Original",
+    "after": "Compressed",
+    "compareSlider": "Compare original and compressed"
+  },
+  "notFound": {
+    "title": "We couldn't find this page",
+    "description": "The tool may not exist yet, or the link may be mistyped.",
+    "back": "Go home"
+  }
+}
