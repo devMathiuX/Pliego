@@ -7,6 +7,9 @@ import type { FileKind } from "@/lib/limits";
 export const CATEGORIES = ["convert", "compress", "pdf", "image", "media", "data", "metadata", "extras"] as const;
 export type ToolCategory = (typeof CATEGORIES)[number];
 
+export const TOOL_BADGES = ["new", "ai", "beta"] as const;
+export type ToolBadge = (typeof TOOL_BADGES)[number];
+
 interface ToolBase {
   /** Stable id. Also the key of the tool's texts in `messages/*.json` (`tools.<id>`). */
   id: string;
@@ -14,6 +17,8 @@ interface ToolBase {
   slug: Record<Locale, string>;
   category: ToolCategory;
   icon: LucideIcon;
+  /** Small label on the home card ("New", "AI", "Beta"), for tools worth pointing out. */
+  badge?: ToolBadge;
 }
 
 /** Props every tool UI receives. */

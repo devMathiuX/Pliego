@@ -36,7 +36,12 @@ function Home() {
   const t = useTranslations("home");
   return (
     <div className="space-y-12">
-      <section className="space-y-5 pt-4 text-center sm:pt-8">
+      <section className="relative isolate space-y-5 pt-4 text-center sm:pt-8">
+        {/* Soft mint glow behind the title. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 -top-8 -z-10 mx-auto h-80 max-w-3xl bg-[radial-gradient(ellipse_at_top,var(--hero-glow),transparent_65%)] sm:-top-12 sm:h-96"
+        />
         <h1 className="mx-auto max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
           {t("title")}
         </h1>

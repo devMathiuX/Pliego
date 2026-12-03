@@ -35,7 +35,15 @@
     "searchLabel": "Search tools",
     "noResults": "No tools match that name.",
     "results": "{count, plural, =0 {No tools} one {# tool} other {# tools}}",
-    "soon": "Soon"
+    "soon": "Soon",
+    "all": "All",
+    "featured": "Featured",
+    "filterLabel": "Filter by category",
+    "badges": {
+      "new": "New",
+      "ai": "AI",
+      "beta": "Beta"
+    }
   },
   "categories": {
     "convert": "Convert",

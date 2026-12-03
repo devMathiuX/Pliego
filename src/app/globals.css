@@ -10,15 +10,15 @@
    Names follow shadcn/ui so its components work without changes.
    ------------------------------------------------------------------ */
 :root {
-  --background: #fafaf9;
+  --background: #f8fafc;
   --foreground: #1c1917;
   --surface: #ffffff;
   --surface-foreground: #1c1917;
   --muted: #f5f5f4;
   /* Darker than stone-500 so small text on --muted still passes AA (5.3:1). */
   --muted-foreground: #6b6560;
-  --border: #e7e5e4;
-  --input: #e7e5e4;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
 
   /* Mint accent. White text on #10B981 fails WCAG AA, so text on the accent is dark. */
   --primary: #10b981;
@@ -32,6 +32,36 @@
   --destructive-foreground: #ffffff;
   --warning: #d97706;
   --warning-text: #b45309;
+
+  /* Home hero glow (mint, very soft). */
+  --hero-glow: rgb(16 185 129 / 0.16);
+
+  /* Category colors on the home page: icon (--cat-*), icon box (--cat-*-bg) and
+     an AA-compliant text shade (--cat-*-text) for headings and labels. */
+  --cat-pdf: #e11d48;
+  --cat-pdf-bg: #ffe4e6;
+  --cat-pdf-text: #be123c;
+  --cat-image: #7c3aed;
+  --cat-image-bg: #ede9fe;
+  --cat-image-text: #6d28d9;
+  --cat-compress: #059669;
+  --cat-compress-bg: #d1fae5;
+  --cat-compress-text: #047857;
+  --cat-convert: #0284c7;
+  --cat-convert-bg: #e0f2fe;
+  --cat-convert-text: #0369a1;
+  --cat-media: #d97706;
+  --cat-media-bg: #fef3c7;
+  --cat-media-text: #b45309;
+  --cat-data: #0d9488;
+  --cat-data-bg: #ccfbf1;
+  --cat-data-text: #0f766e;
+  --cat-metadata: #475569;
+  --cat-metadata-bg: #e2e8f0;
+  --cat-metadata-text: #334155;
+  --cat-extras: #c026d3;
+  --cat-extras-bg: #fae8ff;
+  --cat-extras-text: #a21caf;
 
   --radius: 0.75rem;
 }
@@ -56,7 +86,34 @@
   --destructive: #f87171;
   --destructive-foreground: #0c0a09;
   --warning: #d97706;
-  --warning-text: #fbbf24;
+    --warning-text: #fbbf24;
+
+  --hero-glow: rgb(16 185 129 / 0.12);
+
+  --cat-pdf: #fb7185;
+  --cat-pdf-bg: rgb(225 29 72 / 0.18);
+  --cat-pdf-text: #fda4af;
+  --cat-image: #a78bfa;
+  --cat-image-bg: rgb(124 58 237 / 0.22);
+  --cat-image-text: #c4b5fd;
+  --cat-compress: #34d399;
+  --cat-compress-bg: rgb(5 150 105 / 0.2);
+  --cat-compress-text: #6ee7b7;
+  --cat-convert: #38bdf8;
+  --cat-convert-bg: rgb(2 132 199 / 0.2);
+  --cat-convert-text: #7dd3fc;
+  --cat-media: #fbbf24;
+  --cat-media-bg: rgb(217 119 6 / 0.2);
+  --cat-media-text: #fcd34d;
+  --cat-data: #2dd4bf;
+  --cat-data-bg: rgb(13 148 136 / 0.2);
+  --cat-data-text: #5eead4;
+  --cat-metadata: #94a3b8;
+  --cat-metadata-bg: rgb(148 163 184 / 0.18);
+  --cat-metadata-text: #cbd5e1;
+  --cat-extras: #e879f9;
+  --cat-extras-bg: rgb(192 38 211 / 0.2);
+  --cat-extras-text: #f0abfc;
 }
 
 @theme inline {

@@ -35,7 +35,15 @@
     "searchLabel": "Buscar herramientas",
     "noResults": "No encontramos herramientas con ese nombre.",
     "results": "{count, plural, =0 {Ninguna herramienta} one {# herramienta} other {# herramientas}}",
-    "soon": "Pronto"
+    "soon": "Pronto",
+    "all": "Todas",
+    "featured": "Destacadas",
+    "filterLabel": "Filtrar por categoría",
+    "badges": {
+      "new": "Nuevo",
+      "ai": "IA",
+      "beta": "Beta"
+    }
   },
   "categories": {
     "convert": "Convertir",
