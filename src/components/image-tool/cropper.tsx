@@ -2,13 +2,12 @@
 
 /* eslint-disable @next/next/no-img-element -- local blob: preview */
 
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import type { RelativeRect } from "@/lib/image/geometry";
 
 type Handle = "move" | "nw" | "ne" | "sw" | "se";
 
-interface CropperProps {
-  src: string;
+interface CropOverlayProps {
   /** Pixel aspect ratio (width / height) to keep, or null for a free crop. */
   ratio: number | null;
   value: RelativeRect;
@@ -18,15 +17,34 @@ interface CropperProps {
   label: string;
 }
 
+interface CropperProps extends CropOverlayProps {
+  src: string;
+}
+
 const MIN = 0.05;
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
+/** Crop box over an image. */
+export function Cropper({ src, ...overlay }: CropperProps) {
+  return (
+    <CropFrame>
+      <img src={src} alt="" draggable={false} className="block max-h-[60vh] w-auto max-w-full" />
+      <CropOverlay {...overlay} />
+    </CropFrame>
+  );
+}
+
+/** Box that sizes itself to the media inside it (an image or a video) and holds a CropOverlay. */
+export function CropFrame({ children }: { children: ReactNode }) {
+  return <div className="relative mx-auto w-fit touch-none overflow-hidden rounded-xl border select-none">{children}</div>;
+}
+
 /**
- * Crop box over an image. Drag the box to move it and the corners to resize it,
- * with a mouse, pen or finger. With the box focused, arrow keys move it
+ * Crop box laid over the media of a CropFrame. Drag the box to move it and the corners to
+ * resize it, with a mouse, pen or finger. With the box focused, arrow keys move it
  * (Shift + arrows resize). Coordinates are relative (0–1), so they apply to any size.
  */
-export function Cropper({ src, ratio, value, onChange, naturalSize, label }: CropperProps) {
+export function CropOverlay({ ratio, value, onChange, naturalSize, label }: CropOverlayProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ handle: Handle; startX: number; startY: number; start: RelativeRect } | null>(null);
   const [active, setActive] = useState(false);
@@ -116,14 +134,7 @@ export function Cropper({ src, ratio, value, onChange, naturalSize, label }: Cro
   const handles: Exclude<Handle, "move">[] = ["nw", "ne", "sw", "se"];
 
   return (
-    <div
-      ref={containerRef}
-      className="relative mx-auto w-fit touch-none overflow-hidden rounded-xl border select-none"
-      onPointerMove={onPointerMove}
-      onPointerUp={endDrag}
-      onPointerCancel={endDrag}
-    >
-      <img src={src} alt="" draggable={false} className="block max-h-[60vh] w-auto max-w-full" />
+    <div ref={containerRef} className="absolute inset-0" onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerCancel={endDrag}>
       {/* Dimmed area outside the crop, drawn with a huge box-shadow around the box. */}
       <div
         role="slider"

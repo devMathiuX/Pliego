@@ -5,8 +5,8 @@
  * `registry.test.ts` checks that it matches the tools marked `isolated` in the registry.
  */
 export const ISOLATED_SLUGS = {
-  es: ["convertir-video", "convertir-audio", "comprimir-video", "video-a-gif", "extraer-audio", "metadatos-video"],
-  en: ["convert-video", "convert-audio", "compress-video", "video-to-gif", "extract-audio", "video-metadata"],
+  es: ["convertir-video", "convertir-audio", "comprimir-video", "video-a-gif", "extraer-audio", "metadatos-video", "recortar-video"],
+  en: ["convert-video", "convert-audio", "compress-video", "video-to-gif", "extract-audio", "video-metadata", "trim-video"],
 } as const;
 
 export const ISOLATED_PATHS: string[] = Object.entries(ISOLATED_SLUGS).flatMap(([locale, slugs]) =>

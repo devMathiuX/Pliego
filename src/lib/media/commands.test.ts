@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   compressVideoArgs,
+  copyExtension,
+  editVideoArgs,
+  formatClock,
+  planVideoEdit,
   convertVideoArgs,
   extractAudioArgs,
   gifArgs,
@@ -79,5 +83,71 @@ describe("ffmpeg output parsing", () => {
   it("names outputs", () => {
     expect(mediaName("clip.final.mov", "mp4")).toBe("clip.final.mp4");
     expect(mediaName("clip.mp4", "mp4", "-comprimido")).toBe("clip-comprimido.mp4");
+  });
+});
+
+describe("video edit", () => {
+  const base = {
+    start: 0,
+    end: 10,
+    duration: 10,
+    source: { width: 1920, height: 1080 },
+    crop: null,
+    maxShortSide: null,
+    rotate: 0 as const,
+    flip: false,
+    mute: false,
+    mode: "exact" as const,
+  };
+
+  it("trims with a fast seek and a length", () => {
+    const args = editVideoArgs("in.mp4", "out.mp4", { ...base, start: 2.5, end: 7 });
+    expect(args.slice(0, 6)).toEqual(["-ss", "2.5", "-i", "in.mp4", "-t", "4.5"]);
+    expect(args).not.toContain("-vf");
+    expect(args.join(" ")).toContain("-c:v libx264");
+  });
+
+  it("skips the trim flags when the whole video is kept", () => {
+    const args = editVideoArgs("in.mp4", "out.mp4", base);
+    expect(args.slice(0, 2)).toEqual(["-i", "in.mp4"]);
+    expect(args).not.toContain("-t");
+  });
+
+  it("copies the streams in fast mode, unless the picture changes", () => {
+    const fast = editVideoArgs("in.mp4", "out.mp4", { ...base, end: 5, mode: "fast", mute: true }).join(" ");
+    expect(fast).toContain("-c copy");
+    expect(fast).toContain("-an");
+    expect(fast).not.toContain("libx264");
+    const rotated = editVideoArgs("in.mp4", "out.mp4", { ...base, mode: "fast", rotate: 90 }).join(" ");
+    expect(rotated).toContain("libx264");
+  });
+
+  it("crops to even pixel sizes, then scales, rotates and mirrors", () => {
+    const settings = { ...base, crop: { x: 0.5, y: 0, width: 0.3, height: 1 }, maxShortSide: 480, rotate: 90 as const, flip: true };
+    const plan = planVideoEdit(settings);
+    expect(plan.crop).toEqual({ x: 960, y: 0, width: 576, height: 1080 });
+    expect(plan.scaled).toEqual({ width: 480, height: 900 });
+    expect(plan.output).toEqual({ width: 900, height: 480 });
+    const vf = editVideoArgs("in.mp4", "out.mp4", settings);
+    expect(vf[vf.indexOf("-vf") + 1]).toBe("crop=576:1080:960:0,scale=480:900:flags=lanczos,transpose=1,hflip,setsar=1");
+  });
+
+  it("never upscales and evens out odd sources", () => {
+    const plan = planVideoEdit({ source: { width: 641, height: 361 }, crop: null, maxShortSide: 720, rotate: 0 });
+    expect(plan.scaled).toBeNull();
+    expect(plan.crop).toEqual({ x: 0, y: 0, width: 640, height: 360 });
+    expect(plan.output).toEqual({ width: 640, height: 360 });
+  });
+
+  it("keeps the input container for fast cuts", () => {
+    expect(copyExtension("a.MOV")).toBe("mov");
+    expect(copyExtension("a.m4v")).toBe("mp4");
+    expect(copyExtension("a.avi")).toBe("mkv");
+  });
+
+  it("formats clock times", () => {
+    expect(formatClock(0)).toBe("0:00.0");
+    expect(formatClock(63.25)).toBe("1:03.3");
+    expect(formatClock(3725)).toBe("1:02:05.0");
   });
 });

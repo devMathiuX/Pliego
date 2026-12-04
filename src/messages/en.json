@@ -979,6 +979,37 @@
         }
       ]
     },
+    "video-trim": {
+      "name": "Trim video",
+      "short": "Cut the start or the end, change the framing, the size or the orientation.",
+      "keywords": "trim video cut video clip duration crop frame 9:16 16:9 square vertical rotate flip mirror reels tiktok stories",
+      "metaTitle": "Trim video online for free: length, framing and size",
+      "metaDescription": "Cut a video by time, crop the frame to 16:9, 9:16, 1:1 or 4:5, change the resolution, rotate it or mirror it. All in your browser, nothing uploaded.",
+      "intro": "Pick the part you want to keep on the timeline, adjust the framing for each platform and lower the resolution if you need to.",
+      "steps": [
+        "Add the video.",
+        "Mark the start and the end, and pick a framing, a size or a rotation if you like.",
+        "Trim it and download the result."
+      ],
+      "faq": [
+        {
+          "q": "What's the difference between the exact and the fast cut?",
+          "a": "The exact cut re-encodes the video and cuts right where you marked. The fast cut copies the video as is, with no quality loss and in seconds, but it can only cut at keyframes, so the start may shift a little."
+        },
+        {
+          "q": "Which framing should I use for each platform?",
+          "a": "9:16 for stories, Reels, TikTok and Shorts; 1:1 or 4:5 for the Instagram feed; 16:9 for YouTube. Free lets you pick any area."
+        },
+        {
+          "q": "Does choosing 1080p enlarge the video?",
+          "a": "No. The size applies to the shorter side and only scales down: if the video is already smaller, it stays as is."
+        },
+        {
+          "q": "Are my files uploaded to a server?",
+          "a": "No. Everything happens in your browser with ffmpeg: your videos never leave your device."
+        }
+      ]
+    },
     "video-to-gif": {
       "name": "Video to GIF",
       "short": "Choose the clip, speed and size.",
@@ -1606,7 +1637,49 @@
     "removeMetadata": "Remove metadata",
     "removeHint": "Copies the audio and video without re-encoding, so it's fast and lossless.",
     "removing": "Removing metadata…",
-    "cleanSuffix": "-clean"
+    "cleanSuffix": "-clean",
+    "trim": {
+      "position": "Position in the video",
+      "startThumb": "Trim start",
+      "endThumb": "Trim end",
+      "selection": "Length: {length}",
+      "range": "Part to keep",
+      "play": "Play selection",
+      "pause": "Pause",
+      "markStart": "Start here",
+      "markEnd": "End here",
+      "cropArea": "Framing area",
+      "cropHint": "Drag the box or its corners to choose which part of the picture stays.",
+      "noPreview": "Your browser can't show this video, but we can still trim it. Pick the part with the controls.",
+      "frame": "Framing",
+      "ratios": {
+        "original": "Original",
+        "free": "Free"
+      },
+      "frameHint": "9:16 for stories and Reels, 1:1 or 4:5 for the feed, 16:9 for YouTube.",
+      "frameHintNoPreview": "Without a preview, the framing is taken from the center of the picture.",
+      "size": "Size",
+      "sizeHint": "Shorter side of the video. Never enlarges it.",
+      "rotate": "Rotate",
+      "rotateHint": "Clockwise.",
+      "flip": "Mirror (left ↔ right)",
+      "mute": "Remove audio",
+      "mode": "Cut",
+      "modes": {
+        "exact": "Exact",
+        "fast": "Fast"
+      },
+      "modeHints": {
+        "exact": "Cuts right where you marked. It re-encodes, so it takes longer.",
+        "fast": "No re-encoding: done in seconds with no quality loss, but it cuts at the nearest keyframe."
+      },
+      "reencodeNote": "Changing the framing, size or orientation re-encodes the video as MP4.",
+      "summary": "Result: {width} × {height} px · {length}",
+      "action": "Trim video",
+      "working": "Trimming the video…",
+      "resultPreview": "Trimmed video",
+      "suffix": "-trimmed"
+    }
   },
   "background": {
     "preview": "Preview",
